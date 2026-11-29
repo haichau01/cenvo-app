@@ -13,6 +13,9 @@ public record RosterShift
     public required DateTime EndsAt { get; init; }
 }
 
+/// <summary>An approved leave (the shift was taken off the schedule).</summary>
+public record RosterLeave(Guid EmployeeId, string EmployeeName, DateOnly Date, bool IsPaid);
+
 /// <summary>Planned shifts, for attendance to compare punches against.</summary>
 public interface IShiftRoster
 {
@@ -30,4 +33,10 @@ public interface IShiftRoster
 
     /// <summary>A shift of the current branch.</summary>
     Task<RosterShift?> Find(Guid assignmentId, CancellationToken ct);
+
+    /// <summary>Approved leave in the current branch (all branches when the user sees all) on these days.</summary>
+    Task<List<RosterLeave>> Leaves(DateOnly from, DateOnly to, CancellationToken ct);
+
+    /// <summary>One person's approved leave in every branch on these days.</summary>
+    Task<List<RosterLeave>> LeavesOfEmployee(Guid employeeId, DateOnly from, DateOnly to, CancellationToken ct);
 }

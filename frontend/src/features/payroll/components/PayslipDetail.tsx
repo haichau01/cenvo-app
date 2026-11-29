@@ -9,6 +9,8 @@ export function PayslipDetail({ slip }: { slip: Payslip }) {
     ['Ngày công tính lương', `${formatQuantity(slip.paidDays)}/${slip.daysInMonth}`],
     ['Ngày làm thường', String(slip.workDays)],
     ['Ngày lễ đi làm / nghỉ', `${slip.holidaysWorked} / ${slip.holidaysOff}`],
+    ['Nghỉ phép có lương', `${slip.paidLeaveDays} ngày`],
+    ['Nghỉ không lương', `${slip.unpaidLeaveShifts} ca`],
     ['Vắng ca đã xếp', String(slip.absentShifts)],
     ['Đi muộn', `${slip.lateCount} lần`],
   ]

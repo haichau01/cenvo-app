@@ -22,6 +22,8 @@ public record PayslipDto
     public required int WorkDays { get; init; }
     public required int HolidaysWorked { get; init; }
     public required int HolidaysOff { get; init; }
+    public required int PaidLeaveDays { get; init; }
+    public required int UnpaidLeaveShifts { get; init; }
     public required int AbsentShifts { get; init; }
     public required int LateCount { get; init; }
     public required int OvertimeMinutes { get; init; }
@@ -47,7 +49,7 @@ public record PayslipDto
         Id = stored ? s.Id : null, EmployeeId = s.EmployeeId, EmployeeName = s.EmployeeName, Department = s.Department,
         Position = s.Position, MonthlySalary = s.MonthlySalary, Allowance = s.Allowance, OvertimeHourlyRate = s.OvertimeHourlyRate,
         DaysInMonth = s.DaysInMonth, PaidDays = s.PaidDays, WorkDays = s.WorkDays, HolidaysWorked = s.HolidaysWorked,
-        HolidaysOff = s.HolidaysOff, AbsentShifts = s.AbsentShifts, LateCount = s.LateCount, OvertimeMinutes = s.OvertimeMinutes,
+        HolidaysOff = s.HolidaysOff, PaidLeaveDays = s.PaidLeaveDays, UnpaidLeaveShifts = s.UnpaidLeaveShifts, AbsentShifts = s.AbsentShifts, LateCount = s.LateCount, OvertimeMinutes = s.OvertimeMinutes,
         HolidayOvertimeMinutes = s.HolidayOvertimeMinutes, CommissionTickets = s.CommissionTickets, BasePay = s.BasePay,
         AllowancePay = s.AllowancePay, OvertimePay = s.OvertimePay, Commission = s.Commission,
         CommissionReversal = s.CommissionReversal, Bonus = s.Bonus, Penalty = s.Penalty, Advance = s.Advance, NetPay = s.NetPay,

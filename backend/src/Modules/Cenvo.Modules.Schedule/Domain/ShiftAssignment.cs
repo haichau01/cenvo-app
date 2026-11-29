@@ -34,6 +34,14 @@ public class ShiftAssignment : BaseEntity, IBranchScoped
         };
     }
 
+    /// <summary>Hands the shift to someone else (an approved swap). Hours and name stay as planned.</summary>
+    public void Reassign(StaffMember to, DateTime now)
+    {
+        if (StartsAt <= now) throw new BusinessException(ScheduleErrors.ShiftStarted);
+        EmployeeId = to.UserId;
+        EmployeeName = to.FullName;
+    }
+
     /// <summary>Days already gone are kept as they were planned.</summary>
     public static void EnsureNotPast(DateOnly date, DateOnly today)
     {

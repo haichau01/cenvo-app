@@ -31,13 +31,16 @@ public class TemplateService(AppDbContext db, ICurrentUser user)
         await db.SaveChangesAsync(ct);
     }
 
-    public async Task<ScheduleSettingsDto> Settings(CancellationToken ct) =>
-        new((await db.ScheduleSettingsFor(RequireBranch(), ct)).MaxWeeklyHours);
+    public async Task<ScheduleSettingsDto> Settings(CancellationToken ct)
+    {
+        var settings = await db.ScheduleSettingsFor(RequireBranch(), ct);
+        return new ScheduleSettingsDto(settings.MaxWeeklyHours, settings.RequestLeadHours);
+    }
 
     public async Task SaveSettings(ScheduleSettingsDto input, CancellationToken ct)
     {
         var settings = await db.ScheduleSettingsFor(RequireBranch(), ct);
-        settings.Update(input.MaxWeeklyHours);
+        settings.Update(input.MaxWeeklyHours, input.RequestLeadHours);
         if (db.Entry(settings).State == EntityState.Detached) db.Add(settings);
         await db.SaveChangesAsync(ct);
     }

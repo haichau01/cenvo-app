@@ -5,7 +5,7 @@ import { entryLabel, entrySign, monthStatus, payLines, payslipStatus } from './p
 const slip: Payslip = {
   id: null, employeeId: 'e1', employeeName: 'An', department: 'CarWash', position: 'Rửa xe',
   monthlySalary: 6_200_000, allowance: 0, overtimeHourlyRate: 40_000, daysInMonth: 31, paidDays: 2, workDays: 2,
-  holidaysWorked: 0, holidaysOff: 0, absentShifts: 0, lateCount: 0, overtimeMinutes: 90, holidayOvertimeMinutes: 0,
+  holidaysWorked: 0, holidaysOff: 0, paidLeaveDays: 0, unpaidLeaveShifts: 0, absentShifts: 0, lateCount: 0, overtimeMinutes: 90, holidayOvertimeMinutes: 0,
   commissionTickets: 3, basePay: 400_000, allowancePay: 0, overtimePay: 60_000, commission: 30_000, commissionReversal: 10_000,
   bonus: 0, penalty: 50_000, advance: 100_000, netPay: 330_000, paidAt: null, paidByName: null, entries: [], warnings: [],
 }

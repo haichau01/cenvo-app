@@ -24,4 +24,5 @@ public static class HrErrors
     public const string CannotDropOwnAdmin = "Không bỏ quyền chủ quán của chính mình được — bạn sẽ mất quyền vào màn này.";
     public const string Concurrency = "Khoản này vừa được máy khác cập nhật. Tải lại rồi thử lại.";
     public const string AdjustmentDateInFuture = "Ngày ghi nhận không được sau hôm nay.";
+    public const string InvalidAnnualLeave = "Số ngày phép năm từ 0 đến 30.";
 }

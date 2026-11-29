@@ -1,8 +1,11 @@
 namespace Cenvo.Modules.Attendance.Application.Holidays;
 
 /// <summary>The owner keeps the holiday list (chain-wide); managers and staff read it. Locked pay months stay as paid.</summary>
-public class HolidayService(AppDbContext db, IPayPeriodLock periods)
+public class HolidayService(AppDbContext db, IPayPeriodLock periods) : IHolidayCalendar
 {
+    public async Task<HashSet<DateOnly>> Between(DateOnly from, DateOnly to, CancellationToken ct) =>
+        (await db.Between(from, to, ct)).Select(h => h.Date).ToHashSet();
+
     public Task<List<HolidayDto>> OfYear(int year, CancellationToken ct) =>
         db.Between(new DateOnly(year, 1, 1), new DateOnly(year, 12, 31), ct);
 

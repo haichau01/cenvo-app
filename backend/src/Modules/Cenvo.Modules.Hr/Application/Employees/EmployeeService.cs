@@ -18,6 +18,7 @@ public class EmployeeService(AppDbContext db, ICurrentUser user, IUserAccounts a
         employee ??= db.Add(Employee.For(userId)).Entity;
         employee.Update(input.Department, input.Position, input.HireDate, input.NationalId, input.Phone,
             input.BirthDate, input.Address, input.Note);
+        employee.SetAnnualLeave(input.AnnualLeaveDays);
         await db.SaveChangesAsync(ct);
         return userId;
     }

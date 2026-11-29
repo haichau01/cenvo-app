@@ -3,7 +3,7 @@ using Cenvo.Modules.Schedule.Application.Templates;
 namespace Cenvo.Modules.Schedule.Application.Planning;
 
 /// <summary>Managers put people on shifts. Overlapping shifts (any branch) are refused; a long week only warns.</summary>
-public class PlanningService(AppDbContext db, ICurrentUser user, IStaffDirectory staff, IBranchDirectory branches)
+public class PlanningService(AppDbContext db, ICurrentUser user, IStaffDirectory staff, OverlapChecker overlaps)
 {
     public async Task<AssignResult> Assign(AssignInput input, CancellationToken ct)
     {
@@ -14,7 +14,7 @@ public class PlanningService(AppDbContext db, ICurrentUser user, IStaffDirectory
                        ?? throw new BusinessException(ScheduleErrors.StaffNotInBranch);
 
         var assignment = ShiftAssignment.Create(template, employee, input.Date, VnTime.Today);
-        await EnsureNoOverlap(assignment, ct);
+        await overlaps.EnsureFree(assignment, [], ct);
         db.Add(assignment);
         try
         {
@@ -37,21 +37,5 @@ public class PlanningService(AppDbContext db, ICurrentUser user, IStaffDirectory
         ShiftAssignment.EnsureNotPast(assignment.Date, VnTime.Today);
         db.Remove(assignment);
         await db.SaveChangesAsync(ct);
-    }
-
-    private async Task EnsureNoOverlap(ShiftAssignment candidate, CancellationToken ct)
-    {
-        if (await db.Set<ShiftAssignment>().AnyAsync(a => a.EmployeeId == candidate.EmployeeId && a.Date == candidate.Date
-                                                          && a.ShiftTemplateId == candidate.ShiftTemplateId, ct))
-            throw new BusinessException(ScheduleErrors.AlreadyAssigned);
-
-        var clash = await db.OfEmployeesInAllBranches([candidate.EmployeeId])
-            .Between(candidate.StartsAt, candidate.EndsAt)
-            .Select(a => new { a.ShiftName, a.Date, a.BranchId })
-            .FirstOrDefaultAsync(ct);
-        if (clash == null) return;
-
-        var branch = await branches.Contact(clash.BranchId, ct);
-        throw new BusinessException(ScheduleErrors.Overlap(candidate.EmployeeName, clash.ShiftName, clash.Date, branch?.Name ?? "chi nhánh khác"));
     }
 }

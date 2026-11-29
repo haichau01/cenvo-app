@@ -17,6 +17,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, lazy: async () => ({ Component: (await import('@/features/home/pages/HomePage')).HomePage }) },
       { path: '/lich-cua-toi', lazy: async () => ({ Component: (await import('@/features/schedule/pages/MySchedulePage')).MySchedulePage }) },
+      { path: '/yeu-cau-ca', lazy: async () => ({ Component: (await import('@/features/schedule/pages/MyRequestsPage')).MyRequestsPage }) },
       { path: '/cham-cong', lazy: async () => ({ Component: (await import('@/features/attendance/pages/MyAttendancePage')).MyAttendancePage }) },
       { path: '/luong-cua-toi', lazy: async () => ({ Component: (await import('@/features/payroll/pages/MyPayslipsPage')).MyPayslipsPage }) },
       { path: '/cham-cong/quet', lazy: async () => ({ Component: (await import('@/features/attendance/pages/PunchPage')).PunchPage }) },
@@ -49,6 +50,7 @@ export const router = createBrowserRouter([
               { path: '/rua-xe/nhac-khach', lazy: async () => ({ Component: (await import('@/features/carwash/pages/RemindersPage')).RemindersPage }) },
               { path: '/thuong-phat', lazy: async () => ({ Component: (await import('@/features/hr/pages/AdjustmentsPage')).AdjustmentsPage }) },
               { path: '/lich-truc', lazy: async () => ({ Component: (await import('@/features/schedule/pages/SchedulePage')).SchedulePage }) },
+              { path: '/lich-truc/yeu-cau', lazy: async () => ({ Component: (await import('@/features/schedule/pages/RequestsReviewPage')).RequestsReviewPage }) },
               { path: '/cham-cong/quan-ly', lazy: async () => ({ Component: (await import('@/features/attendance/pages/AttendancePage')).AttendancePage }) },
             ],
           },

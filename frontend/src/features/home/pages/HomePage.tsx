@@ -45,6 +45,7 @@ export function HomePage() {
           {isManager(user) && <ScreenLink to="/bao-cao" module="core">Báo cáo</ScreenLink>}
           {isOwner(user) && <ScreenLink to="/nhan-su" module="core">Nhân viên</ScreenLink>}
           {isManager(user) && <ScreenLink to="/lich-truc" module="core">Lịch trực</ScreenLink>}
+          {isManager(user) && <ScreenLink to="/lich-truc/yeu-cau" module="core">Yêu cầu ca</ScreenLink>}
           {isManager(user) && <ScreenLink to="/cham-cong/quan-ly" module="core">Chấm công</ScreenLink>}
           {isManager(user) && <ScreenLink to="/thuong-phat" module="core">Thưởng, phạt, tạm ứng</ScreenLink>}
           {isOwner(user) && <ScreenLink to="/luong" module="core">Bảng lương</ScreenLink>}

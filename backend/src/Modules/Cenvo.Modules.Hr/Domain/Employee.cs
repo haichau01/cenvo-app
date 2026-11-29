@@ -6,6 +6,10 @@ namespace Cenvo.Modules.Hr.Domain;
 /// </summary>
 public class Employee : BaseEntity
 {
+    /// <summary>Paid annual leave a year under the Labour Code for normal work; the owner can give more.</summary>
+    public const int DefaultAnnualLeaveDays = 12;
+    public const int MaxAnnualLeaveDays = 30;
+
     public Department Department { get; set; }
     public string Position { get; set; } = "";
     public DateOnly HireDate { get; set; }
@@ -17,6 +21,8 @@ public class Employee : BaseEntity
     public DateOnly? BirthDate { get; set; }
     public string? Address { get; set; }
     public string? Note { get; set; }
+    /// <summary>Paid leave days a full calendar year gives (pro-rated in the hire year).</summary>
+    public int AnnualLeaveDays { get; set; } = DefaultAnnualLeaveDays;
     public List<EmploymentContract> Contracts { get; set; } = [];
     public List<SalaryRate> SalaryRates { get; set; } = [];
 
@@ -37,6 +43,12 @@ public class Employee : BaseEntity
         BirthDate = birthDate;
         Address = Clean(address);
         Note = Clean(note);
+    }
+
+    public void SetAnnualLeave(int days)
+    {
+        if (days is < 0 or > MaxAnnualLeaveDays) throw new BusinessException(HrErrors.InvalidAnnualLeave);
+        AnnualLeaveDays = days;
     }
 
     /// <summary>Stops employment; the caller also locks the login account.</summary>

@@ -38,7 +38,8 @@ const SECTIONS: NavSection[] = [
     title: 'Nhân sự',
     items: [
       { to: '/nhan-su', label: 'Nhân viên', visible: isOwner },
-      { to: '/lich-truc', label: 'Lịch trực' },
+      { to: '/lich-truc', label: 'Lịch trực', end: true },
+      { to: '/lich-truc/yeu-cau', label: 'Yêu cầu ca' },
       { to: '/cham-cong/quan-ly', label: 'Chấm công' },
       { to: '/thuong-phat', label: 'Thưởng, phạt, tạm ứng' },
       { to: '/luong', label: 'Bảng lương', visible: isOwner },
