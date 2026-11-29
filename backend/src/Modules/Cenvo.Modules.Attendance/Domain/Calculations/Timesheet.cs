@@ -34,6 +34,8 @@ public record TimesheetTotals
     public int OvertimeMinutes { get; init; }
     /// <summary>Approved overtime on holidays (paid at the overtime rate × the holiday multiplier).</summary>
     public int HolidayOvertimeMinutes { get; init; }
+    /// <summary>Σ holiday overtime minutes × that holiday's multiplier — what payroll pays at the overtime rate.</summary>
+    public decimal HolidayOvertimeWeightedMinutes { get; init; }
     /// <summary>Overtime still waiting for the manager.</summary>
     public int UnreviewedOvertimeMinutes { get; init; }
     public int PendingApprovals { get; init; }
@@ -45,15 +47,16 @@ public record TimesheetTotals
 public static class Timesheet
 {
     /// <param name="holidays">Holidays of the period → multiplier.</param>
+    /// <param name="employment">Holidays off are paid only inside it (not before hiring or after leaving); null = no HR profile, every holiday.</param>
     public static TimesheetTotals Calculate(IReadOnlyCollection<PunchFact> punches, IReadOnlyCollection<PlannedFact> planned,
-        IReadOnlyDictionary<DateOnly, decimal> holidays)
+        IReadOnlyDictionary<DateOnly, decimal> holidays, EmploymentPeriod? employment = null)
     {
         var counted = punches.Where(p => p.Counts).ToList();
         var workedDates = counted.Select(p => p.WorkDate).ToHashSet();
         var punchedShifts = punches.Where(p => p.ShiftAssignmentId != null).Select(p => p.ShiftAssignmentId!.Value).ToHashSet();
         var holidaysWorked = workedDates.Where(holidays.ContainsKey).ToList();
         var workDays = workedDates.Count - holidaysWorked.Count;
-        var holidaysOff = holidays.Keys.Count(d => !workedDates.Contains(d));
+        var holidaysOff = holidays.Keys.Count(d => !workedDates.Contains(d) && (employment?.Covers(d) ?? true));
 
         return new TimesheetTotals
         {
@@ -70,6 +73,8 @@ public static class Timesheet
             EarlyLeaveCount = counted.Count(p => p.EarlyLeaveMinutes > 0),
             OvertimeMinutes = counted.Where(p => !holidays.ContainsKey(p.WorkDate)).Sum(p => p.OvertimeApprovedMinutes ?? 0),
             HolidayOvertimeMinutes = counted.Where(p => holidays.ContainsKey(p.WorkDate)).Sum(p => p.OvertimeApprovedMinutes ?? 0),
+            HolidayOvertimeWeightedMinutes = counted.Where(p => holidays.ContainsKey(p.WorkDate))
+                .Sum(p => (p.OvertimeApprovedMinutes ?? 0) * holidays[p.WorkDate]),
             UnreviewedOvertimeMinutes = counted.Where(p => p.OvertimeApprovedMinutes == null).Sum(p => p.ProposedOvertimeMinutes),
             PendingApprovals = punches.Count(p => p.Pending),
             ForgottenCheckOuts = punches.Count(p => p.Forgotten),

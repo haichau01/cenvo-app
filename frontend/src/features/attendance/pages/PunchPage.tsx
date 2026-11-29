@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { usePunchByCode } from '../api/attendance'
-import { PhoneShell } from '../components/PhoneShell'
+import { PhoneShell } from '@/components/cenvo/PhoneShell'
 import { punchMessage } from '../lib/punchMessage'
 
 /** Opened by the phone camera from the QR code on the shop tablet: punches once, then says what was recorded. */

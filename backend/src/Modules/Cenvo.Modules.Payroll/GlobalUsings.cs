@@ -1,0 +1,11 @@
+global using Cenvo.Infrastructure.Persistence;
+global using Cenvo.Modules.Attendance.Contracts;
+global using Cenvo.Modules.Attendance.Domain.Calculations;
+global using Cenvo.Modules.CarWash.Contracts;
+global using Cenvo.Modules.Hr.Contracts;
+global using Cenvo.Modules.Hr.Domain;
+global using Cenvo.Modules.Organization.Contracts;
+global using Cenvo.Modules.Payroll.Domain;
+global using Cenvo.Modules.Payroll.Domain.Calculations;
+global using Cenvo.SharedKernel;
+global using Microsoft.EntityFrameworkCore;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { formatMinutes, fromVnLocalInput, isValidPin, monthTitle, punchUrl, refreshDelay, rowStatus, shiftMonth, toVnLocalInput } from './attendance'
+import { monthTitle, shiftMonth } from '@/lib/month'
+import { formatMinutes, fromVnLocalInput, isValidPin, punchUrl, refreshDelay, rowStatus, toVnLocalInput } from './attendance'
 
 describe('Vietnam local time inputs', () => {
   it('round-trips through datetime-local in UTC+7', () => {

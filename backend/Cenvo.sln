@@ -35,6 +35,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cenvo.Modules.Schedule", "s
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cenvo.Modules.Attendance", "src\Modules\Cenvo.Modules.Attendance\Cenvo.Modules.Attendance.csproj", "{9ABE7666-6E9E-4D3D-80C4-DECA8B551D78}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cenvo.Modules.Payroll", "src\Modules\Cenvo.Modules.Payroll\Cenvo.Modules.Payroll.csproj", "{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -189,6 +191,18 @@ Global
 		{9ABE7666-6E9E-4D3D-80C4-DECA8B551D78}.Release|x64.Build.0 = Release|Any CPU
 		{9ABE7666-6E9E-4D3D-80C4-DECA8B551D78}.Release|x86.ActiveCfg = Release|Any CPU
 		{9ABE7666-6E9E-4D3D-80C4-DECA8B551D78}.Release|x86.Build.0 = Release|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Debug|x64.Build.0 = Debug|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Debug|x86.Build.0 = Debug|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Release|x64.ActiveCfg = Release|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Release|x64.Build.0 = Release|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Release|x86.ActiveCfg = Release|Any CPU
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -207,5 +221,6 @@ Global
 		{665B5CFD-EAD1-4CF8-A13A-CFF1CAEDF202} = {CA253913-39DE-BFD0-C9A3-4B7EC6FBDF17}
 		{354A5337-1D12-4BC2-B4D2-6B7E22776CD8} = {CA253913-39DE-BFD0-C9A3-4B7EC6FBDF17}
 		{9ABE7666-6E9E-4D3D-80C4-DECA8B551D78} = {CA253913-39DE-BFD0-C9A3-4B7EC6FBDF17}
+		{1DA26DCC-2FA4-43C9-BEA9-427A91D6F533} = {CA253913-39DE-BFD0-C9A3-4B7EC6FBDF17}
 	EndGlobalSection
 EndGlobal

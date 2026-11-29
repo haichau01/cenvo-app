@@ -19,7 +19,6 @@ public static class AttendanceErrors
     public const string ShiftOtherEmployee = "Ca được chọn không phải của nhân viên này.";
     public const string ShiftAlreadyPunched = "Ca này đã có lượt chấm công — sửa lượt đó thay vì thêm mới.";
     public const string ChangedElsewhere = "Lượt chấm công vừa được thay đổi ở máy khác. Tải lại rồi thử lại.";
-    public const string InvalidMonth = "Tháng không hợp lệ.";
     public const string HolidayNameRequired = "Nhập tên ngày lễ, ví dụ Quốc khánh.";
     public const string InvalidMultiplier = "Hệ số ngày lễ từ 1 đến 5.";
     public const string HolidayDateTaken = "Ngày này đã có trong danh sách ngày lễ.";

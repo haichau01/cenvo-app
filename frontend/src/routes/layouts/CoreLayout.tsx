@@ -41,6 +41,7 @@ const SECTIONS: NavSection[] = [
       { to: '/lich-truc', label: 'Lịch trực' },
       { to: '/cham-cong/quan-ly', label: 'Chấm công' },
       { to: '/thuong-phat', label: 'Thưởng, phạt, tạm ứng' },
+      { to: '/luong', label: 'Bảng lương', visible: isOwner },
     ],
     visible: isManager,
   },

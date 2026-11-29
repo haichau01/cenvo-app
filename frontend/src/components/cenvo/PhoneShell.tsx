@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Wordmark } from '@/components/cenvo/Wordmark'
 
-/** One-column phone layout shared by the staff screens (schedule, attendance). */
+/** One-column phone layout shared by the staff screens (schedule, attendance, payslips). */
 export function PhoneShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh bg-concrete">

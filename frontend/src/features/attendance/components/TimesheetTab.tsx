@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/Button'
 import { FormError } from '@/components/ui/FormError'
 import type { TimesheetTotals } from '@/lib/api/types'
 import { useTimesheet } from '../api/attendance'
-import { formatMinutes, monthTitle, shiftMonth } from '../lib/attendance'
+import { monthTitle, shiftMonth } from '@/lib/month'
+import { formatMinutes } from '../lib/attendance'
 
 const COLUMNS: { label: string; title?: string; value: (t: TimesheetTotals) => string | number }[] = [
   { label: 'Ca xếp', value: (t) => t.plannedShifts },

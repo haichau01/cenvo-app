@@ -73,6 +73,7 @@ public class CarWashModel : IModuleModel
             e.HasIndex(x => new { x.BranchId, x.CreatedAt });
             e.HasIndex(x => new { x.BranchId, x.CompletedAt });
             e.HasIndex(x => new { x.BranchId, x.PaidAt }); // sales report
+            e.HasIndex(x => x.CancelledAt).HasFilter("cancelled_at IS NOT NULL"); // payroll takes back commission of cancelled tickets
             e.HasIndex(x => new { x.BranchId, x.VehicleId });
             e.HasIndex(x => x.ShiftId);
             e.Ignore(x => x.IsPaid);

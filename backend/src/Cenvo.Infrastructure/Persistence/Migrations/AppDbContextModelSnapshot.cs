@@ -1699,6 +1699,10 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                     b.HasKey("Id")
                         .HasName("pk_wash_ticket");
 
+                    b.HasIndex("CancelledAt")
+                        .HasDatabaseName("ix_wash_ticket_cancelled_at")
+                        .HasFilter("cancelled_at IS NOT NULL");
+
                     b.HasIndex("CustomerId")
                         .HasDatabaseName("ix_wash_ticket_customer_id");
 
@@ -3045,6 +3049,281 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                     b.ToTable("user_role", (string)null);
                 });
 
+            modelBuilder.Entity("Cenvo.Modules.Payroll.Domain.MonthlyPayroll", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("CancelReason")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("cancel_reason");
+
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cancelled_at");
+
+                    b.Property<string>("CancelledByName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("cancelled_by_name");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTime>("LockedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("locked_at");
+
+                    b.Property<string>("LockedByName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("locked_by_name");
+
+                    b.Property<DateOnly>("Month")
+                        .HasColumnType("date")
+                        .HasColumnName("month");
+
+                    b.Property<int>("PaidCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("paid_count");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("TotalNet")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("total_net");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_monthly_payroll");
+
+                    b.HasIndex("Month")
+                        .IsUnique()
+                        .HasDatabaseName("ix_monthly_payroll_month")
+                        .HasFilter("status = 1");
+
+                    b.ToTable("monthly_payroll", (string)null);
+                });
+
+            modelBuilder.Entity("Cenvo.Modules.Payroll.Domain.Payslip", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("AbsentShifts")
+                        .HasColumnType("integer")
+                        .HasColumnName("absent_shifts");
+
+                    b.Property<decimal>("Advance")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("advance");
+
+                    b.Property<decimal>("Allowance")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("allowance");
+
+                    b.Property<decimal>("AllowancePay")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("allowance_pay");
+
+                    b.Property<decimal>("BasePay")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("base_pay");
+
+                    b.Property<decimal>("Bonus")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("bonus");
+
+                    b.Property<decimal>("Commission")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("commission");
+
+                    b.Property<decimal>("CommissionReversal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("commission_reversal");
+
+                    b.Property<int>("CommissionTickets")
+                        .HasColumnType("integer")
+                        .HasColumnName("commission_tickets");
+
+                    b.Property<int>("DaysInMonth")
+                        .HasColumnType("integer")
+                        .HasColumnName("days_in_month");
+
+                    b.Property<int?>("Department")
+                        .HasColumnType("integer")
+                        .HasColumnName("department");
+
+                    b.Property<Guid>("EmployeeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("employee_id");
+
+                    b.Property<string>("EmployeeName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("employee_name");
+
+                    b.Property<int>("HolidayOvertimeMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("holiday_overtime_minutes");
+
+                    b.Property<int>("HolidaysOff")
+                        .HasColumnType("integer")
+                        .HasColumnName("holidays_off");
+
+                    b.Property<int>("HolidaysWorked")
+                        .HasColumnType("integer")
+                        .HasColumnName("holidays_worked");
+
+                    b.Property<int>("LateCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("late_count");
+
+                    b.Property<decimal>("MonthlySalary")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("monthly_salary");
+
+                    b.Property<decimal>("NetPay")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("net_pay");
+
+                    b.Property<decimal>("OvertimeHourlyRate")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("overtime_hourly_rate");
+
+                    b.Property<int>("OvertimeMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("overtime_minutes");
+
+                    b.Property<decimal>("OvertimePay")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("overtime_pay");
+
+                    b.Property<DateTime?>("PaidAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("paid_at");
+
+                    b.Property<string>("PaidByName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("paid_by_name");
+
+                    b.Property<decimal>("PaidDays")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("paid_days");
+
+                    b.Property<Guid>("PayrollId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("payroll_id");
+
+                    b.Property<decimal>("Penalty")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("penalty");
+
+                    b.Property<string>("Position")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("position");
+
+                    b.Property<int>("WorkDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_days");
+
+                    b.HasKey("Id")
+                        .HasName("pk_payslip");
+
+                    b.HasIndex("EmployeeId")
+                        .HasDatabaseName("ix_payslip_employee_id");
+
+                    b.HasIndex("PayrollId", "EmployeeId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_payslip_payroll_id_employee_id");
+
+                    b.ToTable("payslip", (string)null);
+                });
+
+            modelBuilder.Entity("Cenvo.Modules.Payroll.Domain.PayslipEntry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date")
+                        .HasColumnName("date");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("description");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer")
+                        .HasColumnName("kind");
+
+                    b.Property<Guid>("PayslipId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("payslip_id");
+
+                    b.Property<string>("RecordedByName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("recorded_by_name");
+
+                    b.HasKey("Id")
+                        .HasName("pk_payslip_entry");
+
+                    b.HasIndex("PayslipId")
+                        .HasDatabaseName("ix_payslip_entry_payslip_id");
+
+                    b.ToTable("payslip_entry", (string)null);
+                });
+
             modelBuilder.Entity("Cenvo.Modules.Schedule.Domain.ScheduleSettings", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3676,6 +3955,26 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_user_role_app_user_user_id");
                 });
 
+            modelBuilder.Entity("Cenvo.Modules.Payroll.Domain.Payslip", b =>
+                {
+                    b.HasOne("Cenvo.Modules.Payroll.Domain.MonthlyPayroll", null)
+                        .WithMany("Payslips")
+                        .HasForeignKey("PayrollId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_payslip_monthly_payroll_payroll_id");
+                });
+
+            modelBuilder.Entity("Cenvo.Modules.Payroll.Domain.PayslipEntry", b =>
+                {
+                    b.HasOne("Cenvo.Modules.Payroll.Domain.Payslip", null)
+                        .WithMany("Entries")
+                        .HasForeignKey("PayslipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_payslip_entry_payslip_payslip_id");
+                });
+
             modelBuilder.Entity("Cenvo.Modules.Schedule.Domain.ShiftRequirement", b =>
                 {
                     b.HasOne("Cenvo.Modules.Schedule.Domain.ShiftTemplate", null)
@@ -3748,6 +4047,16 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                     b.Navigation("Branches");
 
                     b.Navigation("Roles");
+                });
+
+            modelBuilder.Entity("Cenvo.Modules.Payroll.Domain.MonthlyPayroll", b =>
+                {
+                    b.Navigation("Payslips");
+                });
+
+            modelBuilder.Entity("Cenvo.Modules.Payroll.Domain.Payslip", b =>
+                {
+                    b.Navigation("Entries");
                 });
 
             modelBuilder.Entity("Cenvo.Modules.Schedule.Domain.ShiftTemplate", b =>
