@@ -4,7 +4,7 @@ namespace Cenvo.Modules.Hr.Application.Employees;
 /// Owner (Admin) only: hire, edit and let go of employees. The login account and the HR profile are saved together
 /// (one transaction), so an employee never exists without an account or the other way round half-saved.
 /// </summary>
-public class EmployeeService(AppDbContext db, ICurrentUser user, IUserAccounts accounts)
+public class EmployeeService(AppDbContext db, ICurrentUser user, IUserAccounts accounts, IPayPeriodLock periods)
 {
     public async Task<Guid> Save(Guid? id, EmployeeInput input, CancellationToken ct)
     {
@@ -51,8 +51,12 @@ public class EmployeeService(AppDbContext db, ICurrentUser user, IUserAccounts a
             return contract.Id;
         }, ct);
 
-    public Task<Guid> AddSalaryRate(Guid id, SalaryRateInput input, CancellationToken ct) =>
-        Change(id, e => e.AddSalaryRate(input.EffectiveFrom, input.MonthlySalary, input.Allowance, input.Reason, input.OvertimeHourlyRate).Id, ct);
+    public async Task<Guid> AddSalaryRate(Guid id, SalaryRateInput input, CancellationToken ct)
+    {
+        await periods.EnsureOpen(input.EffectiveFrom, ct); // a locked month keeps the rate it was paid at
+        return await Change(id,
+            e => e.AddSalaryRate(input.EffectiveFrom, input.MonthlySalary, input.Allowance, input.Reason, input.OvertimeHourlyRate).Id, ct);
+    }
 
     public Task<Guid> RemoveSalaryRate(Guid id, Guid rateId, CancellationToken ct) =>
         Change(id, e => e.RemoveSalaryRate(rateId, VnTime.Today).Id, ct);

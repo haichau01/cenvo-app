@@ -3604,6 +3604,268 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payroll": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    year: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Payroll.Application.Payrolls.PayrollSummaryDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/month": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    month: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Payroll.Application.Payrolls.PayrollMonthDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Payroll.Application.Payrolls.LockInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Payroll.Application.Payrolls.CancelPayrollInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/{id}/payslips/{payslipId}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    payslipId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/{id}/pay-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": number;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    year: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Payroll.Application.Payrolls.MyPayslipDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/users": {
         parameters: {
             query?: never;
@@ -5764,6 +6026,8 @@ export interface components {
             overtimeMinutes: number;
             /** Format: int32 */
             holidayOvertimeMinutes: number;
+            /** Format: double */
+            holidayOvertimeWeightedMinutes: number;
             /** Format: int32 */
             unreviewedOvertimeMinutes: number;
             /** Format: int32 */
@@ -7159,6 +7423,127 @@ export interface components {
             branchIds: string[];
             isActive: boolean;
         };
+        "Cenvo.Modules.Payroll.Application.Payrolls.CancelPayrollInput": {
+            reason?: string | null;
+        };
+        "Cenvo.Modules.Payroll.Application.Payrolls.LockInput": {
+            /** Format: date */
+            month: string;
+        };
+        "Cenvo.Modules.Payroll.Application.Payrolls.MyPayslipDto": {
+            /** Format: date */
+            month: string;
+            /** Format: date-time */
+            lockedAt: string;
+            payslip: components["schemas"]["Cenvo.Modules.Payroll.Application.Payrolls.PayslipDto"];
+        };
+        "Cenvo.Modules.Payroll.Application.Payrolls.PayrollMonthDto": {
+            /** Format: date */
+            month: string;
+            /** Format: int32 */
+            daysInMonth: number;
+            isLocked: boolean;
+            /** Format: uuid */
+            payrollId?: string | null;
+            /** Format: date-time */
+            lockedAt?: string | null;
+            lockedByName?: string | null;
+            lockBlockedReason?: string | null;
+            canCancel: boolean;
+            /** Format: double */
+            totalNet: number;
+            /** Format: int32 */
+            paidCount: number;
+            payslips: components["schemas"]["Cenvo.Modules.Payroll.Application.Payrolls.PayslipDto"][];
+        };
+        "Cenvo.Modules.Payroll.Application.Payrolls.PayrollSummaryDto": {
+            /** Format: uuid */
+            id: string;
+            /** Format: date */
+            month: string;
+            status: components["schemas"]["Cenvo.Modules.Payroll.Domain.PayrollStatus"];
+            /** Format: date-time */
+            lockedAt: string;
+            lockedByName: string;
+            /** Format: double */
+            totalNet: number;
+            /** Format: int32 */
+            payslipCount: number;
+            /** Format: int32 */
+            paidCount: number;
+            cancelReason: string | null;
+        };
+        "Cenvo.Modules.Payroll.Application.Payrolls.PayslipDto": {
+            /** Format: uuid */
+            id: string | null;
+            /** Format: uuid */
+            employeeId: string;
+            employeeName: string;
+            department: components["schemas"]["Cenvo.Modules.Hr.Domain.Department"];
+            position: string | null;
+            /** Format: double */
+            monthlySalary: number;
+            /** Format: double */
+            allowance: number;
+            /** Format: double */
+            overtimeHourlyRate: number;
+            /** Format: int32 */
+            daysInMonth: number;
+            /** Format: double */
+            paidDays: number;
+            /** Format: int32 */
+            workDays: number;
+            /** Format: int32 */
+            holidaysWorked: number;
+            /** Format: int32 */
+            holidaysOff: number;
+            /** Format: int32 */
+            absentShifts: number;
+            /** Format: int32 */
+            lateCount: number;
+            /** Format: int32 */
+            overtimeMinutes: number;
+            /** Format: int32 */
+            holidayOvertimeMinutes: number;
+            /** Format: int32 */
+            commissionTickets: number;
+            /** Format: double */
+            basePay: number;
+            /** Format: double */
+            allowancePay: number;
+            /** Format: double */
+            overtimePay: number;
+            /** Format: double */
+            commission: number;
+            /** Format: double */
+            commissionReversal: number;
+            /** Format: double */
+            bonus: number;
+            /** Format: double */
+            penalty: number;
+            /** Format: double */
+            advance: number;
+            /** Format: double */
+            netPay: number;
+            /** Format: date-time */
+            paidAt: string | null;
+            paidByName: string | null;
+            entries: components["schemas"]["Cenvo.Modules.Payroll.Application.Payrolls.PayslipEntryDto"][];
+            warnings: string[];
+        };
+        "Cenvo.Modules.Payroll.Application.Payrolls.PayslipEntryDto": {
+            kind: components["schemas"]["Cenvo.Modules.Payroll.Domain.PayslipEntryKind"];
+            /** Format: date */
+            date: string;
+            description: string;
+            recordedByName?: string | null;
+            /** Format: double */
+            amount: number;
+        };
+        /** @enum {string} */
+        "Cenvo.Modules.Payroll.Domain.PayrollStatus": "Locked" | "Cancelled";
+        /** @enum {string} */
+        "Cenvo.Modules.Payroll.Domain.PayslipEntryKind": "Advance" | "Bonus" | "Penalty" | "CommissionReversal";
         "Cenvo.Modules.Schedule.Application.Planning.AssignInput": {
             /** Format: date */
             date: string;

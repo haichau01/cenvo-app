@@ -30,3 +30,27 @@ public class CurrentUser(IHttpContextAccessor http) : ICurrentUser
 
     private static Guid? ParseGuid(string? value) => Guid.TryParse(value, out var id) ? id : null;
 }
+
+/// <summary>
+/// The signed-in owner acting on the whole chain (payroll adds up every branch): same person, Admin role, all branches,
+/// whatever branch the session has selected. Only set behind the Admin policy (<see cref="ChainWide"/>).
+/// </summary>
+public sealed record WholeChainUser(Guid? UserId, string FullName) : ICurrentUser
+{
+    public Guid? BranchId => null;
+    public bool IsAllBranches => true;
+    public bool IsInRole(string role) => role == Roles.Admin;
+}
+
+public static class ChainWide
+{
+    /// <summary>Runs the group's endpoints as <see cref="WholeChainUser"/>. Put it only on groups that require <see cref="Policies.Admin"/>.</summary>
+    public static RouteGroupBuilder RunChainWide(this RouteGroupBuilder group) =>
+        group.AddEndpointFilter(async (ctx, next) =>
+        {
+            var current = ctx.HttpContext.RequestServices.GetRequiredService<CurrentUser>();
+            if (!current.IsInRole(Roles.Admin)) return Results.Forbid(); // belt and braces: the policy already checked
+            current.RunAs(new WholeChainUser(current.UserId, current.FullName));
+            return await next(ctx);
+        });
+}

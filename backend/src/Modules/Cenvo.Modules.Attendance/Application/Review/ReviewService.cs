@@ -4,7 +4,8 @@ namespace Cenvo.Modules.Attendance.Application.Review;
 /// Branch managers fix and approve punches of their branch. Nobody but the owner (Admin) reviews their own punches,
 /// so a manager cannot pay themselves overtime.
 /// </summary>
-public class ReviewService(AppDbContext db, ICurrentUser user, IShiftRoster roster, IStaffDirectory staff)
+public class ReviewService(AppDbContext db, ICurrentUser user, IShiftRoster roster, IStaffDirectory staff,
+    IPayPeriodLock periods)
 {
     public Task Correct(Guid id, CorrectInput input, CancellationToken ct) =>
         Change(id, r => r.Correct(input.CheckInAt, input.CheckOutAt, input.Reason, Me(), DateTime.UtcNow), ct);
@@ -26,6 +27,7 @@ public class ReviewService(AppDbContext db, ICurrentUser user, IShiftRoster rost
         var shift = input.ShiftAssignmentId is { } shiftId
             ? await roster.Find(shiftId, ct) ?? throw new NotFoundException("ca đã xếp", shiftId)
             : null;
+        await periods.EnsureOpen(shift?.Date ?? input.WorkDate, ct);
 
         var record = AttendanceRecord.Manual(branchId, employee, shift, input.WorkDate, input.CheckInAt, input.CheckOutAt,
             input.Reason, Me(), DateTime.UtcNow);
@@ -46,6 +48,7 @@ public class ReviewService(AppDbContext db, ICurrentUser user, IShiftRoster rost
         var record = await db.Set<AttendanceRecord>().FirstOrDefaultAsync(r => r.Id == id, ct)
                      ?? throw new NotFoundException("lượt chấm công", id);
         EnsureNotOwn(record.EmployeeId);
+        await periods.EnsureOpen(record.WorkDate, ct);
         action(record);
         try
         {

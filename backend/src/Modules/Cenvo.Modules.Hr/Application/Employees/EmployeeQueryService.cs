@@ -8,6 +8,11 @@ public class EmployeeQueryService(AppDbContext db, IUserAccounts accounts) : IEm
             .Where(e => employeeIds.Contains(e.Id))
             .ToDictionaryAsync(e => e.Id, e => e.Department, ct);
 
+    public Task<Dictionary<Guid, EmploymentPeriod>> Employment(IReadOnlyCollection<Guid> employeeIds, CancellationToken ct) =>
+        db.Set<Employee>().AsNoTracking()
+            .Where(e => employeeIds.Contains(e.Id))
+            .ToDictionaryAsync(e => e.Id, e => new EmploymentPeriod(e.HireDate, e.LeaveDate), ct);
+
     public async Task<List<EmployeeListItemDto>> List(CancellationToken ct)
     {
         var today = VnTime.Today;

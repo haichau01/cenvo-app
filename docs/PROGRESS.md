@@ -176,7 +176,7 @@
     - `/lich-cua-toi`: một cột cho điện thoại, tuần này và tuần sau.
     - Nút ở trang chủ, mục "Lịch trực" trong menu Nhân sự.
   - Kiểm chứng: `dotnet test` 162/162; `npm test` 75/75, lint, build sạch; Playwright 1440×900 và 390×844 (dữ liệu mock), không lỗi console.
-- **Chấm công (2026-11-28, GĐ4 bước 3, nhánh `feat/attendance` tạo từ `feat/schedule`):** ✅
+- **Chấm công (2026-11-28, GĐ4 bước 3, nhánh `feat/attendance` tạo từ `feat/schedule`):** ✅ đã commit (`9c45c6e`).
   - Người dùng chốt:
     - Vào/ra ca: quét mã QR động trên máy ở quán bằng điện thoại; dự phòng PIN 4–6 số trên máy ở quán (nhân viên tự đặt, sai 5 lần khóa 15 phút).
     - Một ngày công = có ít nhất một ca đã xếp được chấm vào + ra. Đi muộn/về sớm chỉ ghi nhận.
@@ -198,8 +198,33 @@
     - `/cham-cong/quan-ly`: Cần xử lý, Theo ngày (nhập giờ cho ca chưa chấm), Bảng công tháng, Ngày lễ (Admin sửa).
     - Mức lương có thêm "Tiền tăng ca mỗi giờ".
   - Kiểm chứng: `dotnet test` 179/179; `npm test` 82/82, lint, build sạch; Playwright 1180×820, 390×844, 1440×900 (dữ liệu mock), không lỗi console.
-  - Còn mở: chấm hộ từ xa bằng tài khoản thu ngân/quản lý chỉ được đánh dấu, chưa chặn (cần đăng ký thiết bị chấm công).
-- **Việc tiếp theo:** Lương (đọc bảng công + hoa hồng). Sau đó: đăng ký ca rảnh / đổi ca / nghỉ phép. Khi có tài khoản Zalo OA/SMS: cài `IReminderSender` thật.
+  - Còn mở (người dùng để sau): đăng ký thiết bị chấm công để chặn hẳn chấm hộ từ xa; hiện chỉ đánh dấu.
+- **Lương (2026-11-29, GĐ4 bước 4, nhánh `feat/payroll` tạo từ `feat/attendance`):** ✅
+  - Người dùng chốt:
+    - Mỗi tháng một bảng lương cho cả chuỗi, chỉ chủ quán. Mỗi người một dòng, cộng dồn công và hoa hồng ở mọi chi nhánh.
+    - Phụ cấp chia theo ngày công như lương cứng. Không trừ bảo hiểm và thuế TNCN.
+    - Quy trình: Nháp → Chốt → Đã trả. Chốt khi còn việc dở chỉ cảnh báo. Nhân viên xem phiếu lương của mình.
+    - Tháng đã chốt thì chặn ghi lùi (thưởng, phạt, tạm ứng; chấm công; ngày lễ; mức lương). Không chuyển sang kỳ sau.
+  - Backend: module `Cenvo.Modules.Payroll`.
+    - `MonthlyPayroll`, `Payslip`, `PayslipEntry` là bản chụp lúc chốt; nháp tính trực tiếp, không lưu.
+    - `PayCalculator` là hàm thuần.
+    - Chốt lần lượt từng tháng, và chỉ khi tháng đã hết.
+    - Hủy chốt phải có lý do, chỉ cho tháng chốt gần nhất và khi chưa trả cho ai.
+    - Hoa hồng của phiếu rửa bị hủy sau khi tháng của nó đã chốt được trừ ở kỳ sau, kèm mã phiếu. Cửa sổ tính từ lúc chốt tháng trước, nên mỗi phiếu chỉ bị trừ một lần.
+    - Contract mới:
+      - `IPayrollInputs`, `IPayPeriodLock` (Hr)
+      - `IMonthTimesheets` (Attendance)
+      - `IWashCommissions` (CarWash)
+    - Bảng công có thêm phút tăng ca ngày lễ đã nhân hệ số.
+    - API `/api/payroll` chạy toàn chuỗi qua `RunChainWide()` (Admin).
+    - Migration `AddPayroll`.
+  - Frontend:
+    - `/luong` (chủ quán): bảng tháng, xem phiếu, chốt, hủy chốt, trả từng người hoặc tất cả.
+    - `/luong-cua-toi` (điện thoại).
+    - `PhoneShell` và `lib/month.ts` chuyển sang chỗ dùng chung.
+  - Kiểm chứng: `dotnet test` 193/193; `npm test` 86/86, lint, build sạch; Playwright 1440×900 và 390×844 (dữ liệu mock), không lỗi console.
+  - Sửa luôn: ngày lễ không đi làm chỉ trả công trong thời gian làm việc (từ ngày vào làm đến ngày nghỉ việc).
+- **Việc tiếp theo:** đăng ký ca rảnh / đổi ca / nghỉ phép. Khi có tài khoản Zalo OA/SMS: cài `IReminderSender` thật.
 - Còn treo: 2 cảnh báo EF về global filter (Unit ↔ ProductUnit, Branch ↔ UserBranch). Chưa ảnh hưởng hành vi.
 
 > Phần dưới là nhật ký quá trình refactor, giữ lại để tham khảo.

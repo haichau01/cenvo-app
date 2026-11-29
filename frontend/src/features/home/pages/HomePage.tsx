@@ -35,6 +35,7 @@ export function HomePage() {
         <nav aria-label="Màn làm việc" className="mt-8 flex flex-wrap gap-3">
           <ScreenLink to="/lich-cua-toi" module="core">Lịch của tôi</ScreenLink>
           <ScreenLink to="/cham-cong" module="core">Chấm công của tôi</ScreenLink>
+          <ScreenLink to="/luong-cua-toi" module="core">Lương của tôi</ScreenLink>
           {canCheckout(user) && <ScreenLink to="/may-cham-cong" module="core">Máy chấm công</ScreenLink>}
           <ScreenLink to="/pos" module="cafe">Mở màn bán hàng</ScreenLink>
           <ScreenLink to="/pha-che" module="cafe">Màn pha chế</ScreenLink>
@@ -46,6 +47,7 @@ export function HomePage() {
           {isManager(user) && <ScreenLink to="/lich-truc" module="core">Lịch trực</ScreenLink>}
           {isManager(user) && <ScreenLink to="/cham-cong/quan-ly" module="core">Chấm công</ScreenLink>}
           {isManager(user) && <ScreenLink to="/thuong-phat" module="core">Thưởng, phạt, tạm ứng</ScreenLink>}
+          {isOwner(user) && <ScreenLink to="/luong" module="core">Bảng lương</ScreenLink>}
         </nav>
       </main>
     </div>

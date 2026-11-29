@@ -5,9 +5,10 @@ import { FormError } from '@/components/ui/FormError'
 import type { AttendanceRow, TimesheetTotals } from '@/lib/api/types'
 import { formatDate, formatTime, vnDate } from '@/lib/format'
 import { useMyAttendance } from '../api/attendance'
-import { PhoneShell } from '../components/PhoneShell'
+import { PhoneShell } from '@/components/cenvo/PhoneShell'
 import { PinSetup } from '../components/PinSetup'
-import { formatMinutes, monthTitle, rowStatus, shiftMonth } from '../lib/attendance'
+import { monthTitle, shiftMonth } from '@/lib/month'
+import { formatMinutes, rowStatus } from '../lib/attendance'
 
 /** Every staff member, on their phone: this month's punches and what they count for, in every branch. */
 export function MyAttendancePage() {

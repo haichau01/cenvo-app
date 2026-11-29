@@ -18,6 +18,7 @@ export const router = createBrowserRouter([
       { index: true, lazy: async () => ({ Component: (await import('@/features/home/pages/HomePage')).HomePage }) },
       { path: '/lich-cua-toi', lazy: async () => ({ Component: (await import('@/features/schedule/pages/MySchedulePage')).MySchedulePage }) },
       { path: '/cham-cong', lazy: async () => ({ Component: (await import('@/features/attendance/pages/MyAttendancePage')).MyAttendancePage }) },
+      { path: '/luong-cua-toi', lazy: async () => ({ Component: (await import('@/features/payroll/pages/MyPayslipsPage')).MyPayslipsPage }) },
       { path: '/cham-cong/quet', lazy: async () => ({ Component: (await import('@/features/attendance/pages/PunchPage')).PunchPage }) },
       {
         element: <RequireRole allow={canCheckout} who="thu ngân và quản lý" />,
@@ -57,6 +58,7 @@ export const router = createBrowserRouter([
               { path: '/nhan-su', lazy: async () => ({ Component: (await import('@/features/hr/pages/EmployeesPage')).EmployeesPage }) },
               { path: '/nhan-su/moi', lazy: async () => ({ Component: (await import('@/features/hr/pages/EmployeePage')).EmployeePage }) },
               { path: '/nhan-su/:id', lazy: async () => ({ Component: (await import('@/features/hr/pages/EmployeePage')).EmployeePage }) },
+              { path: '/luong', lazy: async () => ({ Component: (await import('@/features/payroll/pages/PayrollPage')).PayrollPage }) },
             ],
           },
         ],

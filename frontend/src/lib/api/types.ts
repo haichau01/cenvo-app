@@ -120,3 +120,11 @@ export type Holiday = Schemas[`${Attendance}.Application.Holidays.HolidayDto`]
 export type HolidayInput = Schemas[`${Attendance}.Application.Holidays.HolidayInput`]
 export type ApprovalStatus = Schemas[`${Attendance}.Domain.ApprovalStatus`]
 export type PunchMethod = Schemas[`${Attendance}.Domain.PunchMethod`]
+
+// Payroll
+type Payroll = 'Cenvo.Modules.Payroll'
+export type PayrollMonth = Schemas[`${Payroll}.Application.Payrolls.PayrollMonthDto`]
+export type Payslip = Schemas[`${Payroll}.Application.Payrolls.PayslipDto`]
+export type PayslipEntry = Schemas[`${Payroll}.Application.Payrolls.PayslipEntryDto`]
+export type MyPayslip = Schemas[`${Payroll}.Application.Payrolls.MyPayslipDto`]
+export type PayslipEntryKind = Schemas[`${Payroll}.Domain.PayslipEntryKind`]

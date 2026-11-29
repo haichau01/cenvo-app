@@ -171,8 +171,28 @@ public class TimesheetTests
         Assert.Equal(2 + 3 + 1, totals.PaidDays);
         Assert.Equal(45, totals.OvertimeMinutes);
         Assert.Equal(30, totals.HolidayOvertimeMinutes);
+        Assert.Equal(30 * 3m, totals.HolidayOvertimeWeightedMinutes);
         Assert.Equal(1, totals.LateCount);
         Assert.Equal(4 * 480, totals.WorkedMinutes);
+    }
+
+    [Fact]
+    public void Holidays_off_are_paid_only_while_employed()
+    {
+        var first = new DateOnly(2026, 9, 2);
+        var last = new DateOnly(2026, 9, 28);
+        var holidays = new Dictionary<DateOnly, decimal> { [first] = 3m, [last] = 2m };
+        var punches = new[] { Worked(new DateOnly(2026, 9, 10)) };
+
+        var hiredAfter = Timesheet.Calculate(punches, [], holidays, new Cenvo.Modules.Hr.Contracts.EmploymentPeriod(new DateOnly(2026, 9, 10), null));
+        Assert.Equal(1, hiredAfter.HolidaysOff); // only the 28th
+        Assert.Equal(1 + 1, hiredAfter.PaidDays);
+
+        var leftBefore = Timesheet.Calculate(punches, [], holidays,
+            new Cenvo.Modules.Hr.Contracts.EmploymentPeriod(new DateOnly(2025, 1, 1), new DateOnly(2026, 9, 15)));
+        Assert.Equal(1, leftBefore.HolidaysOff); // only the 2nd
+
+        Assert.Equal(2, Timesheet.Calculate(punches, [], holidays).HolidaysOff); // no HR profile: every holiday
     }
 
     [Fact]
