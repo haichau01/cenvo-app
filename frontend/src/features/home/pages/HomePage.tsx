@@ -36,6 +36,7 @@ export function HomePage() {
           <ScreenLink to="/lich-cua-toi" module="core">Lịch của tôi</ScreenLink>
           <ScreenLink to="/cham-cong" module="core">Chấm công của tôi</ScreenLink>
           <ScreenLink to="/luong-cua-toi" module="core">Lương của tôi</ScreenLink>
+          <ScreenLink to="/bao-hong" module="core">Báo hỏng thiết bị</ScreenLink>
           {canCheckout(user) && <ScreenLink to="/may-cham-cong" module="core">Máy chấm công</ScreenLink>}
           <ScreenLink to="/pos" module="cafe">Mở màn bán hàng</ScreenLink>
           <ScreenLink to="/pha-che" module="cafe">Màn pha chế</ScreenLink>
@@ -49,6 +50,7 @@ export function HomePage() {
           {isManager(user) && <ScreenLink to="/cham-cong/quan-ly" module="core">Chấm công</ScreenLink>}
           {isManager(user) && <ScreenLink to="/thuong-phat" module="core">Thưởng, phạt, tạm ứng</ScreenLink>}
           {isOwner(user) && <ScreenLink to="/luong" module="core">Bảng lương</ScreenLink>}
+          {isManager(user) && <ScreenLink to="/thiet-bi" module="core">Thiết bị</ScreenLink>}
         </nav>
       </main>
     </div>

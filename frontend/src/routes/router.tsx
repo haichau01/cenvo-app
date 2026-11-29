@@ -20,6 +20,7 @@ export const router = createBrowserRouter([
       { path: '/yeu-cau-ca', lazy: async () => ({ Component: (await import('@/features/schedule/pages/MyRequestsPage')).MyRequestsPage }) },
       { path: '/cham-cong', lazy: async () => ({ Component: (await import('@/features/attendance/pages/MyAttendancePage')).MyAttendancePage }) },
       { path: '/luong-cua-toi', lazy: async () => ({ Component: (await import('@/features/payroll/pages/MyPayslipsPage')).MyPayslipsPage }) },
+      { path: '/bao-hong', lazy: async () => ({ Component: (await import('@/features/equipment/pages/ReportFaultPage')).ReportFaultPage }) },
       { path: '/cham-cong/quet', lazy: async () => ({ Component: (await import('@/features/attendance/pages/PunchPage')).PunchPage }) },
       {
         element: <RequireRole allow={canCheckout} who="thu ngân và quản lý" />,
@@ -52,6 +53,9 @@ export const router = createBrowserRouter([
               { path: '/lich-truc', lazy: async () => ({ Component: (await import('@/features/schedule/pages/SchedulePage')).SchedulePage }) },
               { path: '/lich-truc/yeu-cau', lazy: async () => ({ Component: (await import('@/features/schedule/pages/RequestsReviewPage')).RequestsReviewPage }) },
               { path: '/cham-cong/quan-ly', lazy: async () => ({ Component: (await import('@/features/attendance/pages/AttendancePage')).AttendancePage }) },
+              { path: '/thiet-bi', lazy: async () => ({ Component: (await import('@/features/equipment/pages/AssetsPage')).AssetsPage }) },
+              { path: '/thiet-bi/phieu', lazy: async () => ({ Component: (await import('@/features/equipment/pages/WorksPage')).WorksPage }) },
+              { path: '/thiet-bi/:id', lazy: async () => ({ Component: (await import('@/features/equipment/pages/AssetPage')).AssetPage }) },
             ],
           },
           {
