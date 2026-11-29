@@ -16,10 +16,27 @@ public class Product : BaseEntity, ISoftDelete
     [Precision(18, 3)] public decimal MinStock { get; set; }
     /// <summary>Whether stock is tracked. Prepared drinks are not — inventory deducts by recipe.</summary>
     public bool TrackStock { get; set; } = true;
+    /// <summary>Each unit carries a serial number, entered when it is received and picked when it is sold or moved.</summary>
+    public bool HasSerial { get; set; }
+    /// <summary>Warranty given to the buyer, in months (0 = none).</summary>
+    public int WarrantyMonths { get; set; }
     public bool IsActive { get; set; } = true;
     public string? ImageUrl { get; set; }
     public bool IsDeleted { get; set; }
     public List<ProductUnit> Units { get; set; } = [];
+
+    public const int MaxWarrantyMonths = 120;
+
+    /// <param name="hasStock">The product already has stock movements: serial tracking can no longer be switched.</param>
+    public void SetSerialTracking(bool hasSerial, int warrantyMonths, bool hasStock)
+    {
+        // Café and car wash issue stock without serials, so only merchandise may carry them.
+        if (hasSerial && (!TrackStock || Kind != ProductKind.Merchandise)) throw new BusinessException(CatalogErrors.SerialNeedsStock);
+        if (warrantyMonths is < 0 or > MaxWarrantyMonths) throw new BusinessException(CatalogErrors.InvalidWarranty);
+        if (hasSerial != HasSerial && hasStock) throw new BusinessException(CatalogErrors.SerialLocked);
+        HasSerial = hasSerial;
+        WarrantyMonths = warrantyMonths;
+    }
 
     /// <summary>Replaces the conversion units (skips the base unit and factors ≤ 0).</summary>
     public void SetUnits(IEnumerable<(Guid UnitId, decimal Factor)> units)

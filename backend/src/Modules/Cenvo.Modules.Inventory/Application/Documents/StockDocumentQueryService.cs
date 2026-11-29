@@ -83,7 +83,7 @@ public class StockDocumentQueryService(AppDbContext db, ICurrentUser user)
             var product = products[l.ProductId];
             return new StockDocumentLineDto(l.Id, l.ProductId, product.Code, product.Name, l.UnitId,
                 unitNames.GetValueOrDefault(l.UnitId ?? product.BaseUnitId, ""), l.Quantity, l.BaseQuantity,
-                l.SystemQuantity, l.UnitPrice, l.Amount, l.Note);
+                l.SystemQuantity, l.UnitPrice, l.Amount, l.Note, l.Serials);
         }).ToList();
     }
 

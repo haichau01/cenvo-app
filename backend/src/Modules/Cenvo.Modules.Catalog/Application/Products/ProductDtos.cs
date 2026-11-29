@@ -3,7 +3,8 @@ namespace Cenvo.Modules.Catalog.Application.Products;
 public record ProductUnitInput(Guid UnitId, decimal Factor);
 
 public record ProductInput(string Code, string Name, ProductKind Kind, Guid? CategoryId, Guid BaseUnitId,
-    decimal DefaultPrice, decimal MinStock, bool TrackStock, bool IsActive, string? ImageUrl, ProductUnitInput[]? Units);
+    decimal DefaultPrice, decimal MinStock, bool TrackStock, bool IsActive, string? ImageUrl, ProductUnitInput[]? Units,
+    bool HasSerial = false, int WarrantyMonths = 0);
 
 public record ProductUnitDto(Guid UnitId, string UnitName, decimal Factor);
 
@@ -23,6 +24,8 @@ public record ProductDto
     public required decimal Price { get; init; }
     public required decimal MinStock { get; init; }
     public required bool TrackStock { get; init; }
+    public required bool HasSerial { get; init; }
+    public required int WarrantyMonths { get; init; }
     public required bool IsActive { get; init; }
     public string? ImageUrl { get; init; }
     public required ProductUnitDto[] Units { get; init; }

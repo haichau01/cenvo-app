@@ -18,6 +18,22 @@ public class InventoryModel : IModuleModel
             e.Property(x => x.Note).HasMaxLength(2000);
             e.Ignore(x => x.IsAwaitingReceipt);
         });
+        mb.Entity<StockSerial>(e =>
+        {
+            e.HasIndex(x => new { x.ProductId, x.SerialNo }).IsUnique();
+            e.HasIndex(x => new { x.BranchId, x.ProductId, x.Status });
+            e.Property(x => x.SerialNo).HasMaxLength(StockSerial.MaxLength);
+            e.Property(x => x.LastDocumentCode).HasMaxLength(30);
+            e.HasMany(x => x.Events).WithOne().HasForeignKey(x => x.SerialId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<Product>().WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<Warehouse>().WithMany().HasForeignKey(x => x.WarehouseId).OnDelete(DeleteBehavior.Restrict);
+        });
+        mb.Entity<StockSerialEvent>(e =>
+        {
+            e.HasIndex(x => new { x.SerialId, x.Sequence }).IsUnique();
+            e.HasIndex(x => x.DocumentId);
+            e.Property(x => x.DocumentCode).HasMaxLength(30);
+        });
         mb.Entity<StockDocumentLine>(e =>
         {
             e.HasOne<Product>().WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Restrict);

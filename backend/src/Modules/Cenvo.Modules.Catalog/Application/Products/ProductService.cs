@@ -9,8 +9,8 @@ public class ProductService(AppDbContext db, IProductUsageChecker usage)
             throw new BusinessException(CatalogErrors.DuplicateCode(code));
 
         var product = id == null ? db.Add(new Product()).Entity : await LoadWithUnits(id.Value, ct);
-        if (id != null && product.BaseUnitId != input.BaseUnitId && await usage.HasStockMovements(product.Id, ct))
-            throw new BusinessException(CatalogErrors.BaseUnitLocked);
+        var hasStock = id != null && await usage.HasStockMovements(product.Id, ct);
+        if (hasStock && product.BaseUnitId != input.BaseUnitId) throw new BusinessException(CatalogErrors.BaseUnitLocked);
 
         product.Code = code;
         product.Name = input.Name.Trim();
@@ -20,6 +20,7 @@ public class ProductService(AppDbContext db, IProductUsageChecker usage)
         product.DefaultPrice = input.DefaultPrice;
         product.MinStock = input.MinStock;
         product.TrackStock = input.TrackStock;
+        product.SetSerialTracking(input.HasSerial, input.WarrantyMonths, hasStock);
         product.IsActive = input.IsActive;
         product.ImageUrl = input.ImageUrl;
         product.SetUnits((input.Units ?? []).Select(u => (u.UnitId, u.Factor)));

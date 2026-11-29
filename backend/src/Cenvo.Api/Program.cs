@@ -19,6 +19,7 @@ using Cenvo.Modules.Attendance.Contracts;
 using Cenvo.Modules.Attendance.Persistence;
 using Cenvo.Modules.Payroll.Persistence;
 using Cenvo.Modules.Equipment.Persistence;
+using Cenvo.Modules.Retail.Persistence;
 using Cenvo.Modules.Inventory.Persistence;
 using Cenvo.Modules.Organization.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -37,7 +38,8 @@ builder.Services.AddScoped<ICurrentUser>(sp => sp.GetRequiredService<CurrentUser
 builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("Default")
                                    ?? throw new InvalidOperationException("Thiếu ConnectionStrings:Default"));
 foreach (var module in new[] { typeof(OrganizationModel), typeof(CatalogModel), typeof(InventoryModel), typeof(CafeModel), typeof(CarWashModel),
-             typeof(HrModel), typeof(ScheduleModel), typeof(AttendanceModel), typeof(PayrollModel), typeof(EquipmentModel) })
+             typeof(HrModel), typeof(ScheduleModel), typeof(AttendanceModel), typeof(PayrollModel), typeof(EquipmentModel),
+             typeof(RetailModel) })
     builder.Services.AddModule(module.Assembly);
 builder.Services.AddScoped<IKitchenNotifier, KitchenNotifier>();
 builder.Services.AddScoped<IWashNotifier, WashNotifier>();
@@ -128,6 +130,7 @@ app.MapScheduleEndpoints();
 app.MapAttendanceEndpoints();
 app.MapPayrollEndpoints();
 app.MapEquipmentEndpoints();
+app.MapRetailEndpoints();
 app.MapHub<KitchenHub>("/hubs/kitchen");
 app.MapHub<WashHub>("/hubs/carwash");
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
