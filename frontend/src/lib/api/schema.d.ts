@@ -6541,6 +6541,666 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/equipment/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    includeRetired?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.AssetListItemDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.AssetInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/assets/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.AssetDetailDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.AssetInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/assets/{id}/retire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.RetireInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/assets/{id}/run-reading": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.RunReadingInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/assets/{id}/usages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.UsageInput"][];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/assets/{id}/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.PlanInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/assets/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.AssetOptionDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Works.RepairReportInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/plans/{planId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    planId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.PlanInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/maintenance/due": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.DueMaintenanceDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/maintenance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Works.MaintenanceInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/works": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    status?: components["schemas"]["Cenvo.Modules.Equipment.Domain.WorkStatus"];
+                    kind?: components["schemas"]["Cenvo.Modules.Equipment.Domain.WorkKind"];
+                    assetId?: string;
+                    from?: string;
+                    to?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Works.WorkListItemDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/works/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Works.WorkDetailDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs/{id}/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Works.AssignInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/repairs/{id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Works.CompleteInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/equipment/works/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Equipment.Application.Works.CancelWorkInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -7788,6 +8448,299 @@ export interface components {
         };
         /** @enum {string} */
         "Cenvo.Modules.Catalog.Domain.ProductKind": "Ingredient" | "FinishedGood" | "Merchandise" | "Supply";
+        "Cenvo.Modules.Equipment.Application.Assets.AssetDetailDto": {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            category?: string | null;
+            serialNumber?: string | null;
+            supplier?: string | null;
+            status: components["schemas"]["Cenvo.Modules.Equipment.Domain.AssetStatus"];
+            /** Format: date */
+            purchasedOn: string;
+            /** Format: double */
+            purchasePrice: number;
+            /** Format: double */
+            salvageValue: number;
+            /** Format: int32 */
+            usefulMonths: number;
+            /** Format: date */
+            warrantyUntil?: string | null;
+            /** Format: date */
+            retiredOn?: string | null;
+            retireReason?: string | null;
+            note?: string | null;
+            /** Format: double */
+            runHours: number;
+            depreciation: components["schemas"]["Cenvo.Modules.Equipment.Domain.Calculations.DepreciationState"];
+            usages: components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.UsageDto"][];
+            plans: components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.PlanDto"][];
+            recentRuns: components["schemas"]["Cenvo.Modules.Equipment.Application.Assets.RunEntryDto"][];
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.AssetInput": {
+            code: string;
+            name: string;
+            category?: string | null;
+            serialNumber?: string | null;
+            supplier?: string | null;
+            /** Format: date */
+            purchasedOn: string;
+            /** Format: double */
+            purchasePrice: number;
+            /** Format: double */
+            salvageValue: number;
+            /** Format: int32 */
+            usefulMonths: number;
+            /** Format: date */
+            warrantyUntil?: string | null;
+            note?: string | null;
+            /** Format: double */
+            openingRunHours?: number | null;
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.AssetListItemDto": {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            category?: string | null;
+            status: components["schemas"]["Cenvo.Modules.Equipment.Domain.AssetStatus"];
+            /** Format: date */
+            purchasedOn: string;
+            /** Format: double */
+            purchasePrice: number;
+            /** Format: date */
+            warrantyUntil?: string | null;
+            /** Format: double */
+            runHours: number;
+            /** Format: double */
+            monthlyDepreciation: number;
+            /** Format: double */
+            bookValue: number;
+            /** Format: int32 */
+            openRepairs: number;
+            maintenance: components["schemas"]["Cenvo.Modules.Equipment.Domain.MaintenanceDue"];
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.AssetOptionDto": {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            status: components["schemas"]["Cenvo.Modules.Equipment.Domain.AssetStatus"];
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.DueMaintenanceDto": {
+            /** Format: uuid */
+            planId: string;
+            planName: string;
+            /** Format: uuid */
+            assetId: string;
+            assetCode: string;
+            assetName: string;
+            /** Format: date */
+            dueOn?: string | null;
+            /** Format: int32 */
+            daysLeft?: number | null;
+            /** Format: double */
+            runHoursLeft?: number | null;
+            status: components["schemas"]["Cenvo.Modules.Equipment.Domain.MaintenanceDue"];
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.PlanDto": {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: int32 */
+            intervalDays?: number | null;
+            /** Format: int32 */
+            intervalRunHours?: number | null;
+            isActive: boolean;
+            /** Format: date */
+            lastDoneOn?: string | null;
+            /** Format: date */
+            dueOn?: string | null;
+            /** Format: int32 */
+            daysLeft?: number | null;
+            /** Format: double */
+            dueAtRunHours?: number | null;
+            /** Format: double */
+            runHoursLeft?: number | null;
+            status: components["schemas"]["Cenvo.Modules.Equipment.Domain.MaintenanceDue"];
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.PlanInput": {
+            name: string;
+            /** Format: int32 */
+            intervalDays?: number | null;
+            /** Format: int32 */
+            intervalRunHours?: number | null;
+            isActive: boolean;
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.RetireInput": {
+            /** Format: date */
+            retiredOn: string;
+            reason: string;
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.RunEntryDto": {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            at: string;
+            /** Format: int32 */
+            minutes: number;
+            source: components["schemas"]["Cenvo.Modules.Equipment.Domain.RunSource"];
+            refCode: string | null;
+            note: string | null;
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.RunReadingInput": {
+            /** Format: double */
+            runHours: number;
+            note: string;
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.UsageDto": {
+            /** Format: uuid */
+            offeringId: string;
+            offeringName: string;
+            /** Format: int32 */
+            minutes: number;
+        };
+        "Cenvo.Modules.Equipment.Application.Assets.UsageInput": {
+            /** Format: uuid */
+            offeringId: string;
+            /** Format: int32 */
+            minutes: number;
+        };
+        "Cenvo.Modules.Equipment.Application.Works.AssignInput": {
+            assigneeName: string;
+        };
+        "Cenvo.Modules.Equipment.Application.Works.CancelWorkInput": {
+            reason: string;
+        };
+        "Cenvo.Modules.Equipment.Application.Works.CompleteInput": {
+            /** Format: date */
+            doneOn: string;
+            /** Format: double */
+            laborCost: number;
+            note?: string | null;
+            parts: components["schemas"]["Cenvo.Modules.Equipment.Application.Works.PartInput"][];
+        };
+        "Cenvo.Modules.Equipment.Application.Works.MaintenanceInput": {
+            /** Format: uuid */
+            assetId: string;
+            /** Format: uuid */
+            planId?: string | null;
+            title?: string | null;
+            /** Format: date */
+            doneOn: string;
+            /** Format: double */
+            laborCost: number;
+            note?: string | null;
+            parts: components["schemas"]["Cenvo.Modules.Equipment.Application.Works.PartInput"][];
+        };
+        "Cenvo.Modules.Equipment.Application.Works.PartInput": {
+            /** Format: uuid */
+            productId: string;
+            /** Format: uuid */
+            unitId?: string | null;
+            /** Format: double */
+            quantity: number;
+        };
+        "Cenvo.Modules.Equipment.Application.Works.RepairReportInput": {
+            /** Format: uuid */
+            assetId: string;
+            title: string;
+            description?: string | null;
+            stopsMachine: boolean;
+        };
+        "Cenvo.Modules.Equipment.Application.Works.WorkDetailDto": {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            kind: components["schemas"]["Cenvo.Modules.Equipment.Domain.WorkKind"];
+            status: components["schemas"]["Cenvo.Modules.Equipment.Domain.WorkStatus"];
+            /** Format: uuid */
+            assetId: string;
+            assetCode: string;
+            assetName: string;
+            /** Format: uuid */
+            planId?: string | null;
+            title: string;
+            description?: string | null;
+            stopsMachine: boolean;
+            /** Format: date-time */
+            reportedAt: string;
+            reportedByName: string;
+            assigneeName?: string | null;
+            /** Format: date-time */
+            assignedAt?: string | null;
+            /** Format: date */
+            doneOn?: string | null;
+            /** Format: double */
+            runHoursAtDone?: number | null;
+            /** Format: double */
+            laborCost: number;
+            /** Format: double */
+            partsCost: number;
+            /** Format: double */
+            totalCost: number;
+            note?: string | null;
+            /** Format: date-time */
+            cancelledAt?: string | null;
+            cancelReason?: string | null;
+            cancelledByName?: string | null;
+            parts: components["schemas"]["Cenvo.Modules.Equipment.Application.Works.WorkPartDto"][];
+        };
+        "Cenvo.Modules.Equipment.Application.Works.WorkListItemDto": {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            kind: components["schemas"]["Cenvo.Modules.Equipment.Domain.WorkKind"];
+            status: components["schemas"]["Cenvo.Modules.Equipment.Domain.WorkStatus"];
+            /** Format: uuid */
+            assetId: string;
+            assetCode: string;
+            assetName: string;
+            title: string;
+            stopsMachine: boolean;
+            /** Format: date-time */
+            reportedAt: string;
+            reportedByName: string;
+            assigneeName: string | null;
+            /** Format: date */
+            doneOn: string | null;
+            /** Format: double */
+            totalCost: number;
+        };
+        "Cenvo.Modules.Equipment.Application.Works.WorkPartDto": {
+            /** Format: uuid */
+            productId: string;
+            productName: string;
+            /** Format: uuid */
+            unitId?: string | null;
+            /** Format: double */
+            quantity: number;
+            /** Format: double */
+            baseQuantity: number;
+            /** Format: double */
+            amount: number;
+        };
+        /** @enum {string} */
+        "Cenvo.Modules.Equipment.Domain.AssetStatus": "InUse" | "Broken" | "Retired";
+        "Cenvo.Modules.Equipment.Domain.Calculations.DepreciationState": {
+            /** Format: double */
+            monthly: number;
+            /** Format: int32 */
+            monthsElapsed: number;
+            /** Format: double */
+            accumulated: number;
+            /** Format: double */
+            bookValue: number;
+        };
+        /** @enum {string} */
+        "Cenvo.Modules.Equipment.Domain.MaintenanceDue": "Ok" | "DueSoon" | "Overdue";
+        /** @enum {string} */
+        "Cenvo.Modules.Equipment.Domain.RunSource": "Wash" | "WashCancelled" | "Manual";
+        /** @enum {string} */
+        "Cenvo.Modules.Equipment.Domain.WorkKind": "Maintenance" | "Repair";
+        /** @enum {string} */
+        "Cenvo.Modules.Equipment.Domain.WorkStatus": "Reported" | "InProgress" | "Done" | "Cancelled";
         "Cenvo.Modules.Hr.Application.Adjustments.AdjustmentDto": {
             /** Format: uuid */
             id: string;

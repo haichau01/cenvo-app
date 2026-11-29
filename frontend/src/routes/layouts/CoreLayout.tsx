@@ -22,6 +22,11 @@ interface NavSection {
 
 const SECTIONS: NavSection[] = [
   { title: 'Báo cáo', items: [{ to: '/bao-cao', label: 'Doanh thu' }], visible: isManager },
+  {
+    title: 'Thiết bị',
+    items: [{ to: '/thiet-bi', label: 'Thiết bị', end: true }, { to: '/thiet-bi/phieu', label: 'Sửa chữa, bảo trì' }],
+    visible: isManager,
+  },
   { title: 'Kho', items: [{ to: '/kho/ton-kho', label: 'Tồn kho' }, { to: '/kho/phieu', label: 'Phiếu kho' }], visible: canManageStock },
   { title: 'Cà phê', items: [{ to: '/pos', label: 'Bán hàng' }, { to: '/pha-che', label: 'Pha chế' }] },
   { title: 'Rửa xe', items: [{ to: '/rua-xe', label: 'Hàng chờ', end: true }, { to: '/rua-xe/khach-hang', label: 'Khách hàng' }], visible: canWash },

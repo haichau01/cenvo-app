@@ -251,7 +251,24 @@
     - `/lich-truc/yeu-cau` (quản lý): duyệt hoặc từ chối kèm lý do, xem ai rảnh 2 tuần tới.
     - Cài đặt lịch trực có thêm "báo trước (giờ)". Form nhân viên có thêm "Phép năm".
   - Kiểm chứng: `dotnet test` 206/206; `npm test` 89/89, lint, tsc, build sạch; Playwright 390×844 và 1440×900 (dữ liệu mock), không lỗi console.
-- **Việc tiếp theo:** theo PLAN là GĐ thiết bị ô tô (tài sản, bảo trì, giờ chạy). Khi có tài khoản Zalo OA/SMS: cài `IReminderSender` thật.
+- **Thiết bị ô tô (nhánh `feat/equipment`, 2026-11-29):** module `Cenvo.Modules.Equipment` (phụ thuộc CarWash).
+  - Nghiệp vụ người dùng chốt:
+    - Giờ chạy: mỗi dịch vụ rửa khai báo số phút cố định cho từng máy. Rửa xong thì cộng (`WashRunTimeHandler`), hủy phiếu đã rửa thì bút toán trừ lại.
+    - Giờ chạy là sổ chỉ ghi thêm (`AssetRunEntry`), không có bộ đếm trên máy nên không ghi đè khi rửa đồng thời. Quản lý chỉnh theo đồng hồ máy bằng một dòng chênh lệch.
+    - Bảo trì định kỳ theo ngày và/hoặc giờ chạy, cái nào đến trước thì nhắc. Sắp đến hạn: còn ≤ 7 ngày hoặc ≤ 10% chu kỳ giờ (tối thiểu 1 giờ). Ghi bảo trì xong thì dời mốc; hủy phiếu thì mốc về lần còn hiệu lực gần nhất.
+    - Sửa chữa: nhân viên báo hỏng → quản lý giao người sửa → hoàn tất (tiền công + phụ tùng xuất kho). Có cờ "máy ngừng" → máy hiện Đang hỏng tới khi đóng phiếu.
+    - Phụ tùng xuất kho qua contract mới `IInternalStockIssuer` (phiếu xuất dùng nội bộ XN, theo chính sách tồn âm của chi nhánh), giá vốn bình quân cộng vào chi phí. Hủy phiếu đã xong thì trả phụ tùng về kho.
+    - Khấu hao đường thẳng theo tháng (`Depreciation`, hàm thuần): tháng mua tính đủ tháng, tháng cuối gánh phần làm tròn, ngừng sau tháng thanh lý. `ForMonth` dành cho báo cáo lợi nhuận ở GĐ Báo cáo.
+  - Inventory: tách lõi `RefIssueService` dùng chung cho `SaleStockIssuer` và `InternalStockIssuer`; `StockDocument.CreateSaleIssue` → `CreateRefIssue(type, ...)`.
+  - Migration `AddEquipment`: chỉ tạo bảng mới.
+  - Frontend:
+    - `/thiet-bi`: danh sách máy, khối "Cần bảo trì".
+    - `/thiet-bi/:id`: thông tin + khấu hao, bảo trì định kỳ, dịch vụ dùng máy, giờ chạy, lịch sử phiếu.
+    - `/thiet-bi/phieu`: phiếu sửa chữa/bảo trì (giao sửa, hoàn tất, hủy).
+    - `/bao-hong` (điện thoại, mọi nhân viên).
+  - Kiểm chứng: `dotnet test` 219/219; `npm test` 93/93, lint, build sạch. Chưa chụp màn hình (không có Playwright trên máy).
+  - Để sau: ảnh kèm báo hỏng.
+- **Việc tiếp theo:** theo PLAN là GĐ3 bán gia dụng hoặc GĐ5 Báo cáo & Dashboard. Khi có tài khoản Zalo OA/SMS: cài `IReminderSender` thật.
 - Còn treo: 2 cảnh báo EF về global filter (Unit ↔ ProductUnit, Branch ↔ UserBranch). Chưa ảnh hưởng hành vi.
 
 > Phần dưới là nhật ký quá trình refactor, giữ lại để tham khảo.
