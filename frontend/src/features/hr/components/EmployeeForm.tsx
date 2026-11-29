@@ -32,6 +32,7 @@ function initial(employee: EmployeeDetail | null): EmployeeInput {
     birthDate: profile?.birthDate ?? null,
     address: profile?.address ?? '',
     note: profile?.note ?? '',
+    annualLeaveDays: profile?.annualLeaveDays ?? 12,
   }
 }
 
@@ -72,6 +73,8 @@ export function EmployeeForm({ employee, busy, error, onSubmit }: EmployeeFormPr
             onChange={(e) => set('nationalId', e.target.value)} />
           <TextField label="Số điện thoại" inputMode="tel" maxLength={15} value={form.phone ?? ''} onChange={(e) => set('phone', e.target.value)} />
           <TextField label="Ngày sinh" type="date" value={form.birthDate ?? ''} onChange={(e) => set('birthDate', e.target.value)} />
+          <TextField label="Phép năm (ngày, có lương)" type="number" min={0} max={30} value={form.annualLeaveDays ?? 12}
+            onChange={(e) => set('annualLeaveDays', e.target.valueAsNumber)} />
         </div>
         <TextField label="Địa chỉ" maxLength={200} value={form.address ?? ''} onChange={(e) => set('address', e.target.value)} />
         <TextField label="Ghi chú" maxLength={300} value={form.note ?? ''} onChange={(e) => set('note', e.target.value)} />

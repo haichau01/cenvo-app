@@ -39,6 +39,8 @@ public class Payslip
     public int WorkDays { get; set; }
     public int HolidaysWorked { get; set; }
     public int HolidaysOff { get; set; }
+    public int PaidLeaveDays { get; set; }
+    public int UnpaidLeaveShifts { get; set; }
     public int AbsentShifts { get; set; }
     public int LateCount { get; set; }
     public int OvertimeMinutes { get; set; }
@@ -88,7 +90,8 @@ public class Payslip
             EmployeeId = s.EmployeeId, EmployeeName = s.EmployeeName, Department = s.Department, Position = s.Position,
             MonthlySalary = s.MonthlySalary, Allowance = s.Allowance, OvertimeHourlyRate = s.OvertimeHourlyRate,
             DaysInMonth = s.DaysInMonth, PaidDays = t?.PaidDays ?? 0, WorkDays = t?.WorkDays ?? 0,
-            HolidaysWorked = t?.HolidaysWorked ?? 0, HolidaysOff = t?.HolidaysOff ?? 0, AbsentShifts = t?.AbsentShifts ?? 0,
+            HolidaysWorked = t?.HolidaysWorked ?? 0, HolidaysOff = t?.HolidaysOff ?? 0,
+            PaidLeaveDays = t?.PaidLeaveDays ?? 0, UnpaidLeaveShifts = t?.UnpaidLeaveShifts ?? 0, AbsentShifts = t?.AbsentShifts ?? 0,
             LateCount = t?.LateCount ?? 0, OvertimeMinutes = t?.OvertimeMinutes ?? 0, HolidayOvertimeMinutes = t?.HolidayOvertimeMinutes ?? 0,
             CommissionTickets = s.CommissionTickets,
             BasePay = figures.BasePay, AllowancePay = figures.AllowancePay, OvertimePay = figures.OvertimePay,

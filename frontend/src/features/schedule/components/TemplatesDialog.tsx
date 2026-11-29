@@ -4,7 +4,7 @@ import { Dialog } from '@/components/ui/Dialog'
 import { FormError } from '@/components/ui/FormError'
 import { TextField } from '@/components/ui/TextField'
 import { toast } from '@/components/ui/toastStore'
-import type { Department, ShiftTemplate, ShiftTemplateInput } from '@/lib/api/types'
+import type { Department, ScheduleSettings, ShiftTemplate, ShiftTemplateInput } from '@/lib/api/types'
 import { useDeleteTemplate, useSaveScheduleSettings, useSaveTemplate, useScheduleSettings, useTemplates } from '../api/schedule'
 import { DEPARTMENT_SHORT, shiftHours, timeLabel } from '../lib/week'
 
@@ -17,7 +17,7 @@ export function TemplatesDialog({ open, onClose }: { open: boolean; onClose: () 
   return (
     <Dialog open={open} onClose={onClose} title="Ca làm của chi nhánh" className="w-[min(46rem,calc(100vw-2rem))]">
       <div className="flex flex-col gap-5">
-        <WeeklyLimit />
+        <ScheduleLimits />
         <ul className="divide-y divide-line rounded-(--radius-control) border border-line">
           {(templates.data ?? []).map((t) => (
             <li key={t.id} className="flex items-center gap-4 px-4 py-2">
@@ -41,21 +41,25 @@ export function TemplatesDialog({ open, onClose }: { open: boolean; onClose: () 
   )
 }
 
-function WeeklyLimit() {
+function ScheduleLimits() {
   const settings = useScheduleSettings()
   const save = useSaveScheduleSettings()
-  const [hours, setHours] = useState<number | null>(null)
-  const value = hours ?? settings.data?.maxWeeklyHours ?? 48
+  const [draft, setDraft] = useState<ScheduleSettings | null>(null)
+  const value = draft ?? settings.data ?? { maxWeeklyHours: 48, requestLeadHours: 24 }
+  const changed = draft !== null
+    && (draft.maxWeeklyHours !== settings.data?.maxWeeklyHours || draft.requestLeadHours !== settings.data?.requestLeadHours)
+
+  function handleSave() {
+    save.mutate(value, { onSuccess: () => { toast.success('Đã lưu cài đặt lịch trực'); setDraft(null) } })
+  }
+
   return (
-    <div className="flex items-end gap-3">
-      <TextField label="Cảnh báo khi một người làm quá (giờ/tuần)" type="number" min={1} max={168} value={value}
-        onChange={(e) => setHours(e.target.valueAsNumber)} className="w-80" />
-      {hours !== null && hours !== settings.data?.maxWeeklyHours && (
-        <Button variant="secondary" busy={save.isPending}
-          onClick={() => save.mutate({ maxWeeklyHours: value }, { onSuccess: () => { toast.success('Đã lưu giới hạn giờ'); setHours(null) } })}>
-          Lưu
-        </Button>
-      )}
+    <div className="flex flex-wrap items-end gap-3">
+      <TextField label="Cảnh báo khi một người làm quá (giờ/tuần)" type="number" min={1} max={168} value={value.maxWeeklyHours}
+        onChange={(e) => setDraft({ ...value, maxWeeklyHours: e.target.valueAsNumber })} className="w-72" />
+      <TextField label="Xin nghỉ, đổi ca phải báo trước (giờ)" type="number" min={0} max={168} value={value.requestLeadHours}
+        onChange={(e) => setDraft({ ...value, requestLeadHours: e.target.valueAsNumber })} className="w-72" />
+      {changed && <Button variant="secondary" busy={save.isPending} onClick={handleSave}>Lưu</Button>}
       <FormError message={save.error?.message} />
     </div>
   )

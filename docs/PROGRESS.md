@@ -224,7 +224,34 @@
     - `PhoneShell` và `lib/month.ts` chuyển sang chỗ dùng chung.
   - Kiểm chứng: `dotnet test` 193/193; `npm test` 86/86, lint, build sạch; Playwright 1440×900 và 390×844 (dữ liệu mock), không lỗi console.
   - Sửa luôn: ngày lễ không đi làm chỉ trả công trong thời gian làm việc (từ ngày vào làm đến ngày nghỉ việc).
-- **Việc tiếp theo:** đăng ký ca rảnh / đổi ca / nghỉ phép. Khi có tài khoản Zalo OA/SMS: cài `IReminderSender` thật.
+- **Ca rảnh, đổi ca, nghỉ phép (2026-11-29, GĐ4 bước 5, nhánh `feat/shift-requests` tạo từ `feat/payroll`):** ✅
+  - Người dùng chốt:
+    - Ca rảnh theo cả hai cách: nhân viên báo lịch rảnh, và nhận ca đang thiếu người (quản lý duyệt).
+    - Đổi hoặc nhường ca: đồng nghiệp đồng ý, rồi quản lý duyệt.
+    - Nghỉ phép xin theo từng ca đã xếp, trừ theo số giờ của ca.
+    - Phép năm có lương: mặc định 12 ngày/năm, Admin sửa theo từng người. Năm vào làm chia theo số tháng còn lại, làm tròn xuống. Không cộng dồn sang năm sau. Hết phép thì nghỉ không lương.
+    - Quản lý chi nhánh duyệt phép, không ai tự duyệt đơn của mình. Mỗi chi nhánh tự đặt số giờ phải báo trước.
+  - Backend (Schedule):
+    - Entity mới: `Availability`, `ShiftClaim`, `ShiftSwap`, `LeaveRequest`.
+    - `ShiftAssignment.Reassign`.
+    - `OverlapChecker` dùng chung cho xếp ca, nhận ca và đổi ca.
+    - `LeaveAllowance` tính phép theo phút, 1 ngày = 8 giờ.
+    - `ScheduleSettings.RequestLeadHours`.
+    - Contract `IHolidayCalendar`, do Attendance cài.
+    - Duyệt phép thì gỡ ca khỏi lịch. Ca được tính có lương khi phép còn lại đủ cho cả ca. Tháng đã chốt lương thì không duyệt được (`IPayPeriodLock`).
+  - Liên thông:
+    - Nghỉ phép ngày lễ bị chặn, vì ngày lễ vẫn được tính công.
+    - Bảng công cộng ngày phép có lương (`PaidLeaveDays`) vào công tính lương. Người nghỉ phép cả tháng vẫn có tên trong bảng công.
+    - Phiếu lương lưu thêm số ngày phép và số ca nghỉ không lương.
+    - Hồ sơ nhân viên có thêm `AnnualLeaveDays`.
+    - Migration `AddShiftRequests`: dữ liệu cũ nhận mặc định 24 giờ báo trước và 12 ngày phép.
+  - Frontend:
+    - `/lich-cua-toi`: có nút Xin nghỉ / Đổi ca.
+    - `/yeu-cau-ca` (điện thoại): phép còn lại, đổi ca đồng nghiệp gửi tới, ca thiếu người, yêu cầu của tôi, lịch rảnh.
+    - `/lich-truc/yeu-cau` (quản lý): duyệt hoặc từ chối kèm lý do, xem ai rảnh 2 tuần tới.
+    - Cài đặt lịch trực có thêm "báo trước (giờ)". Form nhân viên có thêm "Phép năm".
+  - Kiểm chứng: `dotnet test` 206/206; `npm test` 89/89, lint, tsc, build sạch; Playwright 390×844 và 1440×900 (dữ liệu mock), không lỗi console.
+- **Việc tiếp theo:** theo PLAN là GĐ thiết bị ô tô (tài sản, bảo trì, giờ chạy). Khi có tài khoản Zalo OA/SMS: cài `IReminderSender` thật.
 - Còn treo: 2 cảnh báo EF về global filter (Unit ↔ ProductUnit, Branch ↔ UserBranch). Chưa ảnh hưởng hành vi.
 
 > Phần dưới là nhật ký quá trình refactor, giữ lại để tham khảo.

@@ -3604,6 +3604,756 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/schedule/requests/pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.PendingRequestsDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.AvailabilityDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/claims/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/claims/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.RejectRequestInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/swaps/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/swaps/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.RejectRequestInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/leaves/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/leaves/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.RejectRequestInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/requests/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.MyRequestsDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/open-shifts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.OpenShiftDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/swaps/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    assignmentId: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.ColleagueDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.ClaimInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/claims/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/swaps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.SwapInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/swaps/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/swaps/{id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/swaps/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/leaves": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.LeaveRequestInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string[];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/leaves/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/schedule/availability/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.AvailabilityInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query: {
+                    date: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/payroll": {
         parameters: {
             query?: never;
@@ -6012,6 +6762,10 @@ export interface components {
             holidaysWorked: number;
             /** Format: int32 */
             holidaysOff: number;
+            /** Format: int32 */
+            paidLeaveDays: number;
+            /** Format: int32 */
+            unpaidLeaveShifts: number;
             /** Format: double */
             paidDays: number;
             /** Format: int32 */
@@ -7107,6 +7861,8 @@ export interface components {
             birthDate?: string | null;
             address?: string | null;
             note?: string | null;
+            /** Format: int32 */
+            annualLeaveDays: number;
         };
         "Cenvo.Modules.Hr.Application.Employees.EmployeeListItemDto": {
             /** Format: uuid */
@@ -7143,6 +7899,8 @@ export interface components {
             birthDate: string | null;
             address: string | null;
             note: string | null;
+            /** Format: int32 */
+            annualLeaveDays: number;
         };
         "Cenvo.Modules.Hr.Application.Employees.LeaveInput": {
             /** Format: date */
@@ -7498,6 +8256,10 @@ export interface components {
             /** Format: int32 */
             holidaysOff: number;
             /** Format: int32 */
+            paidLeaveDays: number;
+            /** Format: int32 */
+            unpaidLeaveShifts: number;
+            /** Format: int32 */
             absentShifts: number;
             /** Format: int32 */
             lateCount: number;
@@ -7614,9 +8376,169 @@ export interface components {
             weeklyHours: number;
             overLimit: boolean;
         };
+        "Cenvo.Modules.Schedule.Application.Requests.AvailabilityDto": {
+            /** Format: uuid */
+            employeeId: string;
+            employeeName: string;
+            /** Format: date */
+            date: string;
+            /** Format: time */
+            fromTime: string | null;
+            /** Format: time */
+            toTime: string | null;
+            note: string | null;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.AvailabilityInput": {
+            /** Format: date */
+            date: string;
+            /** Format: time */
+            fromTime?: string | null;
+            /** Format: time */
+            toTime?: string | null;
+            note?: string | null;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.ClaimDto": {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            employeeId: string;
+            employeeName: string;
+            /** Format: date */
+            date: string;
+            shiftName: string;
+            /** Format: date-time */
+            startsAt: string;
+            status: components["schemas"]["Cenvo.Modules.Schedule.Domain.RequestStatus"];
+            reviewedByName: string | null;
+            reviewNote: string | null;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.ClaimInput": {
+            /** Format: uuid */
+            shiftTemplateId: string;
+            /** Format: date */
+            date: string;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.ColleagueDto": {
+            /** Format: uuid */
+            userId: string;
+            fullName: string;
+            shifts: components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.ColleagueShiftDto"][];
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.ColleagueShiftDto": {
+            /** Format: uuid */
+            assignmentId: string;
+            /** Format: date */
+            date: string;
+            shiftName: string;
+            /** Format: time */
+            startTime: string;
+            /** Format: time */
+            endTime: string;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.LeaveBalanceDto": {
+            /** Format: int32 */
+            year: number;
+            /** Format: int32 */
+            entitledMinutes: number;
+            /** Format: int32 */
+            usedMinutes: number;
+            /** Format: int32 */
+            pendingMinutes: number;
+            /** Format: int32 */
+            readonly leftMinutes: number;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.LeaveDto": {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            employeeId: string;
+            employeeName: string;
+            /** Format: date */
+            date: string;
+            shiftName: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: int32 */
+            minutes: number;
+            reason: string;
+            status: components["schemas"]["Cenvo.Modules.Schedule.Domain.RequestStatus"];
+            isPaid: boolean;
+            reviewedByName: string | null;
+            reviewNote: string | null;
+            /** Format: int32 */
+            paidMinutesLeft?: number | null;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.LeaveRequestInput": {
+            assignmentIds: string[];
+            reason: string;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.MyRequestsDto": {
+            claims: components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.ClaimDto"][];
+            swapsOut: components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.SwapDto"][];
+            swapsIn: components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.SwapDto"][];
+            leaves: components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.LeaveDto"][];
+            leaveBalance: components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.LeaveBalanceDto"];
+            availability: components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.AvailabilityDto"][];
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.OpenShiftDto": {
+            /** Format: date */
+            date: string;
+            /** Format: uuid */
+            shiftTemplateId: string;
+            shiftName: string;
+            /** Format: time */
+            startTime: string;
+            /** Format: time */
+            endTime: string;
+            department: components["schemas"]["Cenvo.Modules.Hr.Domain.Department"];
+            /** Format: int32 */
+            missing: number;
+            claimed: boolean;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.PendingRequestsDto": {
+            claims: components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.ClaimDto"][];
+            swaps: components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.SwapDto"][];
+            leaves: components["schemas"]["Cenvo.Modules.Schedule.Application.Requests.LeaveDto"][];
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.RejectRequestInput": {
+            reason: string;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.SwapDto": {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            fromEmployeeId: string;
+            fromEmployeeName: string;
+            /** Format: date */
+            date: string;
+            shiftName: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: uuid */
+            toEmployeeId: string;
+            toEmployeeName: string;
+            /** Format: date */
+            toDate: string | null;
+            toShiftName: string | null;
+            note: string | null;
+            status: components["schemas"]["Cenvo.Modules.Schedule.Domain.SwapStatus"];
+            reviewedByName: string | null;
+            reviewNote: string | null;
+        };
+        "Cenvo.Modules.Schedule.Application.Requests.SwapInput": {
+            /** Format: uuid */
+            assignmentId: string;
+            /** Format: uuid */
+            toEmployeeId: string;
+            /** Format: uuid */
+            toAssignmentId?: string | null;
+            note?: string | null;
+        };
         "Cenvo.Modules.Schedule.Application.Templates.ScheduleSettingsDto": {
             /** Format: int32 */
             maxWeeklyHours: number;
+            /** Format: int32 */
+            requestLeadHours: number;
         };
         "Cenvo.Modules.Schedule.Application.Templates.StaffingNeedDto": {
             department: components["schemas"]["Cenvo.Modules.Hr.Domain.Department"];
@@ -7648,6 +8570,10 @@ export interface components {
             isActive: boolean;
             needs: components["schemas"]["Cenvo.Modules.Schedule.Application.Templates.StaffingNeedDto"][];
         };
+        /** @enum {string} */
+        "Cenvo.Modules.Schedule.Domain.RequestStatus": "Pending" | "Approved" | "Rejected" | "Withdrawn";
+        /** @enum {string} */
+        "Cenvo.Modules.Schedule.Domain.SwapStatus": "AwaitingPeer" | "AwaitingManager" | "Approved" | "Declined" | "Rejected" | "Withdrawn";
         /** @enum {string} */
         "Cenvo.SharedKernel.DocumentStatus": "Draft" | "Posted" | "Cancelled";
     };

@@ -25,7 +25,11 @@ public record TimesheetTotals
     public int HolidaysWorked { get; init; }
     /// <summary>Holidays of the month not worked — paid as one day each.</summary>
     public int HolidaysOff { get; init; }
-    /// <summary>WorkDays + Σ multiplier of holidays worked + HolidaysOff.</summary>
+    /// <summary>Days off on approved paid leave (not worked, not a holiday) — paid as one day each, like a day worked.</summary>
+    public int PaidLeaveDays { get; init; }
+    /// <summary>Shifts off on approved leave that the year's allowance did not cover.</summary>
+    public int UnpaidLeaveShifts { get; init; }
+    /// <summary>WorkDays + Σ multiplier of holidays worked + HolidaysOff + PaidLeaveDays.</summary>
     public decimal PaidDays { get; init; }
     public int WorkedMinutes { get; init; }
     public int LateCount { get; init; }
@@ -48,8 +52,9 @@ public static class Timesheet
 {
     /// <param name="holidays">Holidays of the period → multiplier.</param>
     /// <param name="employment">Holidays off are paid only inside it (not before hiring or after leaving); null = no HR profile, every holiday.</param>
+    /// <param name="leaves">Approved leave of the period (shifts taken off the schedule).</param>
     public static TimesheetTotals Calculate(IReadOnlyCollection<PunchFact> punches, IReadOnlyCollection<PlannedFact> planned,
-        IReadOnlyDictionary<DateOnly, decimal> holidays, EmploymentPeriod? employment = null)
+        IReadOnlyDictionary<DateOnly, decimal> holidays, EmploymentPeriod? employment = null, IReadOnlyCollection<RosterLeave>? leaves = null)
     {
         var counted = punches.Where(p => p.Counts).ToList();
         var workedDates = counted.Select(p => p.WorkDate).ToHashSet();
@@ -57,6 +62,8 @@ public static class Timesheet
         var holidaysWorked = workedDates.Where(holidays.ContainsKey).ToList();
         var workDays = workedDates.Count - holidaysWorked.Count;
         var holidaysOff = holidays.Keys.Count(d => !workedDates.Contains(d) && (employment?.Covers(d) ?? true));
+        var paidLeaveDays = (leaves ?? []).Where(l => l.IsPaid && !workedDates.Contains(l.Date) && !holidays.ContainsKey(l.Date))
+            .Select(l => l.Date).Distinct().Count();
 
         return new TimesheetTotals
         {
@@ -66,7 +73,9 @@ public static class Timesheet
             WorkDays = workDays,
             HolidaysWorked = holidaysWorked.Count,
             HolidaysOff = holidaysOff,
-            PaidDays = workDays + holidaysWorked.Sum(d => holidays[d]) + holidaysOff,
+            PaidLeaveDays = paidLeaveDays,
+            UnpaidLeaveShifts = (leaves ?? []).Count(l => !l.IsPaid),
+            PaidDays = workDays + holidaysWorked.Sum(d => holidays[d]) + holidaysOff + paidLeaveDays,
             WorkedMinutes = counted.Sum(p => p.WorkedMinutes),
             LateCount = counted.Count(p => p.LateMinutes > 0),
             LateMinutes = counted.Sum(p => p.LateMinutes),

@@ -45,6 +45,27 @@ public class RosterQueryService(AppDbContext db) : IShiftRoster
     public Task<RosterShift?> Find(Guid assignmentId, CancellationToken ct) =>
         db.Set<ShiftAssignment>().AsNoTracking().Where(a => a.Id == assignmentId).Select(ToRoster).FirstOrDefaultAsync(ct);
 
+    public Task<List<RosterLeave>> Leaves(DateOnly from, DateOnly to, CancellationToken ct)
+    {
+        EnsureRange(from, to);
+        return db.Set<LeaveRequest>().AsNoTracking()
+            .Where(l => l.Status == RequestStatus.Approved && l.Date >= from && l.Date <= to)
+            .Take(MaxRows)
+            .Select(l => new RosterLeave(l.EmployeeId, l.EmployeeName, l.Date, l.IsPaid))
+            .ToListAsync(ct);
+    }
+
+    /// <remarks>IgnoreQueryFilters: single table, filtered by the person.</remarks>
+    public Task<List<RosterLeave>> LeavesOfEmployee(Guid employeeId, DateOnly from, DateOnly to, CancellationToken ct)
+    {
+        EnsureRange(from, to);
+        return db.Set<LeaveRequest>().IgnoreQueryFilters().AsNoTracking()
+            .Where(l => l.EmployeeId == employeeId && l.Status == RequestStatus.Approved && l.Date >= from && l.Date <= to)
+            .Take(MaxRows)
+            .Select(l => new RosterLeave(l.EmployeeId, l.EmployeeName, l.Date, l.IsPaid))
+            .ToListAsync(ct);
+    }
+
     private static void EnsureRange(DateOnly from, DateOnly to)
     {
         if (to < from || to.DayNumber - from.DayNumber > MaxDays) throw new BusinessException(ScheduleErrors.InvalidRange);

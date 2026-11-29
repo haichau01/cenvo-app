@@ -5,7 +5,8 @@ namespace Cenvo.Modules.Hr.Application.Employees;
 public record EmployeeInput(
     string UserName, string FullName, string? Password, string[] Roles, Guid[] BranchIds,
     Department Department, string Position, DateOnly HireDate,
-    string? NationalId, string? Phone, DateOnly? BirthDate, string? Address, string? Note);
+    string? NationalId, string? Phone, DateOnly? BirthDate, string? Address, string? Note,
+    int AnnualLeaveDays = Employee.DefaultAnnualLeaveDays);
 
 public record LeaveInput(DateOnly LeaveDate);
 
@@ -52,6 +53,7 @@ public record EmployeeProfileDto
     public required DateOnly? BirthDate { get; init; }
     public required string? Address { get; init; }
     public required string? Note { get; init; }
+    public required int AnnualLeaveDays { get; init; }
 }
 
 public record ContractDto(Guid Id, ContractType Type, DateOnly StartDate, DateOnly? EndDate, string? Note);

@@ -11,7 +11,7 @@ public class EmployeeQueryService(AppDbContext db, IUserAccounts accounts) : IEm
     public Task<Dictionary<Guid, EmploymentPeriod>> Employment(IReadOnlyCollection<Guid> employeeIds, CancellationToken ct) =>
         db.Set<Employee>().AsNoTracking()
             .Where(e => employeeIds.Contains(e.Id))
-            .ToDictionaryAsync(e => e.Id, e => new EmploymentPeriod(e.HireDate, e.LeaveDate), ct);
+            .ToDictionaryAsync(e => e.Id, e => new EmploymentPeriod(e.HireDate, e.LeaveDate, e.AnnualLeaveDays), ct);
 
     public async Task<List<EmployeeListItemDto>> List(CancellationToken ct)
     {
@@ -76,6 +76,7 @@ public class EmployeeQueryService(AppDbContext db, IUserAccounts accounts) : IEm
         BirthDate = e.BirthDate,
         Address = e.Address,
         Note = e.Note,
+        AnnualLeaveDays = e.AnnualLeaveDays,
     };
 
     private static SalaryRateDto ToDto(SalaryRate r, DateOnly today) =>
