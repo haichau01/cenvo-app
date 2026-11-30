@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import type { UserIdentity } from '@/lib/api/types'
-import { canCheckout, canManageStock, canWash, isManager, isOwner } from '@/lib/auth/roles'
+import { canCheckout, canManageStock, canWash, isManager, isOwner, worksCafe } from '@/lib/auth/roles'
 import { Wordmark } from '@/components/cenvo/Wordmark'
 import { currentBranchName } from '@/features/auth/lib/branches'
 import { useSession } from '@/lib/auth/session'
@@ -42,7 +42,7 @@ const SECTIONS: NavSection[] = [
     visible: canCheckout,
   },
   { title: 'Kho', items: [{ to: '/kho/ton-kho', label: 'Tồn kho' }, { to: '/kho/phieu', label: 'Phiếu kho' }], visible: canManageStock },
-  { title: 'Cà phê', items: [{ to: '/pos', label: 'Bán hàng' }, { to: '/pha-che', label: 'Pha chế' }] },
+  { title: 'Cà phê', items: [{ to: '/pos', label: 'Bán hàng' }, { to: '/pha-che', label: 'Pha chế' }], visible: worksCafe },
   { title: 'Rửa xe', items: [{ to: '/rua-xe', label: 'Hàng chờ', end: true }, { to: '/rua-xe/khach-hang', label: 'Khách hàng' }], visible: canWash },
   {
     title: 'Quản lý rửa xe',
