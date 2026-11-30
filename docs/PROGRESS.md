@@ -395,3 +395,17 @@ dotnet run --project src/Cenvo.Api   # http://localhost:5000/swagger — admin/A
 - Kho: phiếu nhập có ô serial cho hàng có serial (mỗi dòng/1 serial, tự viết hoa, bỏ trùng); loại phiếu NT (nhập hàng trả) chỉ xem.
 - Kiểm chứng: lint, `npm test` 98/98, build; chạy thật bán nợ có serial → hóa đơn, công nợ, sổ quỹ, tra bảo hành đúng.
 - Chưa có: màn sửa sản phẩm để bật `HasSerial`/`WarrantyMonths` (hiện qua API/seed).
+
+## GĐ5 Báo cáo & Dashboard (2026-11-30) ✅
+
+- Quy tắc đã chốt: lãi ròng = lãi gộp cà phê + rửa xe + gia dụng − lương (bảng lương đã chốt, bỏ hoa hồng vì đã trừ ở lãi gộp rửa xe)
+  − sửa chữa/bảo trì − khấu hao − hao hụt/xuất dùng/lệch kiểm kê − chi khác sổ quỹ + thu khác sổ quỹ; xem theo tháng (tối đa 12).
+  Lương chia cho chi nhánh theo giờ công trong tháng (không có giờ → chia đều chi nhánh được gán). Lãi lỗ chỉ Admin (có lương).
+- Module `Cenvo.Modules.Reports` (chỉ đọc, không module nào phụ thuộc): `SalesFiguresQueryService` (bán hàng theo chi nhánh × ngày),
+  `ExpenseQueryService`, `MonthlyCostQueryService` (lương, khấu hao), `ProfitReportService`, `DashboardService` + `DashboardAlertService`,
+  báo cáo tồn kho / gia dụng / nhân viên / thiết bị. Hàm thuần `PayrollSplit`, `ReportPeriod`, `DebtAging`.
+- API `/api/reports/{dashboard,profit,inventory,retail,staff,equipment}`.
+- Giao diện: trang chủ quản lý có "Hôm nay" (doanh thu từng mảng so hôm qua, đơn mở, xe chờ, cảnh báo tồn thấp / bảo trì / gói sắp hết /
+  nợ quá 30 ngày); Admin toàn chuỗi thấy bảng các chi nhánh. `/bao-cao` thêm tab Gia dụng, Lãi lỗ, Tồn kho, Nhân viên, Thiết bị.
+- Kiểm chứng: `dotnet test` 251/251, `npm test` 104/104, lint, build; chạy thật trên DB tạm và chụp màn hình.
+- Chưa làm: xuất Excel; so sánh chi nhánh chỉ hiện chi nhánh có phát sinh.

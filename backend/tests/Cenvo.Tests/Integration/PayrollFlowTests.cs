@@ -67,6 +67,15 @@ public class PayrollFlowTests(ApiFixture api)
         Assert.True(locked["isLocked"]!.GetValue<bool>());
         Assert.Equal(340_000, Slip(locked, employeeId).Dec("netPay"));
 
+        // Net profit takes the locked labour cost (commission and advance left out), split by worked hours.
+        var profit = await admin.Get($"/api/reports/profit?from={March:yyyy-MM-dd}&to={March:yyyy-MM-dd}");
+        Assert.True(profit["months"]![0]!["payrollLocked"]!.GetValue<bool>());
+        var labour = locked["payslips"]!.Arr().Sum(s =>
+            s!.Dec("basePay") + s.Dec("allowancePay") + s.Dec("overtimePay") + s.Dec("bonus") - s.Dec("penalty"));
+        Assert.Equal(labour, profit["total"]!.Dec("payroll"));
+        var q1 = profit["branches"]!.Arr().Single(b => b!.Str("branchName") == "Cenvo Quận 1")!;
+        Assert.True(q1["total"]!.Dec("payroll") >= 420_000); // this washer worked only in Quận 1
+
         // Nothing can be back-dated into the locked month any more.
         Assert.Equal(HttpStatusCode.BadRequest, (await manager.PostAsJsonAsync("/api/hr/adjustments",
             new { employeeId, kind = "Bonus", amount = 50_000, date = new DateOnly(2025, 3, 20), reason = "Thưởng" })).StatusCode);

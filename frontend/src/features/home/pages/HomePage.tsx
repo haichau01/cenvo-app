@@ -5,6 +5,7 @@ import { useLogout } from '@/features/auth/api/auth'
 import { canWorkAcrossBranches, currentBranchName } from '@/features/auth/lib/branches'
 import { canCheckout, canManageStock, canWash, isManager, isOwner } from '@/lib/auth/roles'
 import { useSession } from '@/lib/auth/session'
+import { TodayDashboard } from '../components/TodayDashboard'
 
 /** Temporary home page after login — entry to POS, kitchen, car wash and inventory. */
 export function HomePage() {
@@ -27,11 +28,12 @@ export function HomePage() {
           Đăng xuất
         </Button>
       </header>
-      <main className="mx-auto max-w-2xl px-6 py-16">
+      <main className="mx-auto max-w-6xl px-6 py-10">
         <h1 className="font-display text-screen font-semibold text-ink">Chào {user.fullName}</h1>
         <p className="mt-2 text-ink-muted">
           Bạn đã đăng nhập vào {currentBranchName(user)}.
         </p>
+        {isManager(user) && <div className="mt-8"><TodayDashboard /></div>}
         <nav aria-label="Màn làm việc" className="mt-8 flex flex-wrap gap-3">
           <ScreenLink to="/lich-cua-toi" module="core">Lịch của tôi</ScreenLink>
           <ScreenLink to="/cham-cong" module="core">Chấm công của tôi</ScreenLink>

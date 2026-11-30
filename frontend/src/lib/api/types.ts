@@ -194,3 +194,18 @@ export type WarrantyLookup = Schemas[`${Retail}.Application.Warranty.WarrantyLoo
 export type WarrantyClaim = Schemas[`${Retail}.Application.Warranty.ClaimDto`]
 export type SerialDto = Schemas['Cenvo.Modules.Inventory.Application.Serials.SerialDto']
 export type SerialStatus = Schemas['Cenvo.Modules.Inventory.Domain.SerialStatus']
+
+// Reports & dashboard (read-only module)
+type Reports = 'Cenvo.Modules.Reports.Application'
+export type SalesFigures = Schemas[`${Reports}.Profit.SalesFigures`]
+export type ProfitLine = Schemas[`${Reports}.Profit.ProfitLine`]
+export type ProfitReport = Schemas[`${Reports}.Profit.ProfitReport`]
+export type BranchProfit = Schemas[`${Reports}.Profit.BranchProfit`]
+export type DashboardDto = Schemas[`${Reports}.Dashboard.DashboardDto`]
+export type BranchToday = Schemas[`${Reports}.Dashboard.BranchToday`]
+export type AlertGroup = Schemas[`${Reports}.Dashboard.AlertGroup`]
+export type AlertKind = Schemas[`${Reports}.Dashboard.AlertKind`]
+export type InventoryReport = Schemas[`${Reports}.Insights.InventoryReport`]
+export type RetailReport = Schemas[`${Reports}.Insights.RetailReport`]
+export type StaffReport = Schemas[`${Reports}.Insights.StaffReport`]
+export type EquipmentReport = Schemas[`${Reports}.Insights.EquipmentReport`]
