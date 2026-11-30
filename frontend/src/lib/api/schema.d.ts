@@ -214,6 +214,1044 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/retail/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    groupId?: string;
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Sales.SaleProductDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Setup.GroupDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Setup.GroupInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    owingOnly?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Customers.CustomerDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Customers.CustomerInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/customers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Customers.CustomerDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Customers.CustomerInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    From?: string;
+                    To?: string;
+                    Q?: string;
+                    CustomerId?: string;
+                    Status?: components["schemas"]["Cenvo.Modules.Retail.Domain.InvoiceStatus"];
+                    OwingOnly?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Invoices.InvoiceSummaryDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Invoices.InvoiceInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/invoices/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Invoices.InvoiceDetailDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/receivables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Cash.ReceivableDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Cash.CollectInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/warranty/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    q: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Warranty.WarrantyLookupDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/warranty/claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    status?: components["schemas"]["Cenvo.Modules.Retail.Domain.WarrantyStatus"];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Warranty.ClaimDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Warranty.ClaimInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/warranty/claims/{id}/ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Warranty.ResolutionInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/warranty/claims/{id}/returned": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/warranty/claims/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Api.Endpoints.ReasonInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/groups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Setup.GroupInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/groups/{id}/prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Sales.SaleProductDto"][];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Setup.GroupPriceInput"][];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/invoices/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Api.Endpoints.ReasonInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Returns.ReturnInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/returns/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Api.Endpoints.ReasonInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/cashbook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                    fund?: components["schemas"]["Cenvo.Modules.Retail.Domain.CashFund"];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Cash.CashbookDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Cash.ManualEntryInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/cashbook/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Api.Endpoints.ReasonInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/payables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Cash.PayableDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/retail/supplier-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Retail.Application.Cash.SupplierPaymentInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/reports/cafe-sales": {
         parameters: {
             query?: never;
@@ -2695,6 +3733,83 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/serials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    ProductId?: string;
+                    WarehouseId?: string;
+                    Status?: components["schemas"]["Cenvo.Modules.Inventory.Domain.SerialStatus"];
+                    Q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Inventory.Application.Serials.SerialDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/serials/{id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Inventory.Application.Serials.SerialEventDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -8407,6 +9522,9 @@ export interface components {
             /** Format: double */
             minStock: number;
             trackStock: boolean;
+            hasSerial: boolean;
+            /** Format: int32 */
+            warrantyMonths: number;
             isActive: boolean;
             imageUrl?: string | null;
             units: components["schemas"]["Cenvo.Modules.Catalog.Application.Products.ProductUnitDto"][];
@@ -8427,6 +9545,9 @@ export interface components {
             isActive: boolean;
             imageUrl?: string | null;
             units?: components["schemas"]["Cenvo.Modules.Catalog.Application.Products.ProductUnitInput"][] | null;
+            hasSerial: boolean;
+            /** Format: int32 */
+            warrantyMonths: number;
         };
         "Cenvo.Modules.Catalog.Application.Products.ProductUnitDto": {
             /** Format: uuid */
@@ -8954,6 +10075,7 @@ export interface components {
             /** Format: double */
             amount: number;
             note?: string | null;
+            serials: string[];
         };
         "Cenvo.Modules.Inventory.Application.Documents.StockDocumentLineInput": {
             /** Format: uuid */
@@ -8965,6 +10087,28 @@ export interface components {
             /** Format: double */
             unitPrice: number;
             note?: string | null;
+            serials?: string[] | null;
+        };
+        "Cenvo.Modules.Inventory.Application.Serials.SerialDto": {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            productId: string;
+            productName: string;
+            serialNo: string;
+            status: components["schemas"]["Cenvo.Modules.Inventory.Domain.SerialStatus"];
+            /** Format: uuid */
+            warehouseId?: string | null;
+            warehouseName?: string | null;
+            lastDocumentCode: string;
+        };
+        "Cenvo.Modules.Inventory.Application.Serials.SerialEventDto": {
+            documentCode: string;
+            /** Format: date-time */
+            at: string;
+            fromStatus: components["schemas"]["Cenvo.Modules.Inventory.Domain.SerialStatus"];
+            toStatus: components["schemas"]["Cenvo.Modules.Inventory.Domain.SerialStatus"];
+            isReverted: boolean;
         };
         "Cenvo.Modules.Inventory.Application.Stock.BalanceDto": {
             /** Format: uuid */
@@ -9060,7 +10204,9 @@ export interface components {
             isDefault: boolean;
         };
         /** @enum {string} */
-        "Cenvo.Modules.Inventory.Domain.StockDocumentType": "PurchaseReceipt" | "DisposalIssue" | "InternalIssue" | "Transfer" | "Stocktake" | "SaleIssue" | "OpeningBalance";
+        "Cenvo.Modules.Inventory.Domain.SerialStatus": "InStock" | "InTransit" | "Sold" | "Disposed" | "Voided";
+        /** @enum {string} */
+        "Cenvo.Modules.Inventory.Domain.StockDocumentType": "PurchaseReceipt" | "DisposalIssue" | "InternalIssue" | "Transfer" | "Stocktake" | "SaleIssue" | "OpeningBalance" | "SaleReturn";
         /** @enum {string} */
         "Cenvo.Modules.Inventory.Domain.TransferState": "None" | "InTransit" | "Received";
         "Cenvo.Modules.Inventory.Posting.StockWarning": {
@@ -9259,6 +10405,343 @@ export interface components {
         "Cenvo.Modules.Payroll.Domain.PayrollStatus": "Locked" | "Cancelled";
         /** @enum {string} */
         "Cenvo.Modules.Payroll.Domain.PayslipEntryKind": "Advance" | "Bonus" | "Penalty" | "CommissionReversal";
+        "Cenvo.Modules.Retail.Application.Cash.CashEntryDto": {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            /** Format: date-time */
+            at: string;
+            fund: components["schemas"]["Cenvo.Modules.Retail.Domain.CashFund"];
+            direction: components["schemas"]["Cenvo.Modules.Retail.Domain.CashDirection"];
+            category: components["schemas"]["Cenvo.Modules.Retail.Domain.CashCategory"];
+            /** Format: double */
+            amount: number;
+            partnerName?: string | null;
+            refType?: string | null;
+            /** Format: uuid */
+            refId?: string | null;
+            refCode?: string | null;
+            note?: string | null;
+            createdByName: string;
+            status: components["schemas"]["Cenvo.SharedKernel.DocumentStatus"];
+            cancelReason?: string | null;
+        };
+        "Cenvo.Modules.Retail.Application.Cash.CashbookDto": {
+            funds: components["schemas"]["Cenvo.Modules.Retail.Application.Cash.FundSummaryDto"][];
+            entries: components["schemas"]["Cenvo.Modules.Retail.Application.Cash.CashEntryDto"][];
+        };
+        "Cenvo.Modules.Retail.Application.Cash.CollectInput": {
+            /** Format: uuid */
+            customerId: string;
+            fund: components["schemas"]["Cenvo.Modules.Retail.Domain.CashFund"];
+            /** Format: double */
+            amount: number;
+            note?: string | null;
+        };
+        "Cenvo.Modules.Retail.Application.Cash.FundSummaryDto": {
+            fund: components["schemas"]["Cenvo.Modules.Retail.Domain.CashFund"];
+            /** Format: double */
+            opening: number;
+            /** Format: double */
+            in: number;
+            /** Format: double */
+            out: number;
+            /** Format: double */
+            readonly closing: number;
+        };
+        "Cenvo.Modules.Retail.Application.Cash.ManualEntryInput": {
+            fund: components["schemas"]["Cenvo.Modules.Retail.Domain.CashFund"];
+            direction: components["schemas"]["Cenvo.Modules.Retail.Domain.CashDirection"];
+            /** Format: double */
+            amount: number;
+            partnerName?: string | null;
+            note: string;
+            /** Format: date-time */
+            at?: string | null;
+        };
+        "Cenvo.Modules.Retail.Application.Cash.PayableDto": {
+            /** Format: uuid */
+            supplierId: string;
+            supplierCode: string;
+            supplierName: string;
+            /** Format: double */
+            purchased: number;
+            /** Format: double */
+            paid: number;
+            /** Format: double */
+            readonly balance: number;
+        };
+        "Cenvo.Modules.Retail.Application.Cash.ReceivableDto": {
+            /** Format: uuid */
+            customerId: string;
+            customerName: string;
+            customerPhone?: string | null;
+            /** Format: int32 */
+            invoiceCount: number;
+            /** Format: double */
+            debt: number;
+            /** Format: date-time */
+            oldestInvoiceAt: string;
+        };
+        "Cenvo.Modules.Retail.Application.Cash.SupplierPaymentInput": {
+            /** Format: uuid */
+            supplierId: string;
+            fund: components["schemas"]["Cenvo.Modules.Retail.Domain.CashFund"];
+            /** Format: double */
+            amount: number;
+            note?: string | null;
+        };
+        "Cenvo.Modules.Retail.Application.Customers.CustomerDto": {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            phone: string;
+            /** Format: uuid */
+            groupId?: string | null;
+            groupName?: string | null;
+            address?: string | null;
+            taxCode?: string | null;
+            /** Format: double */
+            creditLimit: number;
+            note?: string | null;
+            /** Format: double */
+            debt: number;
+        };
+        "Cenvo.Modules.Retail.Application.Customers.CustomerInput": {
+            name: string;
+            phone?: string | null;
+            /** Format: uuid */
+            groupId?: string | null;
+            address?: string | null;
+            taxCode?: string | null;
+            /** Format: double */
+            creditLimit: number;
+            note?: string | null;
+        };
+        "Cenvo.Modules.Retail.Application.Invoices.ApprovalCredentials": {
+            userName: string;
+            password: string;
+        };
+        "Cenvo.Modules.Retail.Application.Invoices.InvoiceDetailDto": {
+            header: components["schemas"]["Cenvo.Modules.Retail.Application.Invoices.InvoiceSummaryDto"];
+            /** Format: double */
+            subtotal: number;
+            /** Format: double */
+            discount: number;
+            note?: string | null;
+            approvedByName?: string | null;
+            cancelReason?: string | null;
+            lines: components["schemas"]["Cenvo.Modules.Retail.Application.Invoices.InvoiceLineDto"][];
+            payments: components["schemas"]["Cenvo.Modules.Retail.Application.Invoices.InvoicePaymentDto"][];
+            returns: components["schemas"]["Cenvo.Modules.Retail.Application.Invoices.InvoiceReturnDto"][];
+            branch?: components["schemas"]["Cenvo.Modules.Organization.Contracts.BranchContact"];
+        };
+        "Cenvo.Modules.Retail.Application.Invoices.InvoiceInput": {
+            /** Format: uuid */
+            customerId?: string | null;
+            lines: components["schemas"]["Cenvo.Modules.Retail.Application.Invoices.InvoiceLineInput"][];
+            /** Format: double */
+            discount: number;
+            payments: components["schemas"]["Cenvo.Modules.Retail.Application.Invoices.PaymentInput"][];
+            note?: string | null;
+            approval?: components["schemas"]["Cenvo.Modules.Retail.Application.Invoices.ApprovalCredentials"];
+        };
+        "Cenvo.Modules.Retail.Application.Invoices.InvoiceLineDto": {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            productId: string;
+            productCode: string;
+            productName: string;
+            unitName: string;
+            /** Format: double */
+            quantity: number;
+            /** Format: double */
+            listPrice: number;
+            /** Format: double */
+            unitPrice: number;
+            /** Format: double */
+            amount: number;
+            /** Format: int32 */
+            warrantyMonths: number;
+            /** Format: date */
+            warrantyUntil: string;
+            serials: string[];
+            /** Format: double */
+            returnedQuantity: number;
+            returnedSerials: string[];
+        };
+        "Cenvo.Modules.Retail.Application.Invoices.InvoiceLineInput": {
+            /** Format: uuid */
+            productId: string;
+            /** Format: double */
+            quantity: number;
+            /** Format: double */
+            unitPrice?: number | null;
+            serials?: string[] | null;
+        };
+        "Cenvo.Modules.Retail.Application.Invoices.InvoicePaymentDto": {
+            /** Format: uuid */
+            entryId: string;
+            code: string;
+            /** Format: date-time */
+            at: string;
+            fund: components["schemas"]["Cenvo.Modules.Retail.Domain.CashFund"];
+            category: components["schemas"]["Cenvo.Modules.Retail.Domain.CashCategory"];
+            /** Format: double */
+            amount: number;
+        };
+        "Cenvo.Modules.Retail.Application.Invoices.InvoiceReturnDto": {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            /** Format: date-time */
+            at: string;
+            reason: string;
+            /** Format: double */
+            total: number;
+            /** Format: double */
+            refund: number;
+            status: components["schemas"]["Cenvo.SharedKernel.DocumentStatus"];
+        };
+        "Cenvo.Modules.Retail.Application.Invoices.InvoiceSummaryDto": {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            /** Format: date-time */
+            issuedAt: string;
+            status: components["schemas"]["Cenvo.Modules.Retail.Domain.InvoiceStatus"];
+            customerName?: string | null;
+            customerPhone?: string | null;
+            groupName?: string | null;
+            sellerName: string;
+            /** Format: double */
+            total: number;
+            /** Format: double */
+            returned: number;
+            /** Format: double */
+            paid: number;
+            /** Format: double */
+            due: number;
+        };
+        "Cenvo.Modules.Retail.Application.Invoices.PaymentInput": {
+            fund: components["schemas"]["Cenvo.Modules.Retail.Domain.CashFund"];
+            /** Format: double */
+            amount: number;
+        };
+        "Cenvo.Modules.Retail.Application.Returns.ReturnInput": {
+            /** Format: uuid */
+            invoiceId: string;
+            lines: components["schemas"]["Cenvo.Modules.Retail.Application.Returns.ReturnLineInput"][];
+            reason: string;
+            refundFund: components["schemas"]["Cenvo.Modules.Retail.Domain.CashFund"];
+        };
+        "Cenvo.Modules.Retail.Application.Returns.ReturnLineInput": {
+            /** Format: uuid */
+            invoiceLineId: string;
+            /** Format: double */
+            quantity: number;
+            serials?: string[] | null;
+        };
+        "Cenvo.Modules.Retail.Application.Sales.SaleProductDto": {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            unitName: string;
+            hasSerial: boolean;
+            /** Format: int32 */
+            warrantyMonths: number;
+            /** Format: double */
+            branchPrice: number;
+            /** Format: double */
+            groupPrice?: number | null;
+            /** Format: double */
+            price: number;
+        };
+        "Cenvo.Modules.Retail.Application.Setup.GroupDto": {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            note?: string | null;
+            /** Format: int32 */
+            priceCount: number;
+            /** Format: int32 */
+            customerCount: number;
+        };
+        "Cenvo.Modules.Retail.Application.Setup.GroupInput": {
+            name: string;
+            note?: string | null;
+        };
+        "Cenvo.Modules.Retail.Application.Setup.GroupPriceInput": {
+            /** Format: uuid */
+            productId: string;
+            /** Format: double */
+            price?: number | null;
+        };
+        "Cenvo.Modules.Retail.Application.Warranty.ClaimDto": {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            invoiceCode: string;
+            productName: string;
+            serialNo?: string | null;
+            customerName?: string | null;
+            customerPhone?: string | null;
+            /** Format: date-time */
+            receivedAt: string;
+            /** Format: date */
+            warrantyUntil: string;
+            inWarranty: boolean;
+            problem: string;
+            status: components["schemas"]["Cenvo.Modules.Retail.Domain.WarrantyStatus"];
+            resolution?: string | null;
+            /** Format: date-time */
+            readyAt?: string | null;
+            /** Format: date-time */
+            returnedAt?: string | null;
+            cancelReason?: string | null;
+            receivedByName: string;
+        };
+        "Cenvo.Modules.Retail.Application.Warranty.ClaimInput": {
+            /** Format: uuid */
+            invoiceLineId: string;
+            serialNo?: string | null;
+            problem: string;
+        };
+        "Cenvo.Modules.Retail.Application.Warranty.ResolutionInput": {
+            resolution: string;
+        };
+        "Cenvo.Modules.Retail.Application.Warranty.WarrantyLookupDto": {
+            /** Format: uuid */
+            invoiceId: string;
+            invoiceCode: string;
+            /** Format: date-time */
+            issuedAt: string;
+            customerName?: string | null;
+            customerPhone?: string | null;
+            /** Format: uuid */
+            invoiceLineId: string;
+            productName: string;
+            /** Format: double */
+            quantity: number;
+            serials: string[];
+            /** Format: int32 */
+            warrantyMonths: number;
+            /** Format: date */
+            warrantyUntil: string;
+            inWarranty: boolean;
+        };
+        /** @enum {string} */
+        "Cenvo.Modules.Retail.Domain.CashCategory": "Sale" | "DebtCollection" | "Refund" | "SupplierPayment" | "OtherIncome" | "OtherExpense";
+        /** @enum {string} */
+        "Cenvo.Modules.Retail.Domain.CashDirection": "In" | "Out";
+        /** @enum {string} */
+        "Cenvo.Modules.Retail.Domain.CashFund": "Cash" | "Bank";
+        /** @enum {string} */
+        "Cenvo.Modules.Retail.Domain.InvoiceStatus": "Issued" | "Cancelled";
+        /** @enum {string} */
+        "Cenvo.Modules.Retail.Domain.WarrantyStatus": "Received" | "Ready" | "Returned" | "Cancelled";
         "Cenvo.Modules.Schedule.Application.Planning.AssignInput": {
             /** Format: date */
             date: string;

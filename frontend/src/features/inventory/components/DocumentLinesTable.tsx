@@ -27,7 +27,10 @@ export function DocumentLinesTable({ doc, config }: { doc: StockDocumentDto; con
       <tbody>
         {(doc.lines ?? []).map((line) => (
           <tr key={line.id} className="h-11 border-b border-line last:border-0">
-            <td className="px-3"><span className="text-ink-muted">{line.productCode}</span> · <span className="font-medium">{line.productName}</span></td>
+            <td className="px-3 py-2">
+              <span className="text-ink-muted">{line.productCode}</span> · <span className="font-medium">{line.productName}</span>
+              {line.serials.length > 0 && <p className="text-caption text-ink-muted tabular-nums">Serial: {line.serials.join(', ')}</p>}
+            </td>
             <td className="px-3">{line.unitName}</td>
             {isStocktake && <td className={num}>{line.systemQuantity == null ? '—' : formatQuantity(line.systemQuantity)}</td>}
             <td className={`${num} font-semibold`}>{formatQuantity(line.quantity)}</td>

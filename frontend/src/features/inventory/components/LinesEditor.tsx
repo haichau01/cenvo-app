@@ -5,6 +5,7 @@ import type { ProductDto } from '@/lib/api/types'
 import { formatQuantity } from '@/lib/format'
 import type { DocumentTypeConfig } from '../lib/documentTypes'
 import { lineAmount, type DraftLine } from '../lib/documentForm'
+import { SerialsRow } from './SerialsRow'
 
 interface LinesEditorProps {
   lines: DraftLine[]
@@ -59,8 +60,10 @@ interface LineRowProps {
 
 function LineRow({ line, config, product, onChange, onRemove }: LineRowProps) {
   const update = (patch: Partial<DraftLine>) => onChange(line.key, patch)
+  const columns = config.priceLabel ? 7 : 5
   return (
-    <tr className="border-b border-line">
+    <>
+    <tr className={product?.hasSerial ? '' : 'border-b border-line'}>
       <td className="px-3 py-2"><span className="text-ink-muted">{line.productCode}</span> · <span className="font-medium">{line.productName}</span></td>
       <td className="px-3 py-2">
         <select aria-label={`Đơn vị của ${line.productName}`} value={line.unitId ?? ''} className={cellControlClass}
@@ -89,5 +92,7 @@ function LineRow({ line, config, product, onChange, onRemove }: LineRowProps) {
           className="flex size-10 items-center justify-center rounded-(--radius-control) text-xl text-ink-muted hover:bg-stop/10 hover:text-stop">×</button>
       </td>
     </tr>
+    {product?.hasSerial && <SerialsRow line={line} colSpan={columns} onChange={(serials) => update({ serials })} />}
+    </>
   )
 }

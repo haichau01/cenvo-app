@@ -43,8 +43,22 @@ export const router = createBrowserRouter([
             ],
           },
           {
+            element: <RequireRole allow={canCheckout} who="thu ngân và quản lý" />,
+            children: [
+              { path: '/gia-dung', element: <Navigate to="/gia-dung/ban" replace /> },
+              { path: '/gia-dung/ban', lazy: async () => ({ Component: (await import('@/features/retail/pages/SellPage')).SellPage }) },
+              { path: '/gia-dung/hoa-don', lazy: async () => ({ Component: (await import('@/features/retail/pages/InvoicesPage')).InvoicesPage }) },
+              { path: '/gia-dung/hoa-don/:id', lazy: async () => ({ Component: (await import('@/features/retail/pages/InvoicePage')).InvoicePage }) },
+              { path: '/gia-dung/khach-hang', lazy: async () => ({ Component: (await import('@/features/retail/pages/CustomersPage')).CustomersPage }) },
+              { path: '/gia-dung/bao-hanh', lazy: async () => ({ Component: (await import('@/features/retail/pages/WarrantyPage')).WarrantyPage }) },
+            ],
+          },
+          {
             element: <RequireRole allow={isManager} who="quản lý" />,
             children: [
+              { path: '/gia-dung/bang-gia', lazy: async () => ({ Component: (await import('@/features/retail/pages/GroupsPage')).GroupsPage }) },
+              { path: '/gia-dung/so-quy', lazy: async () => ({ Component: (await import('@/features/retail/pages/CashbookPage')).CashbookPage }) },
+              { path: '/gia-dung/cong-no', lazy: async () => ({ Component: (await import('@/features/retail/pages/DebtsPage')).DebtsPage }) },
               { path: '/bao-cao', lazy: async () => ({ Component: (await import('@/features/reports/pages/ReportsPage')).ReportsPage }) },
               { path: '/rua-xe/dich-vu', lazy: async () => ({ Component: (await import('@/features/carwash/pages/WashSetupPage')).WashSetupPage }) },
               { path: '/rua-xe/hoa-hong', lazy: async () => ({ Component: (await import('@/features/carwash/pages/CommissionPage')).CommissionPage }) },
