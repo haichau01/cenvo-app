@@ -20,7 +20,7 @@ export const isManager = (user: UserIdentity) => hasAnyRole(user, [Role.Admin, R
 /** Policies.Cashiers — take payments, open/close shifts. */
 export const canCheckout = (user: UserIdentity) => hasAnyRole(user, [Role.Admin, Role.BranchManager, Role.Cashier])
 
-/** Café floor staff — POS and kitchen screens (UI only; the API checks payment by Policies.Cashiers). */
+/** Policies.CafeStaff — POS orders and kitchen queue (payment still needs Policies.Cashiers). */
 export const worksCafe = (user: UserIdentity) => hasAnyRole(user, [Role.Admin, Role.BranchManager, Role.Cashier, Role.Barista])
 
 /** Policies.Storekeepers — inventory screens. */
