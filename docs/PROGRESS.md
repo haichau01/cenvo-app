@@ -373,3 +373,25 @@ dotnet build
 dotnet test                      # cần Docker Desktop đang chạy
 dotnet run --project src/Cenvo.Api   # http://localhost:5000/swagger — admin/Admin@123, thungan1/123456
 ```
+
+## GĐ3 Bán gia dụng — backend (2026-11-29) ✅
+
+- Quy tắc đã chốt: khách gia dụng riêng (không dùng chung khách rửa xe), chung chuỗi theo SĐT, công nợ theo chi nhánh; giá cố định theo nhóm khách
+  (thiếu thì dùng giá chi nhánh); serial nhập từ lúc nhập kho; sổ quỹ riêng (tiền mặt + ngân hàng), không qua ca thu ngân cà phê.
+- Catalog: `Product.HasSerial` (chỉ hàng hóa), `WarrantyMonths`.
+- Inventory: `StockSerial` + `StockSerialEvent` (lịch sử). Nhập/tồn đầu → InStock; xuất hủy/dùng → Disposed; chuyển kho → InTransit → nhận;
+  bán → Sold; trả hàng → InStock (phiếu NT, giá vốn lúc bán). Hủy phiếu hoàn đúng thay đổi của nó, chặn khi serial đã có giao dịch sau.
+  Kiểm kê không nhận hàng có serial (chỉnh lệch bằng phiếu nhập / xuất hủy). `ISaleStockIssuer.ReturnFromSale`, `IPurchaseQuery`.
+- Retail: hóa đơn BH (sửa giá hoặc giảm > 10% cần quản lý duyệt, bán nợ cần khách + trong hạn mức), thu nợ PT phân bổ hóa đơn cũ trước,
+  trả hàng TH (chỉ quản lý; trừ nợ, hoàn tiền phần đã trả dư), hủy hóa đơn/phiếu trả có lý do, sổ quỹ (thu/chi tay, trả NCC), phiếu bảo hành PB.
+- Kiểm chứng: `dotnet test` 243/243.
+- Chưa làm: giao diện; chuyển quỹ tiền mặt ↔ ngân hàng (tạm dùng 2 phiếu tay); hủy phiếu trả hàng khi serial đã bán lại bị chặn.
+
+## GĐ3 Bán gia dụng — giao diện (2026-11-30) ✅
+
+- `features/retail`: Bán hàng `/gia-dung/ban` (giá theo nhóm khách, chọn/quét serial, tiền mặt + chuyển khoản, phần thiếu ghi nợ,
+  hộp duyệt quản lý khi sửa giá/giảm > 10%), Hóa đơn + chi tiết (in, trả hàng, hủy), Khách hàng (thu nợ), Bảo hành (tra serial/SĐT/mã HĐ,
+  nhận máy → xử lý xong → trả khách). Quản lý: Công nợ (khách + NCC), Sổ quỹ (2 quỹ, phiếu thu/chi tay, hủy), Bảng giá nhóm.
+- Kho: phiếu nhập có ô serial cho hàng có serial (mỗi dòng/1 serial, tự viết hoa, bỏ trùng); loại phiếu NT (nhập hàng trả) chỉ xem.
+- Kiểm chứng: lint, `npm test` 98/98, build; chạy thật bán nợ có serial → hóa đơn, công nợ, sổ quỹ, tra bảo hành đúng.
+- Chưa có: màn sửa sản phẩm để bật `HasSerial`/`WarrantyMonths` (hiện qua API/seed).

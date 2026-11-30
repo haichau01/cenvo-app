@@ -4,6 +4,7 @@ namespace Cenvo.Modules.Inventory.Application.Documents;
 public class StockDocumentService(
     AppDbContext db,
     StockService stock,
+    SerialStockService serials,
     IEnumerable<IStockPostingStrategy> postingStrategies,
     IUnitConverterFactory converters,
     IBranchStockPolicy branchPolicy,
@@ -75,6 +76,7 @@ public class StockDocumentService(
         var receipts = doc.Lines.Select(l =>
             new MovementRequest(destination.Id, l.ProductId, l.BaseQuantity, issueCosts.GetValueOrDefault(l.ProductId)));
         await stock.Post(doc, receipts, allowNegative: true, isReversal: false, ct);
+        await serials.Arrive(doc, destination, ct);
         doc.MarkReceived(DateTime.UtcNow);
         await db.SaveChangesAsync(ct);
     }
@@ -85,6 +87,7 @@ public class StockDocumentService(
         if (doc.Type == StockDocumentType.SaleIssue) throw new BusinessException(InventoryErrors.SaleIssueCancelFromInvoice);
         doc.MarkCancelled(reason);
         await stock.Reverse(doc, ct);
+        await serials.Revert(doc, ct);
         await db.SaveChangesAsync(ct);
     }
 
@@ -92,7 +95,7 @@ public class StockDocumentService(
     {
         await EnsureWarehouses(input, ct);
         doc.SetHeader(input.WarehouseId, input.ToWarehouseId, input.SupplierId, dateUtc, input.Note);
-        doc.ReplaceLines(await BuildLines(input.Lines, ct));
+        doc.ReplaceLines(await BuildLines(doc.Type, input.Lines, ct));
     }
 
     private async Task EnsureWarehouses(StockDocumentInput input, CancellationToken ct)
@@ -104,15 +107,18 @@ public class StockDocumentService(
             throw new NotFoundException("kho đến", input.ToWarehouseId);
     }
 
-    private async Task<List<StockDocumentLine>> BuildLines(StockDocumentLineInput[] lines, CancellationToken ct)
+    private async Task<List<StockDocumentLine>> BuildLines(StockDocumentType type, StockDocumentLineInput[] lines, CancellationToken ct)
     {
         var converter = await converters.Create(lines.Select(l => l.ProductId), ct);
         return lines.Select(l =>
         {
             var product = converter.Product(l.ProductId);
             if (!product.TrackStock) throw new BusinessException(InventoryErrors.NotTracked(product.Name));
+            if (product.HasSerial && type == StockDocumentType.Stocktake)
+                throw new BusinessException(InventoryErrors.SerialInStocktake(product.Name));
             var baseQuantity = converter.ToBase(l.ProductId, l.UnitId, l.Quantity);
-            return StockDocumentLine.Create(l.ProductId, l.UnitId, l.Quantity, baseQuantity, l.UnitPrice, l.Note);
+            var serials = StockDocumentLine.CheckSerials(product, baseQuantity, l.Serials);
+            return StockDocumentLine.Create(l.ProductId, l.UnitId, l.Quantity, baseQuantity, l.UnitPrice, l.Note, serials);
         }).ToList();
     }
 

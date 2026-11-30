@@ -1,4 +1,5 @@
 using Cenvo.Modules.Inventory.Application.Documents;
+using Cenvo.Modules.Inventory.Application.Serials;
 using Cenvo.Modules.Inventory.Application.Stock;
 using Cenvo.Modules.Inventory.Application.Suppliers;
 using Cenvo.Modules.Inventory.Application.Warehouses;
@@ -15,6 +16,11 @@ public static class InventoryEndpoints
 
         // Every signed-in user needs to read inventory (warehouse picker, low-stock alerts on the dashboard).
         inventory.MapGet("/warehouses", (bool? all, WarehouseService svc, CancellationToken ct) => svc.List(all == true, ct)).RequireAuthorization();
+        // Sellers pick serials too, not only storekeepers; the branch filter limits rows to the current branch.
+        inventory.MapGet("/serials", ([AsParameters] SerialFilter f, SerialQueryService svc, CancellationToken ct) => svc.List(f, ct))
+            .RequireAuthorization();
+        inventory.MapGet("/serials/{id:guid}/history", (Guid id, SerialQueryService svc, CancellationToken ct) => svc.History(id, ct))
+            .RequireAuthorization();
         inventory.MapGet("/low-stock", (StockQueryService svc, CancellationToken ct) => svc.LowStock(ct)).RequireAuthorization();
 
         var keepers = inventory.MapGroup("/").RequireAuthorization(Policies.Storekeepers);

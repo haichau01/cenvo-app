@@ -25,6 +25,8 @@ public class ProductQueryService(AppDbContext db)
                 Price = x.Price,
                 MinStock = x.Product.MinStock,
                 TrackStock = x.Product.TrackStock,
+                HasSerial = x.Product.HasSerial,
+                WarrantyMonths = x.Product.WarrantyMonths,
                 IsActive = x.Product.IsActive,
                 ImageUrl = x.Product.ImageUrl,
                 Units = x.Product.Units.Select(u => new ProductUnitDto(u.UnitId, u.Unit!.Name, u.Factor)).ToArray(),

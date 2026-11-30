@@ -19,6 +19,21 @@ public static class InventoryErrors
     public const string SaleIssueCancelFromInvoice = "Phiếu xuất bán được hủy từ hóa đơn bán hàng.";
     public const string UnsupportedType = "Loại chứng từ không được hỗ trợ.";
 
+    public static string SerialCountMismatch(string product, decimal quantity, int serials) =>
+        $"'{product}' quản lý serial: số lượng {quantity:0.###} nhưng nhập {serials} serial — nhập đúng một serial cho mỗi máy.";
+    public static string SerialNotAllowed(string product) => $"'{product}' không quản lý serial — bỏ danh sách serial.";
+    public static string SerialDuplicateInDocument(string serial) => $"Serial {serial} bị nhập trùng trong phiếu.";
+    public static string SerialTooLong(string serial) => $"Serial {serial} quá dài (tối đa 100 ký tự).";
+    public static string SerialAlreadyExists(string product, string serial) =>
+        $"Serial {serial} của '{product}' đã có trong hệ thống — kiểm tra lại máy hoặc hủy phiếu nhập cũ trước.";
+    public static string SerialNotInStock(string product, string serial) =>
+        $"Serial {serial} của '{product}' không có trong kho này — chọn serial đang tồn.";
+    public static string SerialNotSold(string serial) => $"Serial {serial} không ở trạng thái đã bán nên không nhận trả được.";
+    public static string SerialMovedLater(string serial, string laterDocument) =>
+        $"Serial {serial} đã có giao dịch sau ({laterDocument}) — hủy chứng từ đó trước.";
+    public static string SerialInStocktake(string product) =>
+        $"'{product}' quản lý serial nên không kiểm kê bằng số lượng — dùng phiếu nhập hoặc xuất hủy theo serial để chỉnh lệch.";
+
     public static string NotTracked(string product) => $"'{product}' không quản lý tồn kho nên không nhập/xuất được.";
 
     public static string NotEnoughStock(decimal onHand, decimal issue) =>

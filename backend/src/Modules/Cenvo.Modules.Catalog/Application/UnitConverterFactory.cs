@@ -9,10 +9,10 @@ public class UnitConverterFactory(AppDbContext db) : IUnitConverterFactory
             .IgnoreQueryFilters() // soft-deleted products still need conversion when cancelling old documents
             .AsNoTracking()
             .Where(p => ids.Contains(p.Id))
-            .Select(p => new { p.Id, p.Name, p.BaseUnitId, p.TrackStock, Units = p.Units.Select(u => new { u.UnitId, u.Factor }) })
+            .Select(p => new { p.Id, p.Name, p.BaseUnitId, p.TrackStock, p.HasSerial, Units = p.Units.Select(u => new { u.UnitId, u.Factor }) })
             .ToListAsync(ct);
 
         return new UnitConverter(products.ToDictionary(p => p.Id, p => new UnitConverter.Info(
-            p.Name, p.BaseUnitId, p.TrackStock, p.Units.ToDictionary(u => u.UnitId, u => u.Factor))));
+            p.Name, p.BaseUnitId, p.TrackStock, p.Units.ToDictionary(u => u.UnitId, u => u.Factor), p.HasSerial)));
     }
 }

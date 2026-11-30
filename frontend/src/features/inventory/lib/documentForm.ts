@@ -13,6 +13,8 @@ export interface DraftLine {
   quantity: number
   unitPrice: number
   note: string
+  /** Serial-tracked products: one serial per unit. */
+  serials: string[]
 }
 
 export interface DraftDocument {
@@ -42,6 +44,7 @@ export function draftFromDto(doc: StockDocumentDto): DraftDocument {
     lines: (doc.lines ?? []).map((line) => ({
       key: line.id, productId: line.productId, productCode: line.productCode, productName: line.productName,
       unitId: line.unitId ?? null, quantity: line.quantity, unitPrice: line.unitPrice, note: line.note ?? '',
+      serials: line.serials,
     })),
   }
 }
@@ -49,7 +52,7 @@ export function draftFromDto(doc: StockDocumentDto): DraftDocument {
 export function lineFromProduct(product: ProductDto, key: string): DraftLine {
   return {
     key, productId: product.id, productCode: product.code, productName: product.name,
-    unitId: null, quantity: 1, unitPrice: 0, note: '',
+    unitId: null, quantity: 1, unitPrice: 0, note: '', serials: [],
   }
 }
 
@@ -76,6 +79,7 @@ export function toInput(draft: DraftDocument, today: string): StockDocumentInput
       quantity: line.quantity,
       unitPrice: config.priceLabel ? line.unitPrice : 0,
       note: line.note.trim() || null,
+      serials: line.serials.length > 0 ? line.serials : null,
     })),
   }
 }
@@ -94,6 +98,11 @@ export function validateDraft(draft: DraftDocument): string | null {
     if (new Set(ids).size !== ids.length) return 'Phiếu kiểm kê không được trùng sản phẩm.'
   }
   return null
+}
+
+/** Serials typed or scanned one per line (a scanner ends each code with Enter); blanks and repeats dropped. */
+export function parseSerials(text: string): string[] {
+  return [...new Set(text.split(/[\n,;]+/).map((s) => s.trim().toUpperCase()).filter(Boolean))]
 }
 
 /** Display-only line total; the server stores the real amount. */

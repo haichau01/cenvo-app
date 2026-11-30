@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { vnDate } from '@/lib/format'
-import { documentDate, emptyDraft, lineAmount, toInput, validateDraft, type DraftLine } from './documentForm'
+import { documentDate, emptyDraft, lineAmount, parseSerials, toInput, validateDraft, type DraftLine } from './documentForm'
 import { documentStatusView } from './status'
 
 const line = (over: Partial<DraftLine> = {}): DraftLine => ({
   key: 'k', productId: 'p1', productCode: 'SUA', productName: 'Sữa tươi', unitId: null,
-  quantity: 2, unitPrice: 30_000, note: '', ...over,
+  quantity: 2, unitPrice: 30_000, note: '', serials: [], ...over,
+})
+
+describe('serial entry', () => {
+  it('splits scanned codes, upper-cases them and drops blanks and repeats', () => {
+    expect(parseSerials(' nc-01\nNC-01\n\nnc-02, nc-03 ')).toEqual(['NC-01', 'NC-02', 'NC-03'])
+  })
 })
 
 describe('document form', () => {

@@ -27,6 +27,7 @@
     <ProjectReference Include="..\Modules\Cenvo.Modules.Attendance\Cenvo.Modules.Attendance.csproj" />
     <ProjectReference Include="..\Modules\Cenvo.Modules.Payroll\Cenvo.Modules.Payroll.csproj" />
     <ProjectReference Include="..\Modules\Cenvo.Modules.Equipment\Cenvo.Modules.Equipment.csproj" />
+    <ProjectReference Include="..\Modules\Cenvo.Modules.Retail\Cenvo.Modules.Retail.csproj" />
   </ItemGroup>
 
 </Project>

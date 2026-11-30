@@ -1,6 +1,6 @@
-import { NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import type { UserIdentity } from '@/lib/api/types'
-import { canManageStock, canWash, isManager, isOwner } from '@/lib/auth/roles'
+import { canCheckout, canManageStock, canWash, isManager, isOwner } from '@/lib/auth/roles'
 import { Wordmark } from '@/components/cenvo/Wordmark'
 import { currentBranchName } from '@/features/auth/lib/branches'
 import { useSession } from '@/lib/auth/session'
@@ -26,6 +26,19 @@ const SECTIONS: NavSection[] = [
     title: 'Thiết bị',
     items: [{ to: '/thiet-bi', label: 'Thiết bị', end: true }, { to: '/thiet-bi/phieu', label: 'Sửa chữa, bảo trì' }],
     visible: isManager,
+  },
+  {
+    title: 'Gia dụng',
+    items: [
+      { to: '/gia-dung/ban', label: 'Bán hàng' },
+      { to: '/gia-dung/hoa-don', label: 'Hóa đơn' },
+      { to: '/gia-dung/khach-hang', label: 'Khách hàng' },
+      { to: '/gia-dung/bao-hanh', label: 'Bảo hành' },
+      { to: '/gia-dung/cong-no', label: 'Công nợ', visible: isManager },
+      { to: '/gia-dung/so-quy', label: 'Sổ quỹ', visible: isManager },
+      { to: '/gia-dung/bang-gia', label: 'Bảng giá nhóm', visible: isManager },
+    ],
+    visible: canCheckout,
   },
   { title: 'Kho', items: [{ to: '/kho/ton-kho', label: 'Tồn kho' }, { to: '/kho/phieu', label: 'Phiếu kho' }], visible: canManageStock },
   { title: 'Cà phê', items: [{ to: '/pos', label: 'Bán hàng' }, { to: '/pha-che', label: 'Pha chế' }] },
@@ -60,7 +73,7 @@ export function CoreLayout() {
   return (
     <div data-module="core" className="grid min-h-dvh grid-cols-[15rem_1fr] bg-concrete">
       <aside className="sticky top-0 flex h-dvh flex-col gap-6 border-l-4 border-(--module) bg-surface px-4 py-5">
-        <Wordmark />
+        <Link to="/" aria-label="Về trang chủ" className="self-start rounded-(--radius-control)"><Wordmark /></Link>
         <nav aria-label="Điều hướng" className="-mx-1 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-1">
           {SECTIONS.filter((section) => section.visible?.(user) ?? true).map((section) => (
             <div key={section.title || 'other'} className="flex flex-col gap-1">

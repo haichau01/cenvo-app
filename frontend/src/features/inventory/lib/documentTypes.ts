@@ -54,6 +54,11 @@ export const DOCUMENT_TYPES: Record<StockDocumentType, DocumentTypeConfig> = {
     priceLabel: null, quantityLabel: 'Số lượng',
     hint: 'Tạo tự động khi thanh toán hóa đơn; hủy hóa đơn sẽ hoàn kho.',
   },
+  SaleReturn: {
+    type: 'SaleReturn', title: 'Phiếu nhập hàng trả', manual: false, supplier: false, destination: false,
+    priceLabel: null, quantityLabel: 'Số lượng',
+    hint: 'Tạo tự động khi khách trả hàng gia dụng; hàng về kho theo giá vốn lúc bán.',
+  },
 }
 
 /** Types offered by "Tạo phiếu", in the order a storekeeper uses them most. */

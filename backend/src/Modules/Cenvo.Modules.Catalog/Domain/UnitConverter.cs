@@ -3,7 +3,8 @@ namespace Cenvo.Modules.Catalog.Domain;
 /// <summary>Converts quantities to the base unit. Pure (no database) for easy unit testing.</summary>
 public class UnitConverter(IReadOnlyDictionary<Guid, UnitConverter.Info> products)
 {
-    public record Info(string Name, Guid BaseUnitId, bool TrackStock, IReadOnlyDictionary<Guid, decimal> Factors);
+    public record Info(string Name, Guid BaseUnitId, bool TrackStock, IReadOnlyDictionary<Guid, decimal> Factors,
+        bool HasSerial = false);
 
     public Info Product(Guid productId) =>
         products.TryGetValue(productId, out var p) ? p : throw new NotFoundException("sản phẩm", productId);

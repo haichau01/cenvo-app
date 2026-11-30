@@ -28,6 +28,9 @@ public static class DataSeeder
 
         currentUser.RunAs(SystemUser.AllBranches);
         await CarWashSeed.Run(sp, db, currentUser, ct);
+
+        currentUser.RunAs(SystemUser.AllBranches);
+        await RetailSeed.Run(sp, db, currentUser, ct);
     }
 
     private static async Task SeedCafeAndStock(IServiceProvider sp, AppDbContext db, CurrentUser currentUser, CancellationToken ct)
