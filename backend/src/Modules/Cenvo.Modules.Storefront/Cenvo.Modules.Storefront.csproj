@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Customer-facing shop (docs/STOREFRONT_PLAN.md). Sits at the end of the module chain: it reads and
+       creates documents of other modules through their Contracts; nothing depends on it. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Cenvo.Modules.Organization\Cenvo.Modules.Organization.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

@@ -8,7 +8,9 @@ namespace Cenvo.Api.Auth;
 public static class RateLimits
 {
     public const string Credentials = nameof(Credentials);
+    public const string PublicShop = nameof(PublicShop);
     private const int DefaultAttemptsPerMinute = 10;
+    private const int PublicShopRequestsPerMinute = 120;
     private const string TooMany = "Thử quá nhiều lần. Đợi một phút rồi thử lại.";
 
     /// <param name="attemptsPerMinute">From config <c>RateLimits:CredentialAttemptsPerMinute</c> (tests raise it).</param>
@@ -22,6 +24,10 @@ public static class RateLimits
             o.AddPolicy(Credentials, http => RateLimitPartition.GetFixedWindowLimiter(
                 http.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = limit, Window = TimeSpan.FromMinutes(1) }));
+            // Public shop: anonymous visitors, per IP address. Generous for browsing, stops scraping loops.
+            o.AddPolicy(PublicShop, http => RateLimitPartition.GetFixedWindowLimiter(
+                http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = PublicShopRequestsPerMinute, Window = TimeSpan.FromMinutes(1) }));
             o.OnRejected = (context, ct) =>
                 new ValueTask(context.HttpContext.Response.WriteAsJsonAsync(new { title = TooMany }, ct));
         });

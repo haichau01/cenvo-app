@@ -27,4 +27,9 @@ public class BranchService(AppDbContext db) : IBranchStockPolicy, IBranchDirecto
             .Where(b => b.Id == branchId)
             .Select(b => new BranchContact(b.Name, b.Address, b.Phone))
             .FirstOrDefaultAsync(ct);
+
+    public Task<List<BranchListing>> Listing(CancellationToken ct) =>
+        db.Set<Branch>().AsNoTracking().OrderBy(b => b.Code).Take(Limits.MaxListSize)
+            .Select(b => new BranchListing(b.Id, b.Name, b.Address, b.Phone))
+            .ToListAsync(ct);
 }
