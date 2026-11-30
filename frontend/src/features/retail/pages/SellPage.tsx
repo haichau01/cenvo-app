@@ -63,8 +63,11 @@ export function SellPage() {
   const serialProduct = serialProductId ? products.get(serialProductId) : undefined
   return (
     // Fills the screen under the layout chrome: top bar + padding below 1024px, padding only on desktop.
-    <div className="grid h-[calc(100dvh-5.5rem)] grid-cols-[1fr_26rem] gap-6 max-sm:grid-cols-1 lg:h-[calc(100dvh-3rem)]">
-      <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto]">
+    // Phones drop the bottom padding so the cart bar sits on the screen edge.
+    <div className="grid h-[calc(100dvh-5.5rem)] grid-cols-[1fr_26rem] gap-6 max-sm:-mb-4 max-sm:h-[calc(100dvh-4.5rem)]
+      max-sm:grid-cols-1 lg:h-[calc(100dvh-3rem)]">
+      {/* grid-cols-1: an implicit auto column would grow to the cart bar's min-content and overflow the phone. */}
+      <div className="grid min-h-0 min-w-0 grid-cols-1 grid-rows-[minmax(0,1fr)_auto]">
         <ProductList products={priceList.data ?? []} onPick={handlePick} />
         {lines.length > 0 && (
           <PhoneCartBar title="Hóa đơn bán hàng" detail={`${itemCount} sản phẩm`} total={total} onOpen={() => setPhoneCartOpen(true)} />

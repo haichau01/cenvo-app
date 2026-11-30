@@ -27,9 +27,9 @@ export function HolidaysTab({ today, canEdit }: { today: string; canEdit: boolea
       {holidays.data && holidays.data.length > 0 && (
         <ul className="divide-y divide-line rounded-(--radius-panel) bg-surface">
           {holidays.data.map((h) => (
-            <li key={h.id} className="flex h-12 items-center gap-4 px-4">
-              <span className="w-28 tabular-nums">{formatDate(h.date)}</span>
-              <span className="flex-1 font-medium">{h.name}</span>
+            <li key={h.id} className="flex min-h-12 items-center gap-4 px-4 py-2">
+              <span className="w-28 shrink-0 tabular-nums">{formatDate(h.date)}</span>
+              <span className="min-w-0 flex-1 font-medium">{h.name}</span>
               <span className="tabular-nums">× {h.multiplier}</span>
               {canEdit && (
                 <Button variant="ghost" busy={remove.isPending}

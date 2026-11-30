@@ -39,7 +39,7 @@ export function GroupsPage() {
             ))}
           </ul>
           <div>
-            <div className="mb-3 flex items-center gap-3">
+            <div className="mb-3 flex flex-wrap items-center gap-3">
               <h2 className="font-display text-block font-semibold">{selected.name}</h2>
               {selected.note && <span className="text-ink-muted">{selected.note}</span>}
               <Button variant="ghost" onClick={() => setEditing(selected)}>Sửa tên</Button>

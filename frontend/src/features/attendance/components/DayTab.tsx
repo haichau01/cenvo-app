@@ -30,8 +30,8 @@ export function DayTab({ today }: { today: string }) {
           <h2 className="font-display text-block font-semibold">Ca đã xếp chưa chấm công</h2>
           <ul className="divide-y divide-line rounded-(--radius-panel) bg-surface">
             {day.data.unpunched.map((shift) => (
-              <li key={shift.assignmentId} className="flex h-14 items-center gap-4 px-4">
-                <span className="w-56 font-medium">{shift.employeeName}</span>
+              <li key={shift.assignmentId} className="flex min-h-14 items-center gap-4 px-4 max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-1 max-sm:py-2">
+                <span className="w-56 font-medium max-sm:w-full">{shift.employeeName}</span>
                 <span className="tabular-nums">{shift.shiftName} · {formatTime(shift.startsAt)} – {formatTime(shift.endsAt)}</span>
                 <StatusPill label={shift.isOver ? 'Vắng' : 'Chưa vào ca'} tone={shift.isOver ? 'stop' : 'muted'} />
                 <Button variant="ghost" className="ml-auto" onClick={() => setEntering(shift)}>Nhập giờ</Button>

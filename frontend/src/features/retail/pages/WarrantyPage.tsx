@@ -28,15 +28,15 @@ export function WarrantyPage() {
   return (
     <>
       <PageHeader title="Bảo hành" description="Tra máy đã bán theo serial, số điện thoại hoặc mã hóa đơn." />
-      <TextField label="Tra cứu" placeholder="Quét serial, gõ SĐT hoặc mã hóa đơn" className="mb-3 w-96" value={q}
+      <TextField label="Tra cứu" placeholder="Quét serial, gõ SĐT hoặc mã hóa đơn" className="mb-3 w-full sm:w-96" value={q}
         onChange={(e) => setQ(e.target.value)} />
       <FormError message={lookup.error?.message} />
       {lookup.data?.length === 0 && <p className="mb-6 text-ink-muted">Không tìm thấy máy đã bán khớp “{q}”.</p>}
       {lookup.data && lookup.data.length > 0 && (
         <ul className="mb-8 flex flex-col divide-y divide-line rounded-(--radius-panel) bg-surface">
           {lookup.data.map((sold) => (
-            <li key={sold.invoiceLineId} className="flex min-h-14 items-center gap-4 px-3 py-2">
-              <div className="flex-1">
+            <li key={sold.invoiceLineId} className="flex min-h-14 items-center gap-4 px-3 py-2 max-sm:flex-wrap max-sm:gap-2">
+              <div className="min-w-0 flex-1 max-sm:basis-full">
                 <p className="font-medium">{sold.productName} {sold.serials.length > 0 && <span className="tabular-nums text-ink-muted">· {sold.serials.join(', ')}</span>}</p>
                 <p className="text-caption text-ink-muted">
                   <Link to={`/gia-dung/hoa-don/${sold.invoiceId}`} className="underline">{sold.invoiceCode}</Link> · {formatDate(sold.issuedAt)}
@@ -69,9 +69,9 @@ function ClaimList({ claims }: { claims: WarrantyClaim[] }) {
   return (
     <ul className="flex flex-col divide-y divide-line rounded-(--radius-panel) bg-surface">
       {claims.map((c) => (
-        <li key={c.id} className="flex min-h-14 items-center gap-4 px-3 py-2">
+        <li key={c.id} className="flex min-h-14 items-center gap-4 px-3 py-2 max-sm:flex-wrap max-sm:gap-2">
           <span className="font-display font-semibold tabular-nums">{c.code}</span>
-          <div className="flex-1">
+          <div className="min-w-0 flex-1 max-sm:basis-full max-sm:order-1">
             <p className="font-medium">{c.productName} {c.serialNo && <span className="tabular-nums text-ink-muted">· {c.serialNo}</span>}</p>
             <p className="text-caption text-ink-muted">
               {formatShortDateTime(c.receivedAt)} · {c.customerName ?? 'Khách lẻ'} {c.customerPhone} · {c.problem}

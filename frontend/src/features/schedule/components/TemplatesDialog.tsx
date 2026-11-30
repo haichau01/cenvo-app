@@ -56,9 +56,9 @@ function ScheduleLimits() {
   return (
     <div className="flex flex-wrap items-end gap-3">
       <TextField label="Cảnh báo khi một người làm quá (giờ/tuần)" type="number" min={1} max={168} value={value.maxWeeklyHours}
-        onChange={(e) => setDraft({ ...value, maxWeeklyHours: e.target.valueAsNumber })} className="w-72" />
+        onChange={(e) => setDraft({ ...value, maxWeeklyHours: e.target.valueAsNumber })} className="w-full sm:w-72" />
       <TextField label="Xin nghỉ, đổi ca phải báo trước (giờ)" type="number" min={0} max={168} value={value.requestLeadHours}
-        onChange={(e) => setDraft({ ...value, requestLeadHours: e.target.valueAsNumber })} className="w-72" />
+        onChange={(e) => setDraft({ ...value, requestLeadHours: e.target.valueAsNumber })} className="w-full sm:w-72" />
       {changed && <Button variant="secondary" busy={save.isPending} onClick={handleSave}>Lưu</Button>}
       <FormError message={save.error?.message} />
     </div>

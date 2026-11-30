@@ -35,7 +35,7 @@ function RemindersScreen() {
       <p className="mb-4 max-w-3xl rounded-(--radius-control) bg-surface px-4 py-3 text-ink-muted">
         Chưa kết nối Zalo OA hoặc nhà mạng SMS: tin chỉ được ghi vào nhật ký, khách chưa nhận được.
       </p>
-      <div role="tablist" aria-label="Loại nhắc" className="mb-4 flex gap-1 border-b border-line">
+      <div role="tablist" aria-label="Loại nhắc" className="mb-4 flex gap-1 overflow-x-auto border-b border-line">
         {REMINDER_KINDS.map((item) => (
           <Tab key={item.kind} selected={tab === item.kind} onSelect={() => setParams({ [TAB_PARAM]: item.kind }, { replace: true })}>
             {item.label}{count(item.kind) !== undefined && <span className="ml-2 tabular-nums">{count(item.kind)}</span>}
@@ -60,7 +60,7 @@ function RemindersScreen() {
 function Tab({ selected, onSelect, children }: { selected: boolean; onSelect: () => void; children: React.ReactNode }) {
   return (
     <button type="button" role="tab" aria-selected={selected} onClick={onSelect}
-      className={`-mb-px h-11 border-b-2 px-4 font-semibold ${selected ? 'border-foam text-foam' : 'border-transparent text-ink-muted'}`}>
+      className={`-mb-px h-11 shrink-0 whitespace-nowrap border-b-2 px-4 font-semibold ${selected ? 'border-foam text-foam' : 'border-transparent text-ink-muted'}`}>
       {children}
     </button>
   )

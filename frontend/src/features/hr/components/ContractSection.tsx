@@ -24,7 +24,7 @@ export function ContractSection({ employeeId, contracts }: { employeeId: string;
       {contracts.length === 0 && <p className="text-ink-muted">Chưa có hợp đồng.</p>}
       <ul className="divide-y divide-line">
         {contracts.map((c) => (
-          <li key={c.id} className="flex items-center gap-4 py-2">
+          <li key={c.id} className="flex items-center gap-4 py-2 max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-1">
             <span className="w-40 font-medium">{contractLabel(c.type)}</span>
             <span className="tabular-nums">{formatDate(c.startDate)} – {c.endDate ? formatDate(c.endDate) : 'không thời hạn'}</span>
             <span className="flex-1 text-ink-muted">{c.note}</span>
