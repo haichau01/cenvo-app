@@ -22,10 +22,45 @@ public class Product : BaseEntity, ISoftDelete
     public int WarrantyMonths { get; set; }
     public bool IsActive { get; set; } = true;
     public string? ImageUrl { get; set; }
+    /// <summary>Storage key of the uploaded image (null = none uploaded; <see cref="ImageUrl"/> may still be an external link).</summary>
+    public string? ImageKey { get; private set; }
+    /// <summary>Listed on the customer shop. On by default: managers switch off what they don't sell online.</summary>
+    public bool ShowOnline { get; private set; } = true;
+    /// <summary>Shown to customers on the shop (specs, taste, size…).</summary>
+    public string? Description { get; private set; }
     public bool IsDeleted { get; set; }
     public List<ProductUnit> Units { get; set; } = [];
 
     public const int MaxWarrantyMonths = 120;
+    public const int MaxDescriptionLength = 1000;
+    /// <summary>Product images are shown on customers' phones: the staff app shrinks them before upload.</summary>
+    public const long MaxImageBytes = 1024 * 1024;
+
+    public void SetOnlineListing(bool showOnline, string? description)
+    {
+        var text = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
+        if (text?.Length > MaxDescriptionLength) throw new BusinessException(CatalogErrors.DescriptionTooLong);
+        ShowOnline = showOnline;
+        Description = text;
+    }
+
+    /// <returns>The key of the image it replaces (to delete after saving), or null.</returns>
+    public string? SetImage(string key, string url)
+    {
+        var previous = ImageKey;
+        ImageKey = key;
+        ImageUrl = url;
+        return previous;
+    }
+
+    /// <returns>The key of the removed image (to delete after saving), or null.</returns>
+    public string? RemoveImage()
+    {
+        var previous = ImageKey;
+        ImageKey = null;
+        ImageUrl = null;
+        return previous;
+    }
 
     /// <param name="hasStock">The product already has stock movements: serial tracking can no longer be switched.</param>
     public void SetSerialTracking(bool hasSerial, int warrantyMonths, bool hasStock)

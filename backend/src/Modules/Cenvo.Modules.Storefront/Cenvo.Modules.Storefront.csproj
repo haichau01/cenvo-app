@@ -3,7 +3,7 @@
   <!-- Customer-facing shop (docs/STOREFRONT_PLAN.md). Sits at the end of the module chain: it reads and
        creates documents of other modules through their Contracts; nothing depends on it. -->
   <ItemGroup>
-    <ProjectReference Include="..\Cenvo.Modules.Organization\Cenvo.Modules.Organization.csproj" />
+    <ProjectReference Include="..\Cenvo.Modules.CarWash\Cenvo.Modules.CarWash.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

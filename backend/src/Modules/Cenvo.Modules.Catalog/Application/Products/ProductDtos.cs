@@ -28,5 +28,7 @@ public record ProductDto
     public required int WarrantyMonths { get; init; }
     public required bool IsActive { get; init; }
     public string? ImageUrl { get; init; }
+    public required bool ShowOnline { get; init; }
+    public string? Description { get; init; }
     public required ProductUnitDto[] Units { get; init; }
 }

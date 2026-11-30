@@ -8,11 +8,11 @@ export function fitWithin(width: number, height: number, max = MAX_PHOTO_SIDE): 
   return { width: Math.round(width * scale), height: Math.round(height * scale) }
 }
 
-/** Re-encodes a camera photo as a smaller JPEG in the browser. Falls back to the original file if decoding fails. */
-export async function shrinkPhoto(file: File): Promise<Blob> {
+/** Re-encodes a photo as a smaller JPEG in the browser (strips EXIF too). Falls back to the original file if decoding fails. */
+export async function shrinkPhoto(file: File, maxSide = MAX_PHOTO_SIDE): Promise<Blob> {
   try {
     const bitmap = await createImageBitmap(file)
-    const size = fitWithin(bitmap.width, bitmap.height)
+    const size = fitWithin(bitmap.width, bitmap.height, maxSide)
     const canvas = document.createElement('canvas')
     canvas.width = size.width
     canvas.height = size.height

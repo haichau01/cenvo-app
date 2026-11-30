@@ -11,6 +11,7 @@ public class CatalogModel : IModuleModel
             e.HasIndex(x => x.Code).IsUnique();
             e.HasOne(x => x.BaseUnit).WithMany().HasForeignKey(x => x.BaseUnitId).OnDelete(DeleteBehavior.Restrict);
             e.HasMany(x => x.Units).WithOne().HasForeignKey(x => x.ProductId);
+            e.Property(x => x.Description).HasMaxLength(Product.MaxDescriptionLength);
         });
         mb.Entity<ProductUnit>(e =>
         {

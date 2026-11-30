@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo } from 'react'
 import { apiBlob, apiFetch } from '@/lib/api/client'
 import { washKeys } from './keys'
-import { shrinkPhoto } from '../lib/photo'
+import { shrinkPhoto } from '@/lib/photo'
 
 /** Photo bytes need the access token, so they are fetched as a blob and shown through an object URL. */
 export function usePhotoUrl(ticketId: string, photoId: string): string | null {

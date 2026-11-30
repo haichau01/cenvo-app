@@ -9,8 +9,11 @@ public static class RateLimits
 {
     public const string Credentials = nameof(Credentials);
     public const string PublicShop = nameof(PublicShop);
+    public const string ShopImages = nameof(ShopImages);
     private const int DefaultAttemptsPerMinute = 10;
     private const int PublicShopRequestsPerMinute = 120;
+    /// <summary>A catalog page shows up to 200 pictures at once; the browser then caches them for good.</summary>
+    private const int ShopImagesPerMinute = 600;
     private const string TooMany = "Thử quá nhiều lần. Đợi một phút rồi thử lại.";
 
     /// <param name="attemptsPerMinute">From config <c>RateLimits:CredentialAttemptsPerMinute</c> (tests raise it).</param>
@@ -28,6 +31,9 @@ public static class RateLimits
             o.AddPolicy(PublicShop, http => RateLimitPartition.GetFixedWindowLimiter(
                 http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = PublicShopRequestsPerMinute, Window = TimeSpan.FromMinutes(1) }));
+            o.AddPolicy(ShopImages, http => RateLimitPartition.GetFixedWindowLimiter(
+                http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = ShopImagesPerMinute, Window = TimeSpan.FromMinutes(1) }));
             o.OnRejected = (context, ct) =>
                 new ValueTask(context.HttpContext.Response.WriteAsJsonAsync(new { title = TooMany }, ct));
         });

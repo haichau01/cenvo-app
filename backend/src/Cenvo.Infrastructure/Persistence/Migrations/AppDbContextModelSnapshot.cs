@@ -1960,9 +1960,19 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                         .HasColumnType("numeric(18,2)")
                         .HasColumnName("default_price");
 
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("description");
+
                     b.Property<bool>("HasSerial")
                         .HasColumnType("boolean")
                         .HasColumnName("has_serial");
+
+                    b.Property<string>("ImageKey")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("image_key");
 
                     b.Property<string>("ImageUrl")
                         .HasMaxLength(500)
@@ -1991,6 +2001,10 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
                         .HasColumnName("name");
+
+                    b.Property<bool>("ShowOnline")
+                        .HasColumnType("boolean")
+                        .HasColumnName("show_online");
 
                     b.Property<bool>("TrackStock")
                         .HasColumnType("boolean")

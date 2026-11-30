@@ -72,7 +72,7 @@ describe('car wash intake', () => {
 
 describe('photo', () => {
   it('shrinks the long side to the limit and keeps the ratio', async () => {
-    const { fitWithin } = await import('./photo')
+    const { fitWithin } = await import('@/lib/photo')
     expect(fitWithin(4000, 3000)).toEqual({ width: 1600, height: 1200 })
     expect(fitWithin(800, 600)).toEqual({ width: 800, height: 600 })
   })

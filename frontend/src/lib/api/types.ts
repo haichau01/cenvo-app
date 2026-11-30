@@ -37,6 +37,8 @@ export type StockCardDto = Schemas['Cenvo.Modules.Inventory.Application.Stock.St
 export type WarehouseDto = Schemas['Cenvo.Modules.Inventory.Application.Warehouses.WarehouseDto']
 export type SupplierDto = Schemas['Cenvo.Modules.Inventory.Application.Suppliers.SupplierDto']
 export type ProductDto = Schemas['Cenvo.Modules.Catalog.Application.Products.ProductDto']
+export type OnlineListingInput = Schemas['Cenvo.Modules.Catalog.Application.Products.OnlineListingInput']
+export type ProductImage = Schemas['Cenvo.Modules.Catalog.Application.Products.ProductImageDto']
 
 // Reports
 export type SalesSummary = Schemas['Cenvo.Modules.Cafe.Application.Reports.SalesSummary']

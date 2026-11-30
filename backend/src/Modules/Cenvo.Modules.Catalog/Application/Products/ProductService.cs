@@ -22,7 +22,8 @@ public class ProductService(AppDbContext db, IProductUsageChecker usage)
         product.TrackStock = input.TrackStock;
         product.SetSerialTracking(input.HasSerial, input.WarrantyMonths, hasStock);
         product.IsActive = input.IsActive;
-        product.ImageUrl = input.ImageUrl;
+        // An uploaded image is managed by ProductImageService; the plain link is only for products without one.
+        if (product.ImageKey == null) product.ImageUrl = input.ImageUrl;
         product.SetUnits((input.Units ?? []).Select(u => (u.UnitId, u.Factor)));
 
         await db.SaveChangesAsync(ct);

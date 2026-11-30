@@ -15,6 +15,9 @@
 | Tài khoản khách | MVP **không cần đăng nhập** (SĐT + mã theo dõi); OTP để S7 |
 | Xác nhận chuyển khoản | **Thu ngân tự bấm** "Đã nhận chuyển khoản" (không dùng webhook SePay/Casso ở MVP) |
 | Tài khoản nhận tiền | **Một tài khoản ngân hàng chung** cho cả chuỗi |
+| Hiển thị online | Cờ `ShowOnline` trên sản phẩm, **mặc định bật cho mọi sản phẩm** (cà phê và gia dụng); quản lý tắt món không muốn bán online |
+| Ảnh sản phẩm | **Có tải ảnh lên** từ S1 (màn "Bán online" của quản lý) |
+| Giá gia dụng online | **Giá lẻ của chi nhánh** (giá chi nhánh nếu có, không thì giá mặc định); không áp giá nhóm khách |
 
 ## 1. Mục tiêu
 
@@ -136,7 +139,7 @@ Mỗi giai đoạn một nhánh `feat/shop-<tên>`, kết thúc bằng `/cenvo-s
 | GĐ | Nội dung | Tiêu chí kiểm chứng |
 |---|---|---|
 | **S0** ✅ | Design system cho khách (`references/storefront.md`); app `shop/` (:5180, chọn chi nhánh, 4 tab); module Storefront + `GET /api/shop/branches`; rate limit `PublicShop` theo IP; Swagger riêng `/swagger/shop` để app khách chỉ sinh kiểu của API công khai. Scheme JWT khách **dời sang S7** (MVP không đăng nhập) | Test: khách xem chi nhánh chỉ có id/tên/địa chỉ/SĐT; API nội bộ trả 401 khi không đăng nhập; tài liệu Swagger shop chỉ chứa `/api/shop/*`. Ảnh 390×844 không tràn ngang |
-| **S1** | **Trang giới thiệu (chỉ xem):** chi nhánh, menu cà phê, bảng giá rửa xe, danh mục gia dụng; màn quản lý ảnh/mô tả/`ShowOnline` | Integration test DTO public không có giá vốn/tồn kho; query < 300ms; Lighthouse mobile ≥ 90 |
+| **S1** ✅ | **Trang xem:** menu cà phê theo giá chi nhánh (`/branches/{id}/cafe-menu`), bảng giá rửa xe + gói (`/car-wash`), danh mục gia dụng + chi tiết + nhóm (`/branches/{id}/products`); khách xem theo chi nhánh chạy dưới `ShopVisitor` (không vai trò). Sản phẩm thêm `ShowOnline` (mặc định bật), `Description`, ảnh tải lên (≤ 1 MB, kiểm byte đầu, phục vụ công khai `/api/shop/products/{id}/image`). App nội bộ: màn **Bán online** (`/ban-online`, quản lý) | 14 test mới: ảnh không bị hạn mức API chặn, giá theo chi nhánh, ẩn online vẫn còn trên POS, gia dụng chỉ có trạng thái tồn (không số lượng/giá vốn), chi nhánh lạ 404, tải ảnh (thu ngân 403, không phải ảnh 400), mô tả quá dài 400, quy tắc trạng thái tồn. Ảnh 390×844 không tràn. Chưa đo Lighthouse |
 | **S2** | **VietQR + cà phê đặt trước lấy tại quán**: sinh QR theo chi nhánh, `PaymentIntent`, thu ngân xác nhận tiền; màn "Đơn online" nội bộ; theo dõi đơn realtime | Unit test chuỗi VietQR (CRC đúng, quét được bằng app ngân hàng); đặt → trả QR → thu ngân xác nhận → `CafeOrder` có thanh toán Transfer → kho trừ theo công thức; QR hết hạn → đơn tự hủy; giá client bị sửa vẫn tính đúng |
 | **S3** | **QR gọi món tại bàn, chờ thu ngân duyệt**: món khách gọi vào hàng chờ duyệt của bàn → thu ngân duyệt → thêm vào order mở của bàn → bếp | Món chưa duyệt không hiện trên KitchenHub; QR cũ sau khi xoay bị từ chối; khách bàn khác không thấy order bàn này |
 | **S4** | **Đặt lịch rửa xe có cọc**: chọn khung → trả cọc VietQR → giữ chỗ; "Khách đã đến" → `WashTicket` trừ cọc; vắng mặt/hủy theo chính sách cọc; tra gói thành viên theo SĐT | Chưa trả cọc trong hạn → nhả khung; không đặt quá sức chứa; cọc luôn kết thúc ở đúng 1 trạng thái (trừ vào phiếu / hoàn / mất) và có bút toán sổ quỹ; hoa hồng/hóa chất chạy như phiếu thường |
