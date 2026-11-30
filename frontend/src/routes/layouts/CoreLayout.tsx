@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import type { UserIdentity } from '@/lib/api/types'
 import { canCheckout, canManageStock, canWash, isManager, isOwner } from '@/lib/auth/roles'
 import { Wordmark } from '@/components/cenvo/Wordmark'
@@ -73,7 +73,7 @@ export function CoreLayout() {
   return (
     <div data-module="core" className="grid min-h-dvh grid-cols-[15rem_1fr] bg-concrete">
       <aside className="sticky top-0 flex h-dvh flex-col gap-6 border-l-4 border-(--module) bg-surface px-4 py-5">
-        <Wordmark />
+        <Link to="/" aria-label="Về trang chủ" className="self-start rounded-(--radius-control)"><Wordmark /></Link>
         <nav aria-label="Điều hướng" className="-mx-1 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-1">
           {SECTIONS.filter((section) => section.visible?.(user) ?? true).map((section) => (
             <div key={section.title || 'other'} className="flex flex-col gap-1">
