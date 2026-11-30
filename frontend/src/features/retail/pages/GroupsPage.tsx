@@ -25,7 +25,7 @@ export function GroupsPage() {
       <FormError message={groups.error?.message ?? remove.error?.message} />
       {groups.data?.length === 0 && <EmptyState title="Chưa có nhóm khách" action={<Button onClick={() => setEditing('new')}>Thêm nhóm</Button>} />}
       {selected && (
-        <div className="grid grid-cols-[16rem_1fr] gap-6">
+        <div className="grid grid-cols-[16rem_1fr] gap-6 max-md:grid-cols-1">
           <ul className="flex flex-col gap-1">
             {groups.data!.map((g) => (
               <li key={g.id}>

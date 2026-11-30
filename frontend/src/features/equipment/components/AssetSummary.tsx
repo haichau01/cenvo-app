@@ -8,8 +8,8 @@ import { formatHours } from '../lib/labels'
 export function AssetSummary({ asset }: { asset: AssetDetail }) {
   const d = asset.depreciation
   return (
-    <section className="mb-6 grid grid-cols-[2fr_1fr] gap-6">
-      <dl className="grid grid-cols-3 gap-4 rounded-(--radius-panel) bg-surface p-4">
+    <section className="mb-6 grid grid-cols-[2fr_1fr] gap-6 max-md:grid-cols-1">
+      <dl className="grid grid-cols-3 gap-4 max-sm:grid-cols-2 rounded-(--radius-panel) bg-surface p-4">
         <Item label="Nhóm">{asset.category ?? '—'}</Item>
         <Item label="Số serial">{asset.serialNumber ?? '—'}</Item>
         <Item label="Nhà cung cấp">{asset.supplier ?? '—'}</Item>

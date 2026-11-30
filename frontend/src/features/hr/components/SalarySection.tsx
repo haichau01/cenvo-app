@@ -32,7 +32,7 @@ export function SalarySection({ employeeId, detail }: { employeeId: string; deta
         <Button variant="secondary" onClick={() => setAdding(true)}>Đổi mức lương</Button>
       </div>
       {detail.salaryRates.length > 0 && (
-        <table className="w-full text-table">
+        <div className="overflow-x-auto"><table className="w-full text-table">
           <thead className="border-b border-line text-caption text-ink-muted">
             <tr>
               <th className="py-2 text-left font-medium">Áp dụng từ</th>
@@ -62,7 +62,7 @@ export function SalarySection({ employeeId, detail }: { employeeId: string; deta
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
       <FormError message={remove.error?.message} />
       {adding && <AddRateDialog employeeId={employeeId} current={detail.currentRate} onClose={() => setAdding(false)} />}

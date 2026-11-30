@@ -37,7 +37,7 @@ function OfferingEditor({ offering, onSaved }: { offering: WashOffering | null; 
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid grid-cols-[8rem_1fr_8rem] gap-3">
+      <div className="grid grid-cols-[8rem_1fr_8rem] gap-3 max-sm:grid-cols-1">
         <TextField label="Mã" value={form.code} onChange={(event) => update({ code: event.target.value })} maxLength={30} />
         <TextField label="Tên dịch vụ" value={form.name} onChange={(event) => update({ name: event.target.value })} maxLength={100} />
         <TextField label="Thời gian (phút)" type="number" min={1} value={form.durationMinutes}
@@ -45,7 +45,7 @@ function OfferingEditor({ offering, onSaved }: { offering: WashOffering | null; 
       </div>
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 font-display text-lg font-semibold">Giá theo loại xe (để 0 nếu không nhận)</legend>
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-4 gap-3 max-sm:grid-cols-2">
           {VEHICLE_TYPES.map((type) => (
             <MoneyField key={type.value} label={type.label} value={form.prices[type.value]}
               onChange={(price) => update({ prices: { ...form.prices, [type.value]: price } })} />

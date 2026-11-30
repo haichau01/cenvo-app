@@ -43,7 +43,7 @@ function PackageEditor({ item, offerings, onSaved }: { item: WashPackage | null;
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-[8rem_1fr] gap-3">
+      <div className="grid grid-cols-[8rem_1fr] gap-3 max-sm:grid-cols-1">
         <TextField label="Mã" value={form.code} onChange={(event) => update({ code: event.target.value })} maxLength={30} />
         <TextField label="Tên gói" value={form.name} onChange={(event) => update({ name: event.target.value })} maxLength={100} />
       </div>
@@ -54,7 +54,7 @@ function PackageEditor({ item, offerings, onSaved }: { item: WashPackage | null;
           onChange={(value) => update({ vehicleType: (value || undefined) as VehicleType | undefined })}
           options={VEHICLE_TYPES.map((type) => ({ value: type.value, label: type.label }))} />
       </div>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
         <MoneyField label="Giá gói" value={form.price} onChange={(price) => update({ price })} />
         <TextField label="Số lượt (kể cả tặng)" type="number" min={1} value={form.uses} onChange={(event) => update({ uses: Number(event.target.value) })} />
         <TextField label="Hạn dùng (ngày)" type="number" min={1} value={form.validDays}

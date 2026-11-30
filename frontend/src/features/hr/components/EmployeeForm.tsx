@@ -53,7 +53,7 @@ export function EmployeeForm({ employee, busy, error, onSubmit }: EmployeeFormPr
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <Section title="Tài khoản đăng nhập">
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
           <TextField label="Họ tên" required maxLength={100} value={form.fullName} onChange={(e) => set('fullName', e.target.value)} />
           <TextField label="Tên đăng nhập" required autoComplete="off" maxLength={50} value={form.userName}
             onChange={(e) => set('userName', e.target.value)} />
@@ -65,7 +65,7 @@ export function EmployeeForm({ employee, busy, error, onSubmit }: EmployeeFormPr
           selected={form.branchIds} onToggle={(v) => set('branchIds', toggle(form.branchIds, v))} />
       </Section>
       <Section title="Hồ sơ">
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
           <SelectField label="Bộ phận" value={form.department} onChange={(v) => set('department', v as Department)} options={DEPARTMENTS} />
           <TextField label="Chức vụ" required maxLength={100} value={form.position} onChange={(e) => set('position', e.target.value)} />
           <TextField label="Ngày vào làm" type="date" required value={form.hireDate} onChange={(e) => set('hireDate', e.target.value)} />

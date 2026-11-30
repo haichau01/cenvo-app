@@ -49,7 +49,7 @@ export function WarrantyPage() {
           ))}
         </ul>
       )}
-      <div className="mb-3 flex items-end justify-between">
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <h2 className="font-display text-block font-semibold">Phiếu bảo hành</h2>
         <SelectField label="Trạng thái" value={status} onChange={setStatus} options={STATUS_OPTIONS} placeholder="Đang mở" className="w-56" />
       </div>
