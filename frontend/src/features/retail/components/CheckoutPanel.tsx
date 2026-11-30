@@ -24,15 +24,15 @@ export function CheckoutPanel({ subtotal, discount, payments, error, busy, onDis
   return (
     <div className="flex flex-col gap-3 border-t border-line pt-3">
       <Row label="Tiền hàng"><Money value={subtotal} /></Row>
-      <Row label="Giảm giá"><div className="w-56"><AmountInput aria-label="Giảm giá" value={discount} onChange={onDiscount} /></div></Row>
+      <Row label="Giảm giá"><div className="w-56 max-sm:w-48"><AmountInput aria-label="Giảm giá" value={discount} onChange={onDiscount} /></div></Row>
       <Row label="Tiền mặt">
-        <div className="flex w-56 gap-2">
+        <div className="flex w-56 gap-2 max-sm:w-48">
           <Button variant="secondary" className="shrink-0 whitespace-nowrap" onClick={() => onPayments({ cash: Math.max(total - payments.bank, 0), bank: payments.bank })}>Thu đủ</Button>
           <div className="min-w-0 flex-1"><AmountInput aria-label="Tiền mặt" value={payments.cash} onChange={(cash) => onPayments({ ...payments, cash })} /></div>
         </div>
       </Row>
       <Row label="Chuyển khoản">
-        <div className="w-56"><AmountInput aria-label="Chuyển khoản" value={payments.bank} onChange={(bank) => onPayments({ ...payments, bank })} /></div>
+        <div className="w-56 max-sm:w-48"><AmountInput aria-label="Chuyển khoản" value={payments.bank} onChange={(bank) => onPayments({ ...payments, bank })} /></div>
       </Row>
       {due > 0 && <Row label="Ghi nợ"><Money value={due} className="font-semibold text-stop" /></Row>}
       <div className="flex items-baseline justify-between">

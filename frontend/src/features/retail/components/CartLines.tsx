@@ -27,7 +27,7 @@ export function CartLines({ lines, products, onChange, onRemove, onPickSerials }
               <button type="button" aria-label={`Bỏ ${product?.name}`} onClick={() => onRemove(line.productId)}
                 className="flex size-10 shrink-0 items-center justify-center rounded-(--radius-control) text-xl text-ink-muted hover:bg-stop/10 hover:text-stop">×</button>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {product?.hasSerial
                 ? <button type="button" onClick={() => onPickSerials(line.productId)}
                     className="h-12 shrink-0 whitespace-nowrap rounded-(--radius-control) border border-line px-3 font-medium tabular-nums hover:bg-concrete">

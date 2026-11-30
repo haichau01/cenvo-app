@@ -28,9 +28,9 @@ export function PayrollPage() {
       <PageHeader title="Bảng lương" description="Toàn chuỗi, theo tháng. Lương và phụ cấp chia theo ngày công thực tế của tháng."
         actions={data && <Actions month={data} onLock={() => setOpen({ kind: 'lock' })} onCancel={() => setOpen({ kind: 'cancel' })} />} />
       <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 max-sm:w-full">
           <Button variant="ghost" onClick={() => setMonth(shiftMonth(month, -1))}>Tháng trước</Button>
-          <p className="w-36 text-center font-display text-block font-semibold">{monthTitle(month)}</p>
+          <p className="w-36 text-center font-display max-sm:w-auto max-sm:flex-1 text-block font-semibold">{monthTitle(month)}</p>
           <Button variant="ghost" disabled={month >= thisMonth} onClick={() => setMonth(shiftMonth(month, 1))}>Tháng sau</Button>
         </div>
         {data && <Summary month={data} />}

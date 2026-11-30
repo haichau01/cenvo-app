@@ -26,9 +26,9 @@ export function WorksPage() {
         actions={<Link to="/thiet-bi" className="flex h-12 items-center rounded-(--radius-control) border border-line bg-surface px-4 font-medium hover:bg-concrete">
           Danh sách thiết bị
         </Link>} />
-      <div className="mb-4 flex gap-4">
-        <SelectField label="Trạng thái" value={status} onChange={setStatus} options={STATUS_OPTIONS} placeholder="Tất cả" className="w-48" />
-        <SelectField label="Loại" value={kind} onChange={setKind} options={KIND_OPTIONS} placeholder="Tất cả" className="w-48" />
+      <div className="mb-4 flex gap-4 max-sm:grid max-sm:grid-cols-2 max-sm:gap-3">
+        <SelectField label="Trạng thái" value={status} onChange={setStatus} options={STATUS_OPTIONS} placeholder="Tất cả" className="w-48 max-sm:w-full" />
+        <SelectField label="Loại" value={kind} onChange={setKind} options={KIND_OPTIONS} placeholder="Tất cả" className="w-48 max-sm:w-full" />
       </div>
       <FormError message={works.error?.message} />
       {works.data?.length === 0 && (

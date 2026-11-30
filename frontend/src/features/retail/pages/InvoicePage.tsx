@@ -58,10 +58,10 @@ export function InvoicePage() {
           <h2 className="mb-2 font-display text-block font-semibold">Phiếu trả hàng</h2>
           <ul className="flex flex-col divide-y divide-line rounded-(--radius-panel) bg-surface">
             {data.returns.map((r) => (
-              <li key={r.id} className="flex h-12 items-center gap-4 px-3">
+              <li key={r.id} className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2">
                 <span className="font-display font-semibold tabular-nums">{r.code}</span>
                 <span className="tabular-nums">{formatDateTime(r.at)}</span>
-                <span className="flex-1">{r.reason}</span>
+                <span className="min-w-0 flex-1">{r.reason}</span>
                 <StatusPill {...DOC_STATUS[r.status]} />
                 <span>Giá trị <Money value={r.total} /> · Hoàn <Money value={r.refund} /></span>
                 {manager && r.status === 'Posted' && <Button variant="ghost" onClick={() => setCancelReturnId(r.id)}>Hủy phiếu</Button>}
@@ -102,10 +102,10 @@ function Payments({ invoice }: { invoice: InvoiceDetail }) {
       <h2 className="mb-2 font-display text-block font-semibold">Tiền thu, hoàn</h2>
       <ul className="flex flex-col divide-y divide-line rounded-(--radius-panel) bg-surface">
         {invoice.payments.map((p) => (
-          <li key={p.entryId} className="flex h-11 items-center gap-4 px-3">
+          <li key={p.entryId} className="flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2">
             <span className="font-display font-semibold tabular-nums">{p.code}</span>
             <span className="tabular-nums">{formatDateTime(p.at)}</span>
-            <span className="flex-1">{CASH_CATEGORY[p.category]} · {FUND[p.fund]}</span>
+            <span className="min-w-0 flex-1">{CASH_CATEGORY[p.category]} · {FUND[p.fund]}</span>
             <Money value={p.amount} className="font-semibold" />
           </li>
         ))}

@@ -29,12 +29,12 @@ export function TimesheetTab({ today }: { today: string }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button variant="ghost" onClick={() => setMonth(shiftMonth(month, -1))}>Tháng trước</Button>
-        <p className="w-40 text-center font-display text-block font-semibold">{monthTitle(month)}</p>
+        <p className="w-40 text-center font-display max-sm:w-auto max-sm:flex-1 text-block font-semibold">{monthTitle(month)}</p>
         <Button variant="ghost" disabled={month >= shiftMonth(today, 0)} onClick={() => setMonth(shiftMonth(month, 1))}>Tháng sau</Button>
         {sheet.data && sheet.data.holidays.length > 0 && (
-          <p className="ml-4 text-ink-muted">Ngày lễ: {sheet.data.holidays.map((h) => `${h.name} (×${h.multiplier})`).join(', ')}</p>
+          <p className="text-ink-muted sm:ml-4 max-sm:basis-full">Ngày lễ: {sheet.data.holidays.map((h) => `${h.name} (×${h.multiplier})`).join(', ')}</p>
         )}
       </div>
       <FormError message={sheet.error?.message} />

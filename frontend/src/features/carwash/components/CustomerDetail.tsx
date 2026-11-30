@@ -48,12 +48,12 @@ export function CustomerDetail({ customerId, canSell, canEdit, canCancelMembersh
         {data.recentTickets.length === 0 && <p className="text-ink-muted">Chưa rửa ở chi nhánh này.</p>}
         <ul className="divide-y divide-line">
           {data.recentTickets.map((visit) => (
-            <li key={visit.id} className="flex items-center gap-3 py-2 text-table">
+            <li key={visit.id} className="flex flex-wrap items-center gap-3 py-2 text-table">
               <span className="w-24 tabular-nums">{formatDate(visit.createdAt)}</span>
               <Plate value={visit.plate} />
-              <span className="flex-1">{visit.services.join(' + ')}</span>
+              <span className="min-w-0 flex-1 max-sm:order-1 max-sm:basis-full">{visit.services.join(' + ')}</span>
               <StatusPill {...washStatusLabel(visit.status)} />
-              <Money value={visit.total} className="w-24 text-right" />
+              <Money value={visit.total} className="w-24 text-right max-sm:ml-auto max-sm:w-auto" />
             </li>
           ))}
         </ul>
