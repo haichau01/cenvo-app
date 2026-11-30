@@ -43,6 +43,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cenvo.Modules.Retail", "src
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cenvo.Modules.Reports", "src\Modules\Cenvo.Modules.Reports\Cenvo.Modules.Reports.csproj", "{5485112E-15BF-4F8B-BE44-63CEFACEC5AA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cenvo.Modules.Storefront", "src\Modules\Cenvo.Modules.Storefront\Cenvo.Modules.Storefront.csproj", "{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -245,6 +247,18 @@ Global
 		{5485112E-15BF-4F8B-BE44-63CEFACEC5AA}.Release|x64.Build.0 = Release|Any CPU
 		{5485112E-15BF-4F8B-BE44-63CEFACEC5AA}.Release|x86.ActiveCfg = Release|Any CPU
 		{5485112E-15BF-4F8B-BE44-63CEFACEC5AA}.Release|x86.Build.0 = Release|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Debug|x64.Build.0 = Debug|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Debug|x86.Build.0 = Debug|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Release|x64.ActiveCfg = Release|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Release|x64.Build.0 = Release|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Release|x86.ActiveCfg = Release|Any CPU
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -267,5 +281,6 @@ Global
 		{AC0C8A5F-B9E1-4422-B78C-F31801919064} = {EC447DCF-ABFA-6E24-52A5-D7FD48A5C558}
 		{5C67FB0C-0431-4DF9-AB92-CF2D0C829F1E} = {EC447DCF-ABFA-6E24-52A5-D7FD48A5C558}
 		{5485112E-15BF-4F8B-BE44-63CEFACEC5AA} = {EC447DCF-ABFA-6E24-52A5-D7FD48A5C558}
+		{06FE44B6-4C96-4C62-B3FF-C4C095F798E7} = {EC447DCF-ABFA-6E24-52A5-D7FD48A5C558}
 	EndGlobalSection
 EndGlobal

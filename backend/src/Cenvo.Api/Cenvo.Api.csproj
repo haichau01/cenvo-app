@@ -29,6 +29,7 @@
     <ProjectReference Include="..\Modules\Cenvo.Modules.Equipment\Cenvo.Modules.Equipment.csproj" />
     <ProjectReference Include="..\Modules\Cenvo.Modules.Retail\Cenvo.Modules.Retail.csproj" />
     <ProjectReference Include="..\Modules\Cenvo.Modules.Reports\Cenvo.Modules.Reports.csproj" />
+    <ProjectReference Include="..\Modules\Cenvo.Modules.Storefront\Cenvo.Modules.Storefront.csproj" />
   </ItemGroup>
 
 </Project>

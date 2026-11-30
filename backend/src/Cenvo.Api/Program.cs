@@ -39,7 +39,8 @@ builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("De
                                    ?? throw new InvalidOperationException("Thiếu ConnectionStrings:Default"));
 foreach (var module in new[] { typeof(OrganizationModel), typeof(CatalogModel), typeof(InventoryModel), typeof(CafeModel), typeof(CarWashModel),
              typeof(HrModel), typeof(ScheduleModel), typeof(AttendanceModel), typeof(PayrollModel), typeof(EquipmentModel),
-             typeof(RetailModel), typeof(Cenvo.Modules.Reports.Application.Profit.ProfitReportService) })
+             typeof(RetailModel), typeof(Cenvo.Modules.Reports.Application.Profit.ProfitReportService),
+             typeof(Cenvo.Modules.Storefront.Application.Branches.ShopBranchQueryService) })
     builder.Services.AddModule(module.Assembly);
 builder.Services.AddScoped<IKitchenNotifier, KitchenNotifier>();
 builder.Services.AddScoped<IWashNotifier, WashNotifier>();
@@ -95,6 +96,9 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Cenvo API", Version = "v1" });
+    // The customer app (shop/) generates its types from this document only, so internal DTOs never reach it.
+    c.SwaggerDoc(ShopEndpoints.SwaggerDoc, new OpenApiInfo { Title = "Cenvo Shop API", Version = "v1" });
+    c.DocInclusionPredicate((doc, endpoint) => doc != ShopEndpoints.SwaggerDoc || ShopEndpoints.Owns(endpoint.RelativePath));
     c.CustomSchemaIds(t => t.FullName!.Replace("+", "."));
     // Non-nullable C# members become required in the schema so the frontend generates accurate types.
     c.SupportNonNullableReferenceTypes();
@@ -132,6 +136,7 @@ app.MapPayrollEndpoints();
 app.MapEquipmentEndpoints();
 app.MapRetailEndpoints();
 app.MapReportsEndpoints();
+app.MapShopEndpoints();
 app.MapHub<KitchenHub>("/hubs/kitchen");
 app.MapHub<WashHub>("/hubs/carwash");
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));

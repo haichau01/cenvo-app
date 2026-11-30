@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Design tokens — same values as frontend/src/index.css (staff app). Change both together. */
+@theme {
+  --color-concrete: #EEF1F3;
+  --color-surface: #FFFFFF;
+  --color-ink: #18263A;
+  --color-ink-muted: #5B6878;
+  --color-line: #D5DBE1;
+  --color-robusta: #6B3E26;
+  --color-foam: #1677A8;
+  --color-lane: #F5B800;
+  --color-go: #1E9E63;
+  --color-stop: #C8372D;
+  --color-robusta-bright: #A9714E;
+  --color-foam-bright: #4AA8D8;
+
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-display: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+
+  --text-screen: 1.75rem;  --text-screen--line-height: 1.15;
+  --text-block: 1.25rem;   --text-block--line-height: 1.25;
+  --text-caption: 0.8125rem; --text-caption--line-height: 1.35;
+
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --radius-sheet: 14px;
+}
+
+/* Primary color per section (storefront.md): café = robusta, car wash = foam, appliances and the rest = ink. */
+:root, [data-module="core"] { --module: var(--color-ink); }
+[data-module="cafe"] { --module: var(--color-robusta); }
+[data-module="wash"] { --module: var(--color-foam); }
+
+html { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-concrete); }
+.num { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--color-foam); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Bottom padding that clears the phone's home indicator (needs viewport-fit=cover). */
+@utility pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
