@@ -16,6 +16,7 @@ import { ItemOptionsDialog } from '../components/ItemOptionsDialog'
 import { MenuBoard } from '../components/MenuBoard'
 import { OpenShiftDialog } from '../components/OpenShiftDialog'
 import { OrderPanel } from '../components/OrderPanel'
+import { PhoneBillBar } from '../components/PhoneBillBar'
 import { PosTopBar, type PosView } from '../components/PosTopBar'
 import { ReprintDialog } from '../components/ReprintDialog'
 import { TableMap } from '../components/TableMap'
@@ -41,6 +42,8 @@ function PosScreen({ user }: { user: UserIdentity }) {
   const [optionsItem, setOptionsItem] = useState<MenuItem | null>(null)
   const [shiftDialog, setShiftDialog] = useState<'open' | 'close' | null>(null)
   const [reprinting, setReprinting] = useState(false)
+  /** Phones: the bill covers the screen while open (it cannot sit beside the menu). */
+  const [phoneBillOpen, setPhoneBillOpen] = useState(false)
   const cashier = canCheckout(user)
   const shift = useCurrentShift(cashier)
   const createOrder = useCreateOrder()
@@ -55,6 +58,7 @@ function PosScreen({ user }: { user: UserIdentity }) {
   function selectOrder(id: string | null) {
     setParams(id ? { [ORDER_PARAM]: id } : {}, { replace: true })
     setView(id ? 'menu' : 'tables')
+    setPhoneBillOpen(false)
   }
 
   function handleTable(table: TableDto) {
@@ -87,7 +91,7 @@ function PosScreen({ user }: { user: UserIdentity }) {
   }
 
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[1fr_minmax(22rem,26rem)]">
+    <div className="grid min-h-0 flex-1 grid-cols-[1fr_minmax(22rem,26rem)] max-sm:grid-cols-1">
       <main className="flex min-h-0 flex-col">
         <PosTopBar view={view} onView={setView} hasOrder={orderId !== null} branchName={currentBranchName(user)}
           canCheckout={cashier} shift={shift.data} onOpenShift={() => setShiftDialog('open')}
@@ -98,9 +102,16 @@ function PosScreen({ user }: { user: UserIdentity }) {
                 onNewTakeAway={handleNewTakeAway} creating={createOrder.isPending} />
             : <MenuBoard onAdd={handleAdd} onOptions={setOptionsItem} disabled={orderId === null} />}
         </div>
+        {orderId && <PhoneBillBar orderId={orderId} onOpen={() => setPhoneBillOpen(true)} />}
       </main>
-      <OrderPanel orderId={orderId} shiftOpen={cashier && shift.data != null} onRequestShift={handleRequestShift}
-        onFinished={() => selectOrder(null)} onSelectOrder={selectOrder} />
+      <div className={`grid min-h-0 grid-rows-[minmax(0,1fr)] ${phoneBillOpen
+        ? 'max-sm:fixed max-sm:inset-0 max-sm:z-40 max-sm:grid-rows-[auto_minmax(0,1fr)] max-sm:bg-surface max-sm:pb-[env(safe-area-inset-bottom)]'
+        : 'max-sm:hidden'}`}>
+        <button type="button" onClick={() => setPhoneBillOpen(false)}
+          className="flex h-14 items-center border-b border-line px-4 font-medium text-(--module) sm:hidden">‹ Gọi thêm món</button>
+        <OrderPanel orderId={orderId} shiftOpen={cashier && shift.data != null} onRequestShift={handleRequestShift}
+          onFinished={() => selectOrder(null)} onSelectOrder={selectOrder} />
+      </div>
 
       <ItemOptionsDialog item={optionsItem} onClose={() => setOptionsItem(null)} onConfirm={handleOptionsConfirm} />
       <OpenShiftDialog open={shiftDialog === 'open'} onClose={() => setShiftDialog(null)} />

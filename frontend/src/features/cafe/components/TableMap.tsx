@@ -24,13 +24,13 @@ export function TableMap({ selectedOrderId, onTable, onOrder, onNewTakeAway, cre
     action={<Button variant="secondary" onClick={() => floorPlan.refetch()}>Tải lại</Button>} />
 
   return (
-    <div className="flex flex-col gap-8 p-6">
+    <div className="flex flex-col gap-8 p-6 max-sm:gap-6 max-sm:p-3">
       <TakeAwaySection orders={takeAways} selectedOrderId={selectedOrderId} onOrder={onOrder}
         onNew={onNewTakeAway} creating={creating} />
       {floorPlan.data.map((area) => (
         <section key={area.id} aria-labelledby={`area-${area.id}`}>
           <h2 id={`area-${area.id}`} className="mb-3 font-display text-block font-semibold">{area.name}</h2>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3 max-sm:grid-cols-2 max-sm:gap-2">
             {area.tables.map((table) => (
               <TableTile key={table.id} table={table} selected={table.openOrderId != null && table.openOrderId === selectedOrderId}
                 onSelect={onTable} />
@@ -58,7 +58,7 @@ function TakeAwaySection({ orders, selectedOrderId, onOrder, onNew, creating }: 
         <Button onClick={onNew} busy={creating}>Tạo hóa đơn mang đi</Button>
       </div>
       {orders.length > 0 && (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3 max-sm:grid-cols-2 max-sm:gap-2">
           {orders.map((order) => (
             <TakeAwayTile key={order.id} order={order} selected={order.id === selectedOrderId} onSelect={onOrder} />
           ))}

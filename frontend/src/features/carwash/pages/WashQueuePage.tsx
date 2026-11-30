@@ -54,13 +54,14 @@ function WashQueueScreen() {
 
   return (
     <div data-module="wash" className={`flex min-h-0 flex-1 flex-col bg-concrete text-ink ${dark ? 'dark' : ''}`}>
-      <header className="flex h-16 shrink-0 items-center gap-4 border-b border-line bg-surface px-6">
-        <h1 className="font-display text-screen font-semibold">Hàng chờ rửa xe</h1>
-        <Button variant="secondary" className="ml-auto" onClick={() => setDark(!dark)} aria-pressed={dark}>
+      <header className="flex h-16 shrink-0 items-center gap-4 border-b border-line bg-surface px-6 max-sm:h-14 max-sm:gap-2 max-sm:px-4">
+        <h1 className="font-display text-screen font-semibold max-sm:text-block">Hàng chờ rửa xe</h1>
+        {/* Dark mode is for the wall screen; phones keep the light look. */}
+        <Button variant="secondary" className="ml-auto max-sm:hidden" onClick={() => setDark(!dark)} aria-pressed={dark}>
           {dark ? 'Giao diện sáng' : 'Giao diện tối'}
         </Button>
         <Link to="/rua-xe/tiep-nhan"
-          className="inline-flex h-12 items-center rounded-(--radius-control) bg-(--module) px-5 font-semibold text-(--primary-foreground)">
+          className="inline-flex h-12 items-center rounded-(--radius-control) bg-(--module) px-5 font-semibold text-(--primary-foreground) max-sm:ml-auto max-sm:px-4">
           Tiếp nhận xe
         </Link>
       </header>

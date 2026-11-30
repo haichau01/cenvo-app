@@ -36,9 +36,9 @@ export function KitchenPage() {
   return (
     // data-module is repeated here so the module color re-resolves with the dark palette.
     <div data-module="cafe" className={`flex min-h-0 flex-1 flex-col bg-concrete text-ink ${dark ? 'dark' : ''}`}>
-      <header className="flex h-16 shrink-0 items-center gap-4 border-b border-line bg-surface px-6">
+      <header className="flex h-16 shrink-0 items-center gap-4 border-b border-line bg-surface px-6 max-sm:h-14 max-sm:gap-2 max-sm:px-4">
         <h1 className="font-display text-screen font-semibold">Pha chế</h1>
-        {queue.data && <span className="text-ink-muted tabular-nums">{queue.data.length} món đang chờ xử lý</span>}
+        {queue.data && <span className="text-ink-muted tabular-nums max-sm:hidden">{queue.data.length} món đang chờ xử lý</span>}
         <Button variant="secondary" className="ml-auto" onClick={() => setDark(!dark)} aria-pressed={dark}>
           {dark ? 'Giao diện sáng' : 'Giao diện tối'}
         </Button>

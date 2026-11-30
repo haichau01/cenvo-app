@@ -10,7 +10,7 @@ interface CategoryTabsProps {
 export function CategoryTabs({ categories, value, onChange }: CategoryTabsProps) {
   const tabs = [{ id: ALL_CATEGORIES, name: 'Tất cả' }, ...categories]
   return (
-    <div role="tablist" aria-label="Nhóm món" className="flex gap-2 overflow-x-auto px-6 pt-4 pb-1">
+    <div role="tablist" aria-label="Nhóm món" className="flex gap-2 overflow-x-auto px-6 pt-4 pb-1 max-sm:px-3 max-sm:pt-3">
       {tabs.map((tab) => {
         const active = tab.id === value
         return (

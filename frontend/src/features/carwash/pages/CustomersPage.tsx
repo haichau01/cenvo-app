@@ -29,8 +29,9 @@ function CustomersScreen() {
   const cashier = canCheckout(user)
 
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[22rem_1fr] gap-6 p-6">
-      <section aria-label="Danh sách khách" className="flex min-h-0 flex-col gap-3">
+    // Phones show one pane at a time: the list, or the chosen customer with a way back to the list.
+    <div className="grid min-h-0 flex-1 grid-cols-[22rem_1fr] gap-6 p-6 max-sm:grid-cols-1 max-sm:p-4">
+      <section aria-label="Danh sách khách" className={`flex min-h-0 flex-col gap-3 ${selectedId ? 'max-sm:hidden' : ''}`}>
         <div className="flex items-center justify-between gap-3">
           <h1 className="font-display text-screen font-semibold">Khách hàng</h1>
           {cashier && <Button variant="secondary" onClick={() => setBuyer({ phone: '', name: '' })}>Bán gói</Button>}
@@ -53,7 +54,12 @@ function CustomersScreen() {
           {search.data?.length === 0 && <li className="py-6 text-center text-ink-muted">Không có khách phù hợp.</li>}
         </ul>
       </section>
-      <section aria-label="Chi tiết khách" className="min-h-0 overflow-y-auto rounded-(--radius-panel) bg-surface p-6">
+      <section aria-label="Chi tiết khách"
+        className={`min-h-0 overflow-y-auto rounded-(--radius-panel) bg-surface p-6 max-sm:p-4 ${selectedId ? '' : 'max-sm:hidden'}`}>
+        {selectedId && (
+          <button type="button" onClick={() => setParams({}, { replace: true })}
+            className="-mt-2 mb-2 flex h-12 items-center font-medium text-(--module) sm:hidden">‹ Danh sách khách</button>
+        )}
         {selectedId
           ? <CustomerDetail key={selectedId} customerId={selectedId} canSell={cashier} canEdit={cashier} canCancelMembership={isManager(user)}
               onSell={(customer) => setBuyer({ phone: customer.phone, name: customer.name })} />
