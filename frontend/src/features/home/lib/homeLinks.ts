@@ -4,7 +4,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import type { UserIdentity } from '@/lib/api/types'
-import { canCheckout, canManageStock, canWash, isManager, isOwner } from '@/lib/auth/roles'
+import { canCheckout, canManageStock, canWash, isManager, isOwner, worksCafe } from '@/lib/auth/roles'
 
 export type HomeModule = 'cafe' | 'wash' | 'core'
 
@@ -26,8 +26,8 @@ export interface HomeSection {
 }
 
 const work: HomeLink[] = [
-  { to: '/pos', label: 'Bán hàng', icon: Coffee, module: 'cafe' },
-  { to: '/pha-che', label: 'Pha chế', icon: CupSoda, module: 'cafe' },
+  { to: '/pos', label: 'Bán hàng', icon: Coffee, module: 'cafe', allow: worksCafe },
+  { to: '/pha-che', label: 'Pha chế', icon: CupSoda, module: 'cafe', allow: worksCafe },
   { to: '/rua-xe', label: 'Hàng chờ rửa xe', icon: Car, module: 'wash', allow: canWash },
   { to: '/rua-xe/tiep-nhan', label: 'Tiếp nhận xe', icon: Plus, module: 'wash', allow: canWash },
   { to: '/gia-dung/ban', label: 'Bán gia dụng', icon: ShoppingBag, module: 'core', allow: canCheckout },

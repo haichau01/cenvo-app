@@ -11,11 +11,16 @@ describe('homeSections', () => {
     expect(homeSections(userWith('BranchManager')).map((s) => s.id)).toEqual(['work', 'manage', 'mine'])
   })
 
-  it('gives a washer the wash screens and no management section', () => {
+  it('gives a washer only the wash screens, no café or management', () => {
     expect(labels(['Washer'])).toEqual([
-      ['work', ['/pos', '/pha-che', '/rua-xe', '/rua-xe/tiep-nhan']],
+      ['work', ['/rua-xe', '/rua-xe/tiep-nhan']],
       ['mine', ['/lich-cua-toi', '/cham-cong', '/luong-cua-toi', '/bao-hong']],
     ])
+  })
+
+  it('gives a barista the café screens but not the wash ones', () => {
+    const work = homeSections(userWith('Barista')).find((s) => s.id === 'work')!
+    expect(work.links.map((l) => l.to)).toEqual(['/pos', '/pha-che'])
   })
 
   it('shows a cashier the punch kiosk under management, not the owner screens', () => {
