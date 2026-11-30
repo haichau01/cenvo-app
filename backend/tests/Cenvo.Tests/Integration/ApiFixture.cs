@@ -47,6 +47,9 @@ public class ApiFixture : IAsyncLifetime
         await db.SaveChangesAsync();
     }
 
+    /// <summary>Client without a token (login screen, public endpoints).</summary>
+    public HttpClient Anonymous() => _factory.CreateClient();
+
     /// <summary>Signed-in client (default seed password).</summary>
     public async Task<HttpClient> LoginAs(string userName)
     {

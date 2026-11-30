@@ -14,6 +14,7 @@ public class OrganizationModel : IModuleModel
         });
         mb.Entity<UserRole>().HasKey(x => new { x.UserId, x.Role });
         mb.Entity<UserBranch>().HasKey(x => new { x.UserId, x.BranchId });
+        mb.Entity<AppSettings>().Property(x => x.AppName).HasMaxLength(AppSettings.MaxAppNameLength);
         mb.Entity<RefreshToken>().HasIndex(x => x.TokenHash).IsUnique();
     }
 }

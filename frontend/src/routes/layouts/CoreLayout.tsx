@@ -64,6 +64,7 @@ const SECTIONS: NavSection[] = [
     ],
     visible: isManager,
   },
+  { title: 'Hệ thống', items: [{ to: '/thiet-lap', label: 'Thiết lập' }], visible: isOwner },
   { title: '', items: [{ to: '/', label: 'Trang chủ', end: true }] },
 ]
 
