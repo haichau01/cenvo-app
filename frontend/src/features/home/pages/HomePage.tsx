@@ -53,6 +53,7 @@ export function HomePage() {
           {isManager(user) && <ScreenLink to="/thuong-phat" module="core">Thưởng, phạt, tạm ứng</ScreenLink>}
           {isOwner(user) && <ScreenLink to="/luong" module="core">Bảng lương</ScreenLink>}
           {isManager(user) && <ScreenLink to="/thiet-bi" module="core">Thiết bị</ScreenLink>}
+          {isOwner(user) && <ScreenLink to="/thiet-lap" module="core">Thiết lập</ScreenLink>}
         </nav>
       </main>
     </div>

@@ -1,8 +1,9 @@
-namespace Cenvo.Modules.CarWash.Domain.Calculations;
+namespace Cenvo.SharedKernel;
 
 /// <summary>Recognises an image by its first bytes (never trust the file name or the client's content type).</summary>
 public static class ImageFormat
 {
+    /// <summary>Upper limit for vehicle condition photos.</summary>
     public const long MaxBytes = 5 * 1024 * 1024;
     /// <summary>Bytes needed to recognise every supported format.</summary>
     public const int HeaderLength = 12;

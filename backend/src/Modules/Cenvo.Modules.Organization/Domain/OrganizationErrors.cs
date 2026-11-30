@@ -18,5 +18,9 @@ public static class OrganizationErrors
     public const string PinLocked = "Nhập sai PIN quá 5 lần — thử lại sau 15 phút hoặc quét mã QR.";
     public const string WrongPin = "Sai mã PIN.";
     public const string WrongPassword = "Mật khẩu hiện tại không đúng.";
+    public const string InvalidAppName = "Tên ứng dụng không được để trống và tối đa 40 ký tự.";
+    public const string NoLogo = "Chưa chọn ảnh logo.";
+    public const string LogoTooLarge = "Logo tối đa 512 KB — thu nhỏ ảnh rồi tải lại.";
+    public const string LogoNotImage = "Logo phải là ảnh PNG, JPG hoặc WebP.";
     public const string NotBranchManager = "Tài khoản này không phải quản lý của chi nhánh — nhờ quản lý chi nhánh nhập tài khoản của họ.";
 }

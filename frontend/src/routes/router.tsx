@@ -79,6 +79,7 @@ export const router = createBrowserRouter([
               { path: '/nhan-su/moi', lazy: async () => ({ Component: (await import('@/features/hr/pages/EmployeePage')).EmployeePage }) },
               { path: '/nhan-su/:id', lazy: async () => ({ Component: (await import('@/features/hr/pages/EmployeePage')).EmployeePage }) },
               { path: '/luong', lazy: async () => ({ Component: (await import('@/features/payroll/pages/PayrollPage')).PayrollPage }) },
+              { path: '/thiet-lap', lazy: async () => ({ Component: (await import('@/features/settings/pages/SettingsPage')).SettingsPage }) },
             ],
           },
         ],

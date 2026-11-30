@@ -7,6 +7,8 @@ export type TokenResponse = Schemas['Cenvo.Api.Auth.TokenResponse']
 export type UserIdentity = Schemas['Cenvo.Modules.Organization.Application.Auth.UserIdentity']
 export type BranchSummary = Schemas['Cenvo.Modules.Organization.Application.Auth.BranchSummary']
 export type LoginRequest = Schemas['Cenvo.Api.Endpoints.LoginRequest']
+export type AppSettings = Schemas['Cenvo.Modules.Organization.Application.Settings.AppSettingsDto']
+export type AppSettingsInput = Schemas['Cenvo.Modules.Organization.Application.Settings.AppSettingsInput']
 
 // Cafe (POS)
 export type OrderDto = Schemas['Cenvo.Modules.Cafe.Application.Orders.OrderDto']
