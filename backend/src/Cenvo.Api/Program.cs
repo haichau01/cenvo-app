@@ -39,7 +39,7 @@ builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("De
                                    ?? throw new InvalidOperationException("Thiếu ConnectionStrings:Default"));
 foreach (var module in new[] { typeof(OrganizationModel), typeof(CatalogModel), typeof(InventoryModel), typeof(CafeModel), typeof(CarWashModel),
              typeof(HrModel), typeof(ScheduleModel), typeof(AttendanceModel), typeof(PayrollModel), typeof(EquipmentModel),
-             typeof(RetailModel) })
+             typeof(RetailModel), typeof(Cenvo.Modules.Reports.Application.Profit.ProfitReportService) })
     builder.Services.AddModule(module.Assembly);
 builder.Services.AddScoped<IKitchenNotifier, KitchenNotifier>();
 builder.Services.AddScoped<IWashNotifier, WashNotifier>();
@@ -131,6 +131,7 @@ app.MapAttendanceEndpoints();
 app.MapPayrollEndpoints();
 app.MapEquipmentEndpoints();
 app.MapRetailEndpoints();
+app.MapReportsEndpoints();
 app.MapHub<KitchenHub>("/hubs/kitchen");
 app.MapHub<WashHub>("/hubs/carwash");
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));

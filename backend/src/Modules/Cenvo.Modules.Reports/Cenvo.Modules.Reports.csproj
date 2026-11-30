@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Read-only module: reads every other module, nothing depends on it. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Cenvo.Modules.Payroll\Cenvo.Modules.Payroll.csproj" />
+    <ProjectReference Include="..\Cenvo.Modules.Equipment\Cenvo.Modules.Equipment.csproj" />
+    <ProjectReference Include="..\Cenvo.Modules.Retail\Cenvo.Modules.Retail.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

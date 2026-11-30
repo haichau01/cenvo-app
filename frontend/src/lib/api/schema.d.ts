@@ -1366,6 +1366,230 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/reports/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Reports.Application.Dashboard.DashboardDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports/profit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Reports.Application.Profit.ProfitReport"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports/inventory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    slowDays?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Reports.Application.Insights.InventoryReport"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports/retail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Reports.Application.Insights.RetailReport"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Reports.Application.Insights.StaffReport"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports/equipment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Reports.Application.Insights.EquipmentReport"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cafe/shifts/current": {
         parameters: {
             query?: never;
@@ -10405,6 +10629,250 @@ export interface components {
         "Cenvo.Modules.Payroll.Domain.PayrollStatus": "Locked" | "Cancelled";
         /** @enum {string} */
         "Cenvo.Modules.Payroll.Domain.PayslipEntryKind": "Advance" | "Bonus" | "Penalty" | "CommissionReversal";
+        "Cenvo.Modules.Reports.Application.Dashboard.AlertGroup": {
+            kind: components["schemas"]["Cenvo.Modules.Reports.Application.Dashboard.AlertKind"];
+            /** Format: int32 */
+            count: number;
+            items: components["schemas"]["Cenvo.Modules.Reports.Application.Dashboard.AlertItem"][];
+        };
+        "Cenvo.Modules.Reports.Application.Dashboard.AlertItem": {
+            title: string;
+            detail: string;
+        };
+        /** @enum {string} */
+        "Cenvo.Modules.Reports.Application.Dashboard.AlertKind": "LowStock" | "MaintenanceDue" | "MembershipExpiring" | "OverdueDebt";
+        "Cenvo.Modules.Reports.Application.Dashboard.BranchToday": {
+            /** Format: uuid */
+            branchId: string;
+            branchName: string;
+            today: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.SalesFigures"];
+            yesterday: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.SalesFigures"];
+            live: components["schemas"]["Cenvo.Modules.Reports.Application.Dashboard.LiveCounts"];
+        };
+        "Cenvo.Modules.Reports.Application.Dashboard.DashboardDto": {
+            /** Format: date */
+            today: string;
+            branches: components["schemas"]["Cenvo.Modules.Reports.Application.Dashboard.BranchToday"][];
+            todayTotal: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.SalesFigures"];
+            yesterdayTotal: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.SalesFigures"];
+            alerts?: components["schemas"]["Cenvo.Modules.Reports.Application.Dashboard.AlertGroup"][] | null;
+        };
+        "Cenvo.Modules.Reports.Application.Dashboard.LiveCounts": {
+            /** Format: int32 */
+            openOrders: number;
+            /** Format: double */
+            openOrdersTotal: number;
+            /** Format: int32 */
+            carsWaiting: number;
+            /** Format: int32 */
+            carsWashing: number;
+            /** Format: int32 */
+            carsReady: number;
+        };
+        "Cenvo.Modules.Reports.Application.Insights.DebtAgingDto": {
+            /** Format: double */
+            upTo30: number;
+            /** Format: double */
+            upTo60: number;
+            /** Format: double */
+            upTo90: number;
+            /** Format: double */
+            over90: number;
+            /** Format: double */
+            readonly total: number;
+        };
+        "Cenvo.Modules.Reports.Application.Insights.EquipmentReport": {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            assets: components["schemas"]["Cenvo.Modules.Reports.Application.Insights.EquipmentRow"][];
+        };
+        "Cenvo.Modules.Reports.Application.Insights.EquipmentRow": {
+            /** Format: uuid */
+            assetId: string;
+            code: string;
+            name: string;
+            status: components["schemas"]["Cenvo.Modules.Equipment.Domain.AssetStatus"];
+            /** Format: double */
+            runHours: number;
+            /** Format: int32 */
+            repairs: number;
+            /** Format: double */
+            repairCost: number;
+            /** Format: int32 */
+            maintenances: number;
+            /** Format: double */
+            maintenanceCost: number;
+            /** Format: double */
+            depreciation: number;
+            /** Format: double */
+            bookValue: number;
+            /** Format: double */
+            readonly totalCost: number;
+        };
+        "Cenvo.Modules.Reports.Application.Insights.InventoryReport": {
+            /** Format: double */
+            totalValue: number;
+            byWarehouse: components["schemas"]["Cenvo.Modules.Reports.Application.Insights.StockValueRow"][];
+            byCategory: components["schemas"]["Cenvo.Modules.Reports.Application.Insights.StockValueRow"][];
+            /** Format: int32 */
+            belowMinimum: number;
+            /** Format: int32 */
+            slowDays: number;
+            slowMoving: components["schemas"]["Cenvo.Modules.Reports.Application.Insights.SlowItemDto"][];
+        };
+        "Cenvo.Modules.Reports.Application.Insights.RetailGroupRow": {
+            groupName: string;
+            /** Format: int32 */
+            invoices: number;
+            /** Format: double */
+            revenue: number;
+            /** Format: double */
+            due: number;
+        };
+        "Cenvo.Modules.Reports.Application.Insights.RetailProductRow": {
+            /** Format: uuid */
+            productId: string;
+            productName: string;
+            /** Format: double */
+            soldQuantity: number;
+            /** Format: double */
+            returnedQuantity: number;
+            /** Format: double */
+            revenue: number;
+            /** Format: double */
+            cost: number;
+            /** Format: double */
+            readonly grossProfit: number;
+        };
+        "Cenvo.Modules.Reports.Application.Insights.RetailReport": {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            byProduct: components["schemas"]["Cenvo.Modules.Reports.Application.Insights.RetailProductRow"][];
+            byGroup: components["schemas"]["Cenvo.Modules.Reports.Application.Insights.RetailGroupRow"][];
+            aging: components["schemas"]["Cenvo.Modules.Reports.Application.Insights.DebtAgingDto"];
+            topDebtors: components["schemas"]["Cenvo.Modules.Retail.Application.Cash.ReceivableDto"][];
+        };
+        "Cenvo.Modules.Reports.Application.Insights.SlowItemDto": {
+            warehouseName: string;
+            productCode: string;
+            productName: string;
+            unitName: string;
+            /** Format: double */
+            quantity: number;
+            /** Format: double */
+            value: number;
+            /** Format: date-time */
+            lastOutAt?: string | null;
+        };
+        "Cenvo.Modules.Reports.Application.Insights.StaffReport": {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            staff: components["schemas"]["Cenvo.Modules.Reports.Application.Insights.StaffRow"][];
+        };
+        "Cenvo.Modules.Reports.Application.Insights.StaffRow": {
+            /** Format: uuid */
+            employeeId: string;
+            fullName: string;
+            /** Format: int32 */
+            washTickets: number;
+            /** Format: double */
+            commission: number;
+            /** Format: int32 */
+            workDays: number;
+            /** Format: double */
+            workedHours: number;
+            /** Format: int32 */
+            lateCount: number;
+        };
+        "Cenvo.Modules.Reports.Application.Insights.StockValueRow": {
+            name: string;
+            /** Format: int32 */
+            products: number;
+            /** Format: double */
+            value: number;
+        };
+        "Cenvo.Modules.Reports.Application.Profit.BranchProfit": {
+            /** Format: uuid */
+            branchId: string;
+            branchName: string;
+            months: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.ProfitMonth"][];
+            total: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.ProfitLine"];
+        };
+        "Cenvo.Modules.Reports.Application.Profit.MonthInfo": {
+            /** Format: date */
+            month: string;
+            payrollLocked: boolean;
+        };
+        "Cenvo.Modules.Reports.Application.Profit.ProfitLine": {
+            sales: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.SalesFigures"];
+            /** Format: double */
+            payroll: number;
+            /** Format: double */
+            equipmentWork: number;
+            /** Format: double */
+            depreciation: number;
+            /** Format: double */
+            stockLoss: number;
+            /** Format: double */
+            otherExpense: number;
+            /** Format: double */
+            otherIncome: number;
+            /** Format: double */
+            readonly expenses: number;
+            /** Format: double */
+            readonly netProfit: number;
+        };
+        "Cenvo.Modules.Reports.Application.Profit.ProfitMonth": {
+            /** Format: date */
+            month: string;
+            line: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.ProfitLine"];
+        };
+        "Cenvo.Modules.Reports.Application.Profit.ProfitReport": {
+            months: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.MonthInfo"][];
+            branches: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.BranchProfit"][];
+            chainMonths: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.ProfitMonth"][];
+            total: components["schemas"]["Cenvo.Modules.Reports.Application.Profit.ProfitLine"];
+        };
+        "Cenvo.Modules.Reports.Application.Profit.SalesFigures": {
+            /** Format: int32 */
+            cafeOrders: number;
+            /** Format: double */
+            cafeRevenue: number;
+            /** Format: double */
+            cafeCost: number;
+            /** Format: int32 */
+            washTickets: number;
+            /** Format: double */
+            washRevenue: number;
+            /** Format: double */
+            membershipRevenue: number;
+            /** Format: double */
+            washSupplies: number;
+            /** Format: double */
+            commission: number;
+            /** Format: int32 */
+            retailInvoices: number;
+            /** Format: double */
+            retailRevenue: number;
+            /** Format: double */
+            retailCost: number;
+            /** Format: double */
+            readonly cafeGross: number;
+            /** Format: double */
+            readonly washGross: number;
+            /** Format: double */
+            readonly retailGross: number;
+            /** Format: double */
+            readonly revenue: number;
+            /** Format: double */
+            readonly grossProfit: number;
+        };
         "Cenvo.Modules.Retail.Application.Cash.CashEntryDto": {
             /** Format: uuid */
             id: string;
