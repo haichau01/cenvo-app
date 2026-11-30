@@ -53,7 +53,7 @@ function SettingsForm({ settings, onDone }: { settings: ReminderSettings; onDone
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
         <NumberField label="Nhắc quay lại sau (ngày)" value={form.returnAfterDays} min={1} max={365}
           onChange={(value) => set('returnAfterDays', value)} />
         <NumberField label="Gói hết hạn trong (ngày)" value={form.expiringWithinDays} min={1} max={365}
@@ -69,7 +69,7 @@ function SettingsForm({ settings, onDone }: { settings: ReminderSettings; onDone
         onChange={(value) => set('lowUsesTemplate', value)} />
       <div className="rounded-(--radius-control) bg-concrete px-4 py-3 text-caption text-ink-muted">
         <p className="mb-1 font-medium text-ink">Chỗ điền tự động</p>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-0.5">
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-0.5 max-sm:grid-cols-1">
           {settings.placeholders.map((key) => (
             <li key={key}><span className="font-semibold text-ink">{`{${key}}`}</span> {PLACEHOLDER_HELP[key] ?? ''}</li>
           ))}

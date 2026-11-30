@@ -41,6 +41,7 @@ export function SchedulePage() {
       {week.data && week.data.templates.length > 0 && (
         <div className="flex flex-col gap-6">
           <WeekGrid week={week.data} today={today} />
+          <DayList week={week.data} today={today} />
           <StaffHours week={week.data} />
         </div>
       )}
@@ -49,10 +50,47 @@ export function SchedulePage() {
   )
 }
 
+/** Who is on one shift on one day, and which departments are still short there. */
+function slotOf(week: ScheduleWeek, day: string, shiftId: string) {
+  return {
+    assignments: week.assignments.filter((a) => a.date === day && a.shiftTemplateId === shiftId),
+    shortfalls: week.shortfalls.filter((s) => s.date === day && s.shiftTemplateId === shiftId),
+  }
+}
+
+/** Phones: the week as a list of days (design system — no 7-column grid), each day listing its shifts. */
+function DayList({ week, today }: { week: ScheduleWeek; today: string }) {
+  return (
+    <div className="flex flex-col gap-4 sm:hidden">
+      {weekDays(week.weekStart).map((day) => {
+        const label = dayLabel(day)
+        return (
+          <section key={day} aria-label={`${label.weekday} ${label.date}`} className="rounded-(--radius-panel) bg-surface">
+            <h2 className="border-b border-line px-4 py-2 font-display font-semibold">
+              {label.weekday} <span className="tabular-nums">{label.date}</span>
+              {day === today && <span className="font-normal text-ink-muted"> · Hôm nay</span>}
+            </h2>
+            <ul className="divide-y divide-line">
+              {week.templates.map((shift) => (
+                <li key={shift.id} className="px-2 py-1">
+                  <p className="px-2 pt-2 font-semibold">
+                    {shift.name} <span className="text-caption font-normal tabular-nums text-ink-muted">{shiftHours(shift.startTime, shift.endTime)}</span>
+                  </p>
+                  <ShiftCell as="div" day={day} shift={shift} locked={day < today} staff={week.staff} {...slotOf(week, day, shift.id)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      })}
+    </div>
+  )
+}
+
 function WeekGrid({ week, today }: { week: ScheduleWeek; today: string }) {
   const days = weekDays(week.weekStart)
   return (
-    <div className="overflow-x-auto rounded-(--radius-panel) bg-surface">
+    <div className="overflow-x-auto rounded-(--radius-panel) bg-surface max-sm:hidden">
       <table className="w-full min-w-[64rem] table-fixed text-table">
         <thead className="border-b border-line text-caption text-ink-muted">
           <tr>
@@ -76,10 +114,7 @@ function WeekGrid({ week, today }: { week: ScheduleWeek; today: string }) {
                 <p className="text-caption tabular-nums text-ink-muted">{shiftHours(shift.startTime, shift.endTime)}</p>
               </th>
               {days.map((day) => (
-                <ShiftCell key={day} day={day} shift={shift} locked={day < today}
-                  assignments={week.assignments.filter((a) => a.date === day && a.shiftTemplateId === shift.id)}
-                  shortfalls={week.shortfalls.filter((s) => s.date === day && s.shiftTemplateId === shift.id)}
-                  staff={week.staff} />
+                <ShiftCell key={day} day={day} shift={shift} locked={day < today} staff={week.staff} {...slotOf(week, day, shift.id)} />
               ))}
             </tr>
           ))}

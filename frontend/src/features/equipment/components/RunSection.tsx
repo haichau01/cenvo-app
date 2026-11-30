@@ -21,7 +21,7 @@ export function RunSection({ asset }: { asset: AssetDetail }) {
       </div>
       {asset.recentRuns.length === 0 && <p className="text-ink-muted">Chưa có giờ chạy. Gắn dịch vụ rửa xe bên dưới để máy tự cộng giờ.</p>}
       {asset.recentRuns.length > 0 && (
-        <table className="w-full text-table">
+        <div className="overflow-x-auto"><table className="w-full text-table">
           <tbody className="divide-y divide-line">
             {asset.recentRuns.map((r) => (
               <tr key={r.id} className="h-10">
@@ -34,7 +34,7 @@ export function RunSection({ asset }: { asset: AssetDetail }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
       {reading && <RunReadingDialog asset={asset} onClose={() => setReading(false)} />}
     </section>

@@ -11,6 +11,8 @@ public static class Policies
     public const string Storekeepers = nameof(Storekeepers);
     /// <summary>Car wash floor: intake, queue, photos (washers plus the cashier/manager at the counter).</summary>
     public const string WashStaff = nameof(WashStaff);
+    /// <summary>Café floor: take orders and run the kitchen queue (payment still needs <see cref="Cashiers"/>).</summary>
+    public const string CafeStaff = nameof(CafeStaff);
 
     public static void AddCenvoPolicies(this AuthorizationOptions o)
     {
@@ -19,5 +21,6 @@ public static class Policies
         o.AddPolicy(Cashiers, p => p.RequireRole(Roles.Admin, Roles.BranchManager, Roles.Cashier));
         o.AddPolicy(Storekeepers, p => p.RequireRole(Roles.Admin, Roles.BranchManager, Roles.Storekeeper));
         o.AddPolicy(WashStaff, p => p.RequireRole(Roles.Admin, Roles.BranchManager, Roles.Cashier, Roles.Washer));
+        o.AddPolicy(CafeStaff, p => p.RequireRole(Roles.Admin, Roles.BranchManager, Roles.Cashier, Roles.Barista));
     }
 }

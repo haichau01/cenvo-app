@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 import { prefetchKitchen, prefetchPos } from '@/features/cafe/prefetch'
 import { prefetchIntake, prefetchQueue } from '@/features/carwash/prefetch'
-import { canCheckout, canManageStock, canWash, isManager, isOwner } from '@/lib/auth/roles'
+import { canCheckout, canManageStock, canWash, isManager, isOwner, worksCafe } from '@/lib/auth/roles'
 import { RequireAuth } from './RequireAuth'
 import { RequireRole } from './RequireRole'
 
@@ -109,15 +109,20 @@ export const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import('./layouts/CafeLayout')).CafeLayout }),
         children: [
           {
-            path: '/pos',
-            // Start loading menu + floor plan in parallel with the page code (does not block navigation).
-            loader: prefetchPos,
-            lazy: async () => ({ Component: (await import('@/features/cafe/pages/PosPage')).PosPage }),
-          },
-          {
-            path: '/pha-che',
-            loader: prefetchKitchen,
-            lazy: async () => ({ Component: (await import('@/features/cafe/pages/KitchenPage')).KitchenPage }),
+            element: <RequireRole allow={worksCafe} who="thu ngân, pha chế và quản lý" />,
+            children: [
+              {
+                path: '/pos',
+                // Start loading menu + floor plan in parallel with the page code (does not block navigation).
+                loader: prefetchPos,
+                lazy: async () => ({ Component: (await import('@/features/cafe/pages/PosPage')).PosPage }),
+              },
+              {
+                path: '/pha-che',
+                loader: prefetchKitchen,
+                lazy: async () => ({ Component: (await import('@/features/cafe/pages/KitchenPage')).KitchenPage }),
+              },
+            ],
           },
         ],
       },

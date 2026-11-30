@@ -6,16 +6,18 @@ export type BoardStatus = Exclude<WashStatus, 'Cancelled'>
 export interface WashColumn {
   status: BoardStatus
   title: string
+  /** Fits a quarter of a phone screen (lane tabs). */
+  shortTitle: string
   /** Lane colour on the column title and card stripe (never the whole card). */
   stripe: string
 }
 
 /** Kanban lanes left → right. */
 export const WASH_COLUMNS: WashColumn[] = [
-  { status: 'Waiting', title: 'Chờ rửa', stripe: 'bg-lane' },
-  { status: 'Washing', title: 'Đang rửa', stripe: 'bg-foam' },
-  { status: 'Done', title: 'Xong — chờ giao', stripe: 'bg-go' },
-  { status: 'Delivered', title: 'Đã giao hôm nay', stripe: 'bg-ink-muted' },
+  { status: 'Waiting', title: 'Chờ rửa', shortTitle: 'Chờ rửa', stripe: 'bg-lane' },
+  { status: 'Washing', title: 'Đang rửa', shortTitle: 'Đang rửa', stripe: 'bg-foam' },
+  { status: 'Done', title: 'Xong — chờ giao', shortTitle: 'Chờ giao', stripe: 'bg-go' },
+  { status: 'Delivered', title: 'Đã giao hôm nay', shortTitle: 'Đã giao', stripe: 'bg-ink-muted' },
 ]
 
 const STATUS: Record<WashStatus, { label: string; tone: PillTone }> = {

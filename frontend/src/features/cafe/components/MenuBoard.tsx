@@ -31,7 +31,7 @@ export function MenuBoard({ onAdd, onOptions, disabled }: MenuBoardProps) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <CategoryTabs categories={categories} value={categoryId} onChange={setCategoryId} />
-      <div className="grid flex-1 auto-rows-min grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3 overflow-y-auto p-6 pt-3">
+      <div className="grid flex-1 auto-rows-min grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3 overflow-y-auto p-6 pt-3 max-sm:grid-cols-2 max-sm:p-3">
         {visible.map((item) => (
           <MenuTile key={item.productId} item={item} onAdd={onAdd} onOptions={onOptions} disabled={disabled} />
         ))}

@@ -25,7 +25,7 @@ export function StatTiles({ summary }: { summary: SalesSummary }) {
 
 /** Hero tile first (twice as wide), then three secondary tiles. */
 export function TileRow({ children }: { children: ReactNode }) {
-  return <section aria-label="Tổng quan" className="mb-6 grid grid-cols-[2fr_repeat(3,1fr)] gap-4">{children}</section>
+  return <section aria-label="Tổng quan" className="mb-6 grid grid-cols-[2fr_repeat(3,1fr)] gap-4 max-sm:grid-cols-2 max-sm:gap-3 max-sm:*:first:col-span-2 max-sm:*:last:col-span-2">{children}</section>
 }
 
 interface TileProps {

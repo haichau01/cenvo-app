@@ -1,3 +1,4 @@
+import { localId } from '@/lib/localId'
 import { useRef, useState } from 'react'
 import type { ProductDto } from '@/lib/api/types'
 import { lineFromProduct, type DraftDocument, type DraftLine } from '../lib/documentForm'
@@ -19,7 +20,7 @@ export function useDraftDocument(initial: DraftDocument) {
     markSaved: () => { dirty.current = false },
     setHeader: (patch: Partial<DraftDocument>) => edit((d) => ({ ...d, ...patch })),
     addProduct: (product: ProductDto) =>
-      edit((d) => ({ ...d, lines: [...d.lines, lineFromProduct(product, crypto.randomUUID())] })),
+      edit((d) => ({ ...d, lines: [...d.lines, lineFromProduct(product, localId())] })),
     changeLine: (key: string, patch: Partial<DraftLine>) =>
       edit((d) => ({ ...d, lines: d.lines.map((line) => (line.key === key ? { ...line, ...patch } : line)) })),
     removeLine: (key: string) => edit((d) => ({ ...d, lines: d.lines.filter((line) => line.key !== key) })),

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { PhoneCartBar } from '@/components/cenvo/PhoneCartBar'
 import { toast } from '@/components/ui/toastStore'
 import type { ApprovalCredentials, SaleProduct } from '@/lib/api/types'
 import { isManager } from '@/lib/auth/roles'
@@ -30,10 +31,13 @@ export function SellPage() {
   const [serialProductId, setSerialProductId] = useState<string | null>(null)
   const [approving, setApproving] = useState(false)
   const [checkError, setCheckError] = useState<string | null>(null)
+  /** Phones: the bill covers the screen while open (it cannot sit beside the goods). */
+  const [phoneCartOpen, setPhoneCartOpen] = useState(false)
   const create = useCreateInvoice()
 
   const goods = subtotal(lines, products)
   const total = Math.max(goods - discount, 0)
+  const itemCount = lines.reduce((count, line) => count + line.quantity, 0)
 
   function handlePick(product: SaleProduct) {
     if (product.hasSerial) setSerialProductId(product.id)
@@ -58,9 +62,18 @@ export function SellPage() {
 
   const serialProduct = serialProductId ? products.get(serialProductId) : undefined
   return (
-    <div className="grid h-[calc(100dvh-3rem)] grid-cols-[1fr_26rem] gap-6">
-      <ProductList products={priceList.data ?? []} onPick={handlePick} />
-      <aside className="flex min-h-0 flex-col gap-3 rounded-(--radius-panel) border-l-4 border-ink bg-surface p-4">
+    // Fills the screen under the layout chrome: top bar + padding below 1024px, padding only on desktop.
+    <div className="grid h-[calc(100dvh-5.5rem)] grid-cols-[1fr_26rem] gap-6 max-sm:grid-cols-1 lg:h-[calc(100dvh-3rem)]">
+      <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto]">
+        <ProductList products={priceList.data ?? []} onPick={handlePick} />
+        {lines.length > 0 && (
+          <PhoneCartBar title="Hóa đơn bán hàng" detail={`${itemCount} sản phẩm`} total={total} onOpen={() => setPhoneCartOpen(true)} />
+        )}
+      </div>
+      <aside className={`flex min-h-0 flex-col gap-3 rounded-(--radius-panel) border-l-4 border-ink bg-surface p-4 ${phoneCartOpen
+        ? 'max-sm:fixed max-sm:inset-0 max-sm:z-40 max-sm:rounded-none max-sm:border-l-0 max-sm:pb-safe' : 'max-sm:hidden'}`}>
+        <button type="button" onClick={() => setPhoneCartOpen(false)}
+          className="-mt-2 flex h-12 shrink-0 items-center self-start font-medium sm:hidden">‹ Chọn thêm hàng</button>
         <h1 className="font-display text-block font-semibold">Hóa đơn bán hàng</h1>
         <CustomerPicker customer={customer} canSetCredit={manager} onChange={setCustomerId} />
         <div className="min-h-0 flex-1 overflow-y-auto">

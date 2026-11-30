@@ -38,7 +38,7 @@ export function AssetPage() {
         </>} />
       <div className="-mt-4 mb-4"><StatusPill {...ASSET_STATUS[a.status]} /></div>
       <AssetSummary asset={a} />
-      <div className="mb-6 grid grid-cols-2 gap-6">
+      <div className="mb-6 grid grid-cols-2 gap-6 max-md:grid-cols-1">
         <PlansSection asset={a} />
         <UsageSection key={a.usages.map((u) => `${u.offeringId}:${u.minutes}`).join()} asset={a} />
         <div className="col-span-2"><RunSection asset={a} /></div>

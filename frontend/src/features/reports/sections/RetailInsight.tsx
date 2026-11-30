@@ -34,7 +34,7 @@ function RetailBody({ report }: { report: RetailReport }) {
           ? <EmptyState title="Chưa bán mặt hàng gia dụng nào trong kỳ này" />
           : <ProductTable report={report} />}
       </Panel>
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-2 gap-6 max-md:grid-cols-1">
         <Panel title="Theo nhóm khách"><GroupTable report={report} /></Panel>
         <Panel title="Tuổi nợ" description="Tính từ ngày lập hóa đơn"><AgingTable report={report} /></Panel>
       </div>

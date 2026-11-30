@@ -20,7 +20,7 @@ const th = 'px-3 py-2 text-left text-caption font-medium text-ink-muted'
 export function LinesEditor({ lines, config, products, onChange, onRemove }: LinesEditorProps) {
   const total = lines.reduce((sum, line) => sum + lineAmount(line), 0) // display only — the server computes amounts
   return (
-    <table className="w-full text-table">
+    <div className="overflow-x-auto"><table className="w-full text-table">
       <thead className="border-b border-line">
         <tr>
           <th className={th}>Sản phẩm</th>
@@ -46,7 +46,7 @@ export function LinesEditor({ lines, config, products, onChange, onRemove }: Lin
           </tr>
         </tfoot>
       )}
-    </table>
+    </table></div>
   )
 }
 

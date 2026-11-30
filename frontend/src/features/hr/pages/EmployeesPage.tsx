@@ -29,9 +29,9 @@ export function EmployeesPage() {
     <>
       <PageHeader title="Nhân viên" description="Mỗi nhân viên là một tài khoản đăng nhập. CCCD và lương chỉ chủ quán xem được."
         actions={<Link to="/nhan-su/moi" className={linkClass}>Thêm nhân viên</Link>} />
-      <div className="mb-4 flex items-end gap-4">
+      <div className="mb-4 flex flex-wrap items-end gap-4">
         <TextField label="Tìm theo tên, tài khoản, chức vụ" type="search" value={query} onChange={(event) => setQuery(event.target.value)}
-          className="w-80" />
+          className="w-full sm:w-80" />
         <label className="flex h-12 items-center gap-2">
           <input type="checkbox" checked={showLeft} onChange={(event) => setShowLeft(event.target.checked)} className="size-5 accent-ink" />
           Hiện người đã nghỉ
@@ -41,7 +41,7 @@ export function EmployeesPage() {
       {employees.isPending && <div className="h-64 animate-pulse rounded-(--radius-panel) bg-surface" aria-busy />}
       {employees.data && rows.length === 0 && <EmptyState title="Không có nhân viên khớp bộ lọc" />}
       {rows.length > 0 && (
-        <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+        <table className="stack-table w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
           <thead className="border-b border-line text-caption text-ink-muted">
             <tr>
               <th className="px-3 py-2 text-left font-medium">Nhân viên</th>
@@ -62,15 +62,15 @@ export function EmployeesPage() {
                   </Link>
                   <p className="text-caption text-ink-muted">{e.userName}</p>
                 </td>
-                <td className="px-3">{e.roles.map(roleLabel).join(', ')}</td>
-                <td className="px-3">{e.hasProfile ? `${departmentLabel(e.department)} · ${e.position}` : '—'}</td>
-                <td className="px-3 tabular-nums">{e.hireDate ? formatDate(e.hireDate) : '—'}</td>
-                <td className="px-3">
+                <td data-label="Vai trò" className="px-3">{e.roles.map(roleLabel).join(', ')}</td>
+                <td data-label="Bộ phận · chức vụ" className="px-3">{e.hasProfile ? `${departmentLabel(e.department)} · ${e.position}` : '—'}</td>
+                <td data-label="Vào làm" className="px-3 tabular-nums">{e.hireDate ? formatDate(e.hireDate) : '—'}</td>
+                <td data-label="Hợp đồng" className="px-3">
                   {e.contractType ? contractLabel(e.contractType) : '—'}
                   {e.contractEnd && <p className="text-caption tabular-nums text-ink-muted">đến {formatDate(e.contractEnd)}</p>}
                 </td>
-                <td className="px-3 text-right">{e.monthlySalary != null ? <Money value={e.monthlySalary} /> : '—'}</td>
-                <td className="px-3"><StatusPill {...employeeStatus(e)} /></td>
+                <td data-label="Lương tháng" className="px-3 text-right">{e.monthlySalary != null ? <Money value={e.monthlySalary} /> : '—'}</td>
+                <td data-label="Trạng thái" className="px-3"><StatusPill {...employeeStatus(e)} /></td>
               </tr>
             ))}
           </tbody>

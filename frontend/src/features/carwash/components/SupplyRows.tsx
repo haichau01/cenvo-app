@@ -16,7 +16,7 @@ export function SupplyRows({ rows, onChange }: { rows: SupplyRow[]; onChange: (r
       {rows.map((row, index) => {
         const product = products.find((item) => item.id === row.productId)
         return (
-          <div key={index} className="grid grid-cols-[1fr_7rem_7rem_auto] items-center gap-2">
+          <div key={index} className="grid grid-cols-[1fr_7rem_7rem_auto] items-center gap-2 max-sm:grid-cols-[1fr_1fr_auto] max-sm:*:first:col-span-3">
             <select aria-label="Hóa chất" className={cellControlClass} value={row.productId}
               onChange={(event) => set(index, { productId: event.target.value, unitId: null })}>
               <option value="">Chọn hóa chất</option>

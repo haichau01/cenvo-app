@@ -45,7 +45,7 @@ export function AdjustmentsPage() {
           action={user.branchId != null && <Button variant="secondary" onClick={() => setRecording(true)}>Ghi khoản mới</Button>} />
       )}
       {adjustments.data && adjustments.data.length > 0 && (
-        <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+        <table className="stack-table w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
           <thead className="border-b border-line text-caption text-ink-muted">
             <tr>
               <th className="px-3 py-2 text-left font-medium">Ngày</th>
@@ -60,16 +60,16 @@ export function AdjustmentsPage() {
           <tbody className="divide-y divide-line">
             {adjustments.data.map((a) => (
               <tr key={a.id} className={`h-12 ${a.status === 'Cancelled' ? 'text-ink-muted' : ''}`}>
-                <td className="px-3 tabular-nums">{formatDate(a.date)}</td>
+                <td data-label="Ngày" className="px-3 tabular-nums">{formatDate(a.date)}</td>
                 <td className="px-3 font-medium">{a.employeeName}</td>
-                <td className="px-3">{adjustmentLabel(a.kind)}</td>
-                <td className="px-3 text-right">
+                <td data-label="Loại" className="px-3">{adjustmentLabel(a.kind)}</td>
+                <td data-label="Số tiền" className="px-3 text-right">
                   <Money value={a.status === 'Cancelled' ? a.amount : adjustmentSign(a.kind) * a.amount}
                     className={a.status === 'Cancelled' ? 'line-through' : ''} />
                 </td>
-                <td className="px-3">{a.reason}{a.cancelReason && <p className="text-caption">Hủy: {a.cancelReason}</p>}</td>
-                <td className="px-3">{a.recordedByName}</td>
-                <td className="px-3 text-right">
+                <td data-label="Lý do" className="px-3">{a.reason}{a.cancelReason && <p className="text-caption">Hủy: {a.cancelReason}</p>}</td>
+                <td data-label="Người ghi" className="px-3">{a.recordedByName}</td>
+                <td data-actions className="px-3 text-right">
                   {a.status === 'Cancelled'
                     ? <StatusPill label="Đã hủy" tone="muted" />
                     : a.canCancel && <Button variant="ghost" onClick={() => setCancelling(a)}>Hủy</Button>}

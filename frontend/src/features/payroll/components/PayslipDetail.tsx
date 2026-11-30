@@ -24,7 +24,7 @@ export function PayslipDetail({ slip }: { slip: Payslip }) {
           </div>
         ))}
       </dl>
-      <table className="w-full text-table">
+      <div className="overflow-x-auto"><table className="w-full text-table">
         <tbody className="divide-y divide-line">
           {payLines(slip).map((line) => (
             <tr key={line.label} className="h-11">
@@ -42,7 +42,7 @@ export function PayslipDetail({ slip }: { slip: Payslip }) {
             <td className="py-2 text-right font-display text-block font-semibold"><Money value={slip.netPay} /></td>
           </tr>
         </tfoot>
-      </table>
+      </table></div>
       {slip.entries.length > 0 && <Entries slip={slip} />}
     </div>
   )

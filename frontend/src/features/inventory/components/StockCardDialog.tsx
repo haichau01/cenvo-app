@@ -48,7 +48,7 @@ const num = 'px-3 text-right tabular-nums'
 
 function StockCardTable({ card }: { card: StockCardDto }) {
   return (
-    <table className="w-full text-table">
+    <div className="overflow-x-auto"><table className="w-full text-table">
       <thead className="border-b border-line text-caption text-ink-muted">
         <tr className="h-10">
           <th className="px-3 text-left font-medium">Ngày</th>
@@ -77,7 +77,7 @@ function StockCardTable({ card }: { card: StockCardDto }) {
         {card.rows.length === 0 && <tr><td colSpan={6} className="px-3 py-6 text-center text-ink-muted">Không có phát sinh trong khoảng này.</td></tr>}
         <SummaryRow label="Tồn cuối kỳ" balance={card.closing} totalIn={card.totalIn} totalOut={card.totalOut} />
       </tbody>
-    </table>
+    </table></div>
   )
 }
 

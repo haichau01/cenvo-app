@@ -28,9 +28,12 @@ export function SegmentTiles({ today, yesterday }: { today: SalesFigures; yester
       {SEGMENTS.map((segment, index) => {
         const amount = segment.revenue(today)
         return (
-          <div key={segment.label} className={`flex flex-col gap-1 rounded-(--radius-panel) border-l-4 bg-surface p-5 ${segment.stripe}`}>
+          // Phones: the shop total takes the full row so its big figure fits; the odd last tile fills its row too.
+          <div key={segment.label} className={`flex min-w-0 flex-col gap-1 rounded-(--radius-panel) border-l-4 bg-surface p-5 max-sm:p-4 ${segment.stripe}
+            ${index === 0 ? 'max-sm:col-span-2' : ''} max-sm:last:col-span-2`}>
             <p className="text-caption text-ink-muted">{segment.label}</p>
-            <Money value={amount} className={index === 0 ? 'font-display text-amount font-bold' : 'font-display text-2xl font-bold'} />
+            <Money value={amount}
+              className={index === 0 ? 'font-display text-amount font-bold max-sm:text-[2.25rem]' : 'font-display text-2xl font-bold max-sm:text-xl'} />
             <p className="text-caption text-ink-muted">{segment.count(today)}</p>
             <p className="text-caption text-ink">{changeText(compareToYesterday(amount, segment.revenue(yesterday)))}</p>
           </div>

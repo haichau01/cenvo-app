@@ -21,7 +21,7 @@ export function RecordTable({ rows, showDate }: { rows: AttendanceRow[]; showDat
   return (
     <>
       <FormError message={approve.error?.message} />
-      <table className="w-full rounded-(--radius-panel) bg-surface text-table">
+      <table className="stack-table w-full rounded-(--radius-panel) bg-surface text-table">
         <thead className="border-b border-line text-caption text-ink-muted">
           <tr>
             <th className="px-4 py-2 text-left font-medium">Nhân viên</th>
@@ -38,13 +38,13 @@ export function RecordTable({ rows, showDate }: { rows: AttendanceRow[]; showDat
           {rows.map((row) => (
             <tr key={row.id} className="h-11 align-middle">
               <td className="px-4 font-medium">{row.employeeName}</td>
-              {showDate && <td className="tabular-nums">{formatDate(row.workDate)}</td>}
-              <td>{row.shiftName ?? <span className="text-ink-muted">Ngoài lịch</span>}</td>
-              <td className="tabular-nums">{formatTime(row.checkInAt)} – {row.checkOutAt ? formatTime(row.checkOutAt) : '…'}</td>
-              <td className="text-right tabular-nums">{row.checkOutAt ? formatMinutes(row.workedMinutes) : ''}</td>
-              <td className="pl-6 text-caption"><Notes row={row} /></td>
-              <td><StatusPill {...rowStatus(row)} /></td>
-              <td className="pr-2 text-right"><RowActions row={row} onOpen={(kind) => setOpen({ kind, row })} approve={approve} /></td>
+              {showDate && <td data-label="Ngày" className="tabular-nums">{formatDate(row.workDate)}</td>}
+              <td data-label="Ca">{row.shiftName ?? <span className="text-ink-muted">Ngoài lịch</span>}</td>
+              <td data-label="Vào – ra" className="tabular-nums">{formatTime(row.checkInAt)} – {row.checkOutAt ? formatTime(row.checkOutAt) : '…'}</td>
+              <td data-label="Giờ làm" className="text-right tabular-nums">{row.checkOutAt ? formatMinutes(row.workedMinutes) : ''}</td>
+              <td data-label="Ghi chú" className="pl-6 text-caption"><Notes row={row} /></td>
+              <td data-label="Trạng thái"><StatusPill {...rowStatus(row)} /></td>
+              <td data-actions className="pr-2 text-right"><RowActions row={row} onOpen={(kind) => setOpen({ kind, row })} approve={approve} /></td>
             </tr>
           ))}
         </tbody>

@@ -12,8 +12,8 @@ public static class CafeEndpoints
     public static void MapCafeEndpoints(this IEndpointRouteBuilder app)
     {
         MapSetup(app.MapGroup("/api/cafe").WithTags("Cà phê — thiết lập").RequireAuthorization());
-        MapOrders(app.MapGroup("/api/cafe/orders").WithTags("Cà phê — hóa đơn").RequireAuthorization());
-        MapKitchen(app.MapGroup("/api/cafe/kitchen").WithTags("Cà phê — pha chế").RequireAuthorization());
+        MapOrders(app.MapGroup("/api/cafe/orders").WithTags("Cà phê — hóa đơn").RequireAuthorization(Policies.CafeStaff));
+        MapKitchen(app.MapGroup("/api/cafe/kitchen").WithTags("Cà phê — pha chế").RequireAuthorization(Policies.CafeStaff));
         MapShifts(app.MapGroup("/api/cafe/shifts").WithTags("Cà phê — ca").RequireAuthorization(Policies.Cashiers));
 
         app.MapGet("/api/reports/cafe-sales", (DateOnly from, DateOnly to, SalesReportService svc, CancellationToken ct) =>

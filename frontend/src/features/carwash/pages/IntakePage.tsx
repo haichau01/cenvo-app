@@ -51,7 +51,7 @@ function IntakeScreen() {
   }
 
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-6 overflow-y-auto p-6">
+    <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-6 overflow-y-auto p-6 max-sm:grid-cols-1 max-sm:p-4 max-sm:pb-0">
       <section aria-label="Xe và khách" className="flex flex-col gap-4">
         <h1 className="font-display text-screen font-semibold">Tiếp nhận xe</h1>
         <PlateField value={draft.plate} onChange={(value) => form.update({ plate: value })} />
@@ -59,7 +59,7 @@ function IntakeScreen() {
         <VehicleTypePicker value={draft.vehicleType} onChange={(vehicleType) => form.update({ vehicleType })} />
         <TextField label="Hiệu xe, màu (không bắt buộc)" value={draft.description} placeholder="Vios trắng"
           onChange={(event) => form.update({ description: event.target.value })} maxLength={100} />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1">
           <TextField label="Số điện thoại khách" inputMode="tel" value={draft.phone}
             onChange={(event) => form.update({ phone: event.target.value })} maxLength={15} />
           <TextField label="Tên khách" value={draft.name} onChange={(event) => form.update({ name: event.target.value })} maxLength={100} />
@@ -74,7 +74,8 @@ function IntakeScreen() {
           onToggle={form.toggleService} onMembership={form.setMembership} />
         <h2 className="font-display text-block font-semibold">Người rửa</h2>
         <WasherChips washers={washers} chosen={draft.staffIds} onToggle={form.toggleStaff} />
-        <div className="mt-auto flex flex-col gap-3 border-t border-line pt-4">
+        {/* Phone: total and the create button stay pinned to the bottom while scrolling the form. */}
+        <div className="mt-auto flex flex-col gap-3 border-t border-line pt-4 max-sm:sticky max-sm:bottom-0 max-sm:-mx-4 max-sm:bg-concrete max-sm:px-4 max-sm:pb-4">
           <div className="flex items-baseline justify-between">
             <span className="text-ink-muted">Tạm tính</span>
             <Money value={previewTotal(draft.services, offerings, draft.vehicleType)} className="amount text-amount" />
@@ -93,7 +94,7 @@ function IntakeScreen() {
 
 function VehicleTypePicker({ value, onChange }: { value: IntakeDraft['vehicleType']; onChange: (value: IntakeDraft['vehicleType']) => void }) {
   return (
-    <div role="radiogroup" aria-label="Loại xe" className="grid grid-cols-4 gap-2">
+    <div role="radiogroup" aria-label="Loại xe" className="grid grid-cols-4 gap-2 max-sm:grid-cols-2">
       {VEHICLE_TYPES.map((option) => (
         <button key={option.value} type="button" role="radio" aria-checked={value === option.value} onClick={() => onChange(option.value)}
           className={`h-12 rounded-(--radius-control) border-2 font-semibold

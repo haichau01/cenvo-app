@@ -7,10 +7,10 @@ const NAV: RailItem[] = [
   { to: '/', label: 'Trang chủ', glyph: '⌂' },
 ]
 
-/** Cafe module shell: robusta stripe + narrow touch rail on the left (tablet landscape). */
+/** Cafe module shell: robusta stripe + narrow touch rail on the left (tablet), bottom tab bar on phones. */
 export function CafeLayout() {
   return (
-    <div data-module="cafe" className="grid h-dvh grid-cols-[5rem_1fr] overflow-hidden bg-concrete">
+    <div data-module="cafe" className="grid h-dvh grid-cols-[5rem_1fr] overflow-hidden bg-concrete max-sm:grid-cols-1 max-sm:grid-rows-[1fr_auto]">
       <TouchRail label="Phân hệ Cà phê" items={NAV} activeClass="bg-robusta-bright/30" />
       <div className="flex min-h-0 min-w-0 flex-col">
         <OfflineBanner />

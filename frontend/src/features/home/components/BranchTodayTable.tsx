@@ -11,7 +11,7 @@ export function BranchTodayTable({ branches }: { branches: BranchToday[] }) {
   return (
     <section aria-label="Các chi nhánh hôm nay" className="overflow-x-auto rounded-(--radius-panel) bg-surface p-5">
       <h2 className="mb-3 font-display text-block font-semibold">Các chi nhánh hôm nay</h2>
-      <table className="w-full text-table">
+      <table className="stack-table w-full text-table">
         <thead className="border-b border-line">
           <tr>
             <th className={th}>Chi nhánh</th><th className={thNum}>Cà phê</th><th className={thNum}>Rửa xe</th>
@@ -23,13 +23,13 @@ export function BranchTodayTable({ branches }: { branches: BranchToday[] }) {
           {branches.map((b) => (
             <tr key={b.branchId}>
               <td className="px-4 font-medium">{b.branchName}</td>
-              <td className={tdNum}><Money value={b.today.cafeRevenue} /></td>
-              <td className={tdNum}><Money value={b.today.washRevenue + b.today.membershipRevenue} /></td>
-              <td className={tdNum}><Money value={b.today.retailRevenue} /></td>
-              <td className={`${tdNum} font-semibold`}><Money value={b.today.revenue} /></td>
-              <td className="px-4 text-ink-muted">{changeText(compareToYesterday(b.today.revenue, b.yesterday.revenue))}</td>
-              <td className={tdNum}>{b.live.carsWaiting}</td>
-              <td className={tdNum}>{b.live.openOrders}</td>
+              <td data-label="Cà phê" className={tdNum}><Money value={b.today.cafeRevenue} /></td>
+              <td data-label="Rửa xe" className={tdNum}><Money value={b.today.washRevenue + b.today.membershipRevenue} /></td>
+              <td data-label="Gia dụng" className={tdNum}><Money value={b.today.retailRevenue} /></td>
+              <td data-label="Tổng" className={`${tdNum} font-semibold`}><Money value={b.today.revenue} /></td>
+              <td data-label="So với hôm qua" className="px-4 text-ink-muted">{changeText(compareToYesterday(b.today.revenue, b.yesterday.revenue))}</td>
+              <td data-label="Xe chờ" className={tdNum}>{b.live.carsWaiting}</td>
+              <td data-label="Đơn mở" className={tdNum}>{b.live.openOrders}</td>
             </tr>
           ))}
         </tbody>

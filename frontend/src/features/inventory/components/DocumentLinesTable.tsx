@@ -11,7 +11,7 @@ export function DocumentLinesTable({ doc, config }: { doc: StockDocumentDto; con
   const isStocktake = doc.type === 'Stocktake'
   const showMoney = !isStocktake // a stocktake adjusts quantities; its value lives in the adjustment movements
   return (
-    <table className="w-full text-table">
+    <div className="overflow-x-auto"><table className="w-full text-table">
       <thead className="border-b border-line">
         <tr>
           <th className={th}>Sản phẩm</th>
@@ -41,7 +41,7 @@ export function DocumentLinesTable({ doc, config }: { doc: StockDocumentDto; con
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   )
 }
 

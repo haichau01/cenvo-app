@@ -51,7 +51,7 @@ export function AssetsPage() {
 
 function AssetTable({ assets }: { assets: AssetListItem[] }) {
   return (
-    <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+    <table className="stack-table w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
       <thead className="border-b border-line text-caption text-ink-muted">
         <tr>
           <th className="px-3 py-2 text-left font-medium">Thiết bị</th>
@@ -71,13 +71,13 @@ function AssetTable({ assets }: { assets: AssetListItem[] }) {
               <Link to={`/thiet-bi/${a.id}`} className="font-medium hover:underline">{a.name}</Link>
               <span className="ml-2 text-caption text-ink-muted">{a.code}</span>
             </td>
-            <td className="px-3">{a.category}</td>
-            <td className="px-3"><StatusPill {...ASSET_STATUS[a.status]} /></td>
-            <td className="px-3 text-right tabular-nums">{formatHours(a.runHours)}</td>
-            <td className="px-3">{a.status !== 'Retired' && <StatusPill {...DUE_STATUS[a.maintenance]} />}</td>
-            <td className="px-3 text-right tabular-nums">{a.openRepairs || ''}</td>
-            <td className="px-3 text-right"><Money value={a.monthlyDepreciation} /></td>
-            <td className="px-3 text-right"><Money value={a.bookValue} /></td>
+            <td data-label="Nhóm" className="px-3">{a.category}</td>
+            <td data-label="Trạng thái" className="px-3"><StatusPill {...ASSET_STATUS[a.status]} /></td>
+            <td data-label="Giờ chạy" className="px-3 text-right tabular-nums">{formatHours(a.runHours)}</td>
+            <td data-label="Bảo trì" className="px-3">{a.status !== 'Retired' && <StatusPill {...DUE_STATUS[a.maintenance]} />}</td>
+            <td data-label="Đang sửa" className="px-3 text-right tabular-nums">{a.openRepairs || ''}</td>
+            <td data-label="Khấu hao / tháng" className="px-3 text-right"><Money value={a.monthlyDepreciation} /></td>
+            <td data-label="Giá trị còn lại" className="px-3 text-right"><Money value={a.bookValue} /></td>
           </tr>
         ))}
       </tbody>

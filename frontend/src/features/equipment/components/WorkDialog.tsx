@@ -66,7 +66,7 @@ function WorkFacts({ work: w }: { work: WorkDetail }) {
         </p>
       </div>
       {w.parts.length > 0 && (
-        <table className="w-full text-table">
+        <div className="overflow-x-auto"><table className="w-full text-table">
           <tbody className="divide-y divide-line">
             {w.parts.map((p) => (
               <tr key={p.productId} className="h-10">
@@ -76,10 +76,10 @@ function WorkFacts({ work: w }: { work: WorkDetail }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
       {w.status === 'Done' && (
-        <dl className="grid grid-cols-3 gap-4 rounded-(--radius-panel) bg-concrete p-3">
+        <dl className="grid grid-cols-3 gap-4 max-sm:grid-cols-2 rounded-(--radius-panel) bg-concrete p-3">
           <div><dt className="text-caption text-ink-muted">Tiền công, chi phí ngoài</dt><dd><Money value={w.laborCost} /></dd></div>
           <div><dt className="text-caption text-ink-muted">Phụ tùng từ kho</dt><dd><Money value={w.partsCost} /></dd></div>
           <div><dt className="text-caption text-ink-muted">Tổng chi phí</dt><dd className="font-semibold"><Money value={w.totalCost} /></dd></div>

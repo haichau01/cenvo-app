@@ -31,12 +31,12 @@ export function GroupPriceTable({ groupId }: { groupId: string }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <TextField label="Tìm hàng" className="w-72" value={query} onChange={(e) => setQuery(e.target.value)} />
         <Button busy={save.isPending} disabled={changed.length === 0} onClick={handleSave}>Lưu {changed.length || ''} giá</Button>
       </div>
       <FormError message={prices.error?.message ?? save.error?.message} />
-      <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+      <div className="overflow-x-auto"><table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
         <thead className="border-b border-line text-caption text-ink-muted">
           <tr>
             <th className="px-3 py-2 text-left font-medium">Sản phẩm</th>
@@ -60,7 +60,7 @@ export function GroupPriceTable({ groupId }: { groupId: string }) {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </section>
   )
 }

@@ -88,13 +88,13 @@ function TemplateForm({ template, nextOrder, onDone }: { template: ShiftTemplate
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-(--radius-panel) bg-concrete p-4">
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
         <TextField label="Tên ca" required maxLength={50} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
         <TextField label="Bắt đầu" type="time" required value={form.startTime} onChange={(e) => setForm({ ...form, startTime: e.target.value })} />
         <TextField label="Kết thúc (trước giờ bắt đầu = qua đêm)" type="time" required value={form.endTime}
           onChange={(e) => setForm({ ...form, endTime: e.target.value })} />
       </div>
-      <fieldset className="grid grid-cols-3 gap-3">
+      <fieldset className="grid grid-cols-3 gap-3 max-sm:grid-cols-2">
         <legend className="mb-1.5 text-sm font-medium">Số người tối thiểu</legend>
         {form.needs.map((n) => (
           <TextField key={n.department} label={DEPARTMENT_SHORT[n.department]} type="number" min={0} max={50} value={n.minStaff}

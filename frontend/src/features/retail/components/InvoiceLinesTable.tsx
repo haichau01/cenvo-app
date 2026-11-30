@@ -8,7 +8,7 @@ const num = 'px-3 text-right tabular-nums'
 /** Goods of an invoice with serials, warranty end and what has been returned. */
 export function InvoiceLinesTable({ invoice }: { invoice: InvoiceDetail }) {
   return (
-    <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+    <div className="overflow-x-auto"><table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
       <thead className="border-b border-line">
         <tr>
           <th className={th}>Sản phẩm</th>
@@ -46,6 +46,6 @@ export function InvoiceLinesTable({ invoice }: { invoice: InvoiceDetail }) {
         {invoice.discount > 0 && <tr className="h-11"><td className="px-3" colSpan={3}>Giảm giá</td><td className={num}><Money value={-invoice.discount} /></td><td colSpan={2} /></tr>}
         <tr className="h-11 font-semibold"><td className="px-3" colSpan={3}>Tổng cộng</td><td className={num}><Money value={invoice.header.total} /></td><td colSpan={2} /></tr>
       </tfoot>
-    </table>
+    </table></div>
   )
 }

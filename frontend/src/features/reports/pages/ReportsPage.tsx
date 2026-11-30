@@ -51,11 +51,11 @@ export function ReportsPage() {
   return (
     <>
       <PageHeader title="Báo cáo" description={tab.description} />
-      <div role="tablist" aria-label="Loại báo cáo" className="mb-4 flex flex-wrap gap-1 border-b border-line">
+      <div role="tablist" aria-label="Loại báo cáo" className="mb-4 flex gap-1 overflow-x-auto border-b border-line">
         {tabs.map((item) => (
           <button key={item.id} type="button" role="tab" aria-selected={item.id === tab.id}
             onClick={() => setParams({ 'phan-he': item.id }, { replace: true })}
-            className={`-mb-px h-11 border-b-2 px-4 font-semibold ${item.id === tab.id ? `${item.color ?? 'border-ink'} text-ink` : 'border-transparent text-ink-muted'}`}>
+            className={`-mb-px h-11 shrink-0 border-b-2 px-4 font-semibold ${item.id === tab.id ? `${item.color ?? 'border-ink'} text-ink` : 'border-transparent text-ink-muted'}`}>
             {item.label}
           </button>
         ))}

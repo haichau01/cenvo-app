@@ -25,7 +25,7 @@ export function WashSetupPage() {
     <div data-module="wash" className="flex flex-col gap-8">
       <PageHeader title="Dịch vụ rửa xe" description="Giá theo loại xe, hoa hồng chia đều cho người rửa, hóa chất trừ kho mỗi xe."
         actions={<Button onClick={() => setEditingOffering('new')}>Thêm dịch vụ</Button>} />
-      <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+      <div className="overflow-x-auto"><table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
         <thead className="border-b border-line">
           <tr>
             <th className={th}>Dịch vụ</th><th className={th}>Thời gian</th>
@@ -45,10 +45,10 @@ export function WashSetupPage() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
 
       <PageHeader title="Gói thành viên" actions={<Button variant="secondary" onClick={() => setEditingPackage('new')}>Thêm gói</Button>} />
-      <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+      <div className="overflow-x-auto"><table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
         <thead className="border-b border-line">
           <tr><th className={th}>Gói</th><th className={th}>Dịch vụ</th><th className={th}>Loại xe</th>
             <th className={`${th} text-right`}>Giá</th><th className={`${th} text-right`}>Lượt</th><th className={`${th} text-right`}>Hạn</th><th className={th}>Trạng thái</th></tr>
@@ -66,7 +66,7 @@ export function WashSetupPage() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <OfferingDialog offering={editingOffering} onClose={() => setEditingOffering(null)} />
       <PackageDialog item={editingPackage} offerings={offerings} onClose={() => setEditingPackage(null)} />
     </div>
