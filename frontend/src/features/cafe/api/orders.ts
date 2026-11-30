@@ -1,3 +1,4 @@
+import { localId } from '@/lib/localId'
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { apiFetch } from '@/lib/api/client'
 import type { AddLineInput, CreateOrderInput, MenuItem, OrderDto, TenderedPayment } from '@/lib/api/types'
@@ -81,7 +82,7 @@ export const PENDING_LINE_PREFIX = 'pending-'
 function withPendingLine(order: OrderDto, item: MenuItem, quantity: number): OrderDto {
   const amount = item.price * quantity
   const line = {
-    id: `${PENDING_LINE_PREFIX}${crypto.randomUUID()}`, productId: item.productId, name: item.name,
+    id: `${PENDING_LINE_PREFIX}${localId()}`, productId: item.productId, name: item.name,
     unitPrice: item.price, quantity, discountAmount: 0, discountReason: null, amount, note: null, kitchenStatus: 'New' as const,
     sentAt: null, toppings: [],
   }
