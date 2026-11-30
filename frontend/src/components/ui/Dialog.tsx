@@ -29,10 +29,11 @@ export function Dialog({ open, onClose, title, children, footer, className = '' 
       onClick={(event) => event.target === ref.current && onClose()}
       aria-labelledby={titleId}
       className={`m-auto w-[min(32rem,calc(100vw-2rem))] rounded-(--radius-sheet) bg-surface p-0 text-ink
-        shadow-overlay backdrop:bg-ink/40 ${className}`}
+        shadow-overlay backdrop:bg-ink/40 ${className}
+        max-sm:mx-0 max-sm:mb-0 max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none`}
     >
       {open && (
-        <div className="flex max-h-[calc(100dvh-4rem)] flex-col">
+        <div className="flex max-h-[calc(100dvh-4rem)] flex-col max-sm:max-h-[calc(100dvh-2rem)]">
           <header className="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
             <h2 id={titleId} className="font-display text-block font-semibold">{title}</h2>
             <button type="button" onClick={onClose} aria-label="Đóng"
@@ -40,8 +41,13 @@ export function Dialog({ open, onClose, title, children, footer, className = '' 
               ×
             </button>
           </header>
-          <div className="overflow-y-auto px-6 py-5">{children}</div>
-          {footer && <footer className="flex justify-end gap-3 border-t border-line px-6 py-4">{footer}</footer>}
+          <div className="overflow-y-auto px-6 py-5 max-sm:px-4">{children}</div>
+          {/* Phone: buttons share the full width at the bottom, within thumb reach. */}
+          {footer && (
+            <footer className="flex justify-end gap-3 border-t border-line px-6 py-4 max-sm:px-4 max-sm:pb-safe max-sm:*:flex-1">
+              {footer}
+            </footer>
+          )}
         </div>
       )}
     </dialog>

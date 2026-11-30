@@ -8,7 +8,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
         <h1 className="font-display text-screen font-semibold text-ink">{title}</h1>
         {description && <p className="mt-1 text-ink-muted">{description}</p>}
       </div>
-      {actions && <div className="flex gap-3">{actions}</div>}
+      {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
     </header>
   )
 }

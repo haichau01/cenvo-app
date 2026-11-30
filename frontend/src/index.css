@@ -104,3 +104,23 @@ html { font-family: var(--font-sans); color: var(--color-ink); background: var(-
 @keyframes ticket-in {
   from { background-color: color-mix(in srgb, var(--color-lane) 45%, var(--color-surface)); }
 }
+
+/* Bottom padding that clears the phone's home indicator (needs viewport-fit=cover). */
+@utility pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/*
+ * Phone view of a data table: each row becomes a card, each cell a "label — value" line.
+ * Add `stack-table` to the <table> and `data-label="..."` to the <td>s; a cell without data-label
+ * (e.g. the code / name) spans the card as its title. Unlayered so it beats row/cell utilities (h-11, px-3).
+ */
+@media (width < 40rem) {
+  .stack-table thead { display: none; }
+  .stack-table, .stack-table tbody, .stack-table tr { display: block; width: 100%; }
+  .stack-table tr { height: auto; padding: 0.75rem 1rem; }
+  .stack-table td { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.125rem 0; text-align: right; }
+  .stack-table td:empty { display: none; }
+  .stack-table td:not([data-label]) { text-align: left; }
+  .stack-table td[data-label]::before { content: attr(data-label); color: var(--color-ink-muted); font-size: var(--text-caption); text-align: left; }
+}
