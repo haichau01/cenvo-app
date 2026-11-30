@@ -17,7 +17,7 @@ export function BalanceTable({ rows, onSelect }: BalanceTableProps) {
 
   return (
     <div className="overflow-x-auto rounded-(--radius-panel) bg-surface">
-      <table className="w-full text-table">
+      <table className="stack-table w-full text-table">
         <thead className="border-b border-line">
           <tr>
             <th className={th}>Mã</th>
@@ -34,23 +34,23 @@ export function BalanceTable({ rows, onSelect }: BalanceTableProps) {
           {rows.map((row) => (
             <tr key={`${row.warehouseId}-${row.productId}`} onClick={() => onSelect(row)}
               className="h-11 cursor-pointer border-b border-line last:border-0 hover:bg-concrete">
-              <td className="px-4 text-ink-muted">{row.productCode}</td>
+              <td data-label="Mã" className="px-4 text-ink-muted">{row.productCode}</td>
               <td className="px-4 font-medium">
                 <button type="button" className="text-left hover:underline" onClick={() => onSelect(row)}>{row.productName}</button>
               </td>
-              <td className="px-4">{row.warehouseName}</td>
-              <td className={num}><span className="font-semibold">{formatQuantity(row.quantity)}</span> <span className="text-ink-muted">{row.unitName}</span></td>
-              <td className={num}><Money value={row.averageCost} /></td>
-              <td className={num}><Money value={row.value} /></td>
-              <td className={`${num} text-ink-muted`}>{row.minStock > 0 ? formatQuantity(row.minStock) : '—'}</td>
-              <td className="px-4">{row.belowMin && <StatusPill label="Dưới mức" tone="lane" />}</td>
+              <td data-label="Kho" className="px-4">{row.warehouseName}</td>
+              <td data-label="Tồn" className={num}><span className="font-semibold">{formatQuantity(row.quantity)}</span> <span className="text-ink-muted">{row.unitName}</span></td>
+              <td data-label="Giá vốn" className={num}><Money value={row.averageCost} /></td>
+              <td data-label="Giá trị" className={num}><Money value={row.value} /></td>
+              <td data-label="Tối thiểu" className={`${num} text-ink-muted`}>{row.minStock > 0 ? formatQuantity(row.minStock) : '—'}</td>
+              <td data-label="Trạng thái" className="px-4">{row.belowMin && <StatusPill label="Dưới mức" tone="lane" />}</td>
             </tr>
           ))}
         </tbody>
         <tfoot className="border-t border-line">
           <tr className="h-11">
             <td className="px-4 font-medium" colSpan={5}>Tổng giá trị ({rows.length} dòng)</td>
-            <td className={`${num} font-semibold`}><Money value={totalValue} /></td>
+            <td data-label="Giá trị" className={`${num} font-semibold`}><Money value={totalValue} /></td>
             <td colSpan={2} />
           </tr>
         </tfoot>

@@ -30,20 +30,20 @@ export function CashbookPage() {
     <>
       <PageHeader title="Sổ quỹ gia dụng" description="Tiền mặt và ngân hàng của quầy gia dụng, tách khỏi ca thu ngân cà phê."
         actions={<Button onClick={() => setAdding(true)}>Lập phiếu thu / chi</Button>} />
-      <div className="mb-4 flex items-end gap-4">
+      <div className="mb-4 flex flex-wrap items-end gap-4">
         <TextField label="Từ ngày" type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} />
         <TextField label="Đến ngày" type="date" value={to} min={from} max={today} onChange={(e) => setTo(e.target.value)} />
         <SelectField label="Quỹ" value={fund} onChange={setFund} options={FUND_OPTIONS} placeholder="Cả hai quỹ" className="w-48" />
       </div>
       <FormError message={book.error?.message} />
       {book.data && (
-        <div className="mb-6 grid grid-cols-2 gap-4">
+        <div className="mb-6 grid grid-cols-2 gap-4 max-sm:grid-cols-1">
           {book.data.funds.map((f) => <FundCard key={f.fund} fund={f} />)}
         </div>
       )}
       {book.data?.entries.length === 0 && <EmptyState title="Không có phiếu nào trong kỳ" description="Bán hàng, thu nợ, trả hàng tự lập phiếu; thu chi khác thì lập tay." />}
       {book.data && book.data.entries.length > 0 && (
-        <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+        <table className="stack-table w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
           <thead className="border-b border-line text-caption text-ink-muted">
             <tr>
               <th className="px-3 py-2 text-left font-medium">Phiếu</th>
@@ -59,12 +59,12 @@ export function CashbookPage() {
             {book.data.entries.map((e) => (
               <tr key={e.id} className="h-12">
                 <td className="whitespace-nowrap px-3 font-display font-semibold tabular-nums">{e.code}</td>
-                <td className="whitespace-nowrap px-3 tabular-nums">{formatShortDateTime(e.at)}</td>
-                <td className="whitespace-nowrap px-3">{CASH_CATEGORY[e.category]} <span className="text-caption text-ink-muted">· {FUND[e.fund]}</span></td>
-                <td className="px-3"><EntryText entry={e} /></td>
-                <td className="px-3"><StatusPill {...DOC_STATUS[e.status]} /></td>
-                <td className="px-3 text-right"><Money value={e.direction === 'In' ? e.amount : -e.amount} className="font-semibold" /></td>
-                <td className="px-2 text-right">
+                <td data-label="Giờ" className="whitespace-nowrap px-3 tabular-nums">{formatShortDateTime(e.at)}</td>
+                <td data-label="Loại" className="whitespace-nowrap px-3">{CASH_CATEGORY[e.category]} <span className="text-caption text-ink-muted">· {FUND[e.fund]}</span></td>
+                <td data-label="Nội dung" className="px-3"><EntryText entry={e} /></td>
+                <td data-label="Trạng thái" className="px-3"><StatusPill {...DOC_STATUS[e.status]} /></td>
+                <td data-label="Số tiền" className="px-3 text-right"><Money value={e.direction === 'In' ? e.amount : -e.amount} className="font-semibold" /></td>
+                <td data-actions className="px-2 text-right">
                   {e.status === 'Posted' && !e.refType && <Button variant="ghost" onClick={() => setCancelling(e)}>Hủy</Button>}
                 </td>
               </tr>
@@ -86,7 +86,7 @@ function FundCard({ fund }: { fund: FundSummary }) {
   return (
     <section className="rounded-(--radius-panel) bg-surface p-4">
       <h2 className="font-display text-block font-semibold">{FUND[fund.fund]}</h2>
-      <dl className="mt-2 grid grid-cols-4 gap-3 text-sm">
+      <dl className="mt-2 grid grid-cols-4 gap-3 max-sm:grid-cols-2 text-sm">
         <div><dt className="text-ink-muted">Đầu kỳ</dt><dd><Money value={fund.opening} /></dd></div>
         <div><dt className="text-ink-muted">Thu</dt><dd><Money value={fund.in} className="text-go" /></dd></div>
         <div><dt className="text-ink-muted">Chi</dt><dd><Money value={-fund.out} /></dd></div>

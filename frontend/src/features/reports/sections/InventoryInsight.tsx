@@ -42,7 +42,7 @@ function InventoryBody({ report }: { report: InventoryReport }) {
         </Tile>
         <Tile label="Vốn nằm ở hàng chậm"><Money value={slowValue} /></Tile>
       </TileRow>
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-2 gap-6 max-md:grid-cols-1">
         <Panel title="Theo kho"><ValueTable rows={report.byWarehouse} total={report.totalValue} label="Kho" /></Panel>
         <Panel title="Theo nhóm hàng"><ValueTable rows={report.byCategory} total={report.totalValue} label="Nhóm" /></Panel>
       </div>

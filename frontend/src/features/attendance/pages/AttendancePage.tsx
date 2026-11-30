@@ -37,11 +37,11 @@ export function AttendancePage() {
   return (
     <>
       <PageHeader title="Chấm công" description="Máy chấm công ở quán: mở màn Máy chấm công trên tablet thu ngân." />
-      <div role="tablist" aria-label="Chấm công" className="mb-4 flex gap-1 border-b border-line">
+      <div role="tablist" aria-label="Chấm công" className="mb-4 flex gap-1 overflow-x-auto border-b border-line">
         {TABS.map((item) => (
           <button key={item.id} type="button" role="tab" aria-selected={item.id === tab.id}
             onClick={() => setParams({ tab: item.id }, { replace: true })}
-            className={`-mb-px h-11 border-b-2 px-4 font-semibold ${item.id === tab.id ? 'border-ink text-ink' : 'border-transparent text-ink-muted'}`}>
+            className={`-mb-px h-11 shrink-0 border-b-2 px-4 font-semibold ${item.id === tab.id ? 'border-ink text-ink' : 'border-transparent text-ink-muted'}`}>
             {item.label}
           </button>
         ))}

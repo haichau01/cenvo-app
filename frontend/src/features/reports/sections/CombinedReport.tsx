@@ -39,7 +39,7 @@ function CombinedBody({ cafe, wash, period }: { cafe: SalesSummary; wash: WashSa
         <Tile label="Lãi gộp" note={margin === null ? undefined : `Biên lãi gộp ${margin}%`}><Money value={grossProfit} /></Tile>
       </TileRow>
       <RevenueSection days={days} series={[CAFE_SERIES, WASH_SERIES]} table={<CombinedDailyTable days={days} />} />
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-2 gap-6 max-md:grid-cols-1">
         <Panel title="Theo phân hệ"><ModuleTable cafe={cafe} wash={wash} /></Panel>
         <Panel title="Hình thức thanh toán"><PaymentTable byMethod={sumByMethod(cafe.byMethod, wash.byMethod)} /></Panel>
       </div>

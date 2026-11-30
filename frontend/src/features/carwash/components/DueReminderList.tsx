@@ -39,7 +39,7 @@ export function DueReminderList({ kind, items, emptyText }: DueReminderListProps
 
   return (
     <div className="flex flex-col gap-3">
-      <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+      <table className="stack-table w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
         <thead className="border-b border-line text-caption text-ink-muted">
           <tr>
             <th className="w-12 px-3 py-2">
@@ -74,14 +74,14 @@ function DueRow({ item, checked, onToggle }: { item: DueReminder; checked: boole
   const { reason } = item
   return (
     <tr className="align-top">
-      <td className="px-3 py-3">
+      <td data-label="Chọn" className="px-3 py-3">
         <input type="checkbox" aria-label={`Chọn ${reason.customerName}`} checked={checked} onChange={onToggle} className="size-5 accent-foam" />
       </td>
       <td className="px-3 py-3">
         <p className="font-medium">{reason.customerName}</p>
         <p className="tabular-nums text-ink-muted">{reason.phone}</p>
       </td>
-      <td className="px-3 py-3">
+      <td data-label="Xe / gói" className="px-3 py-3">
         <div className="flex flex-col items-start gap-1">
           {reason.plate && <Plate value={reason.plate} />}
           {reason.packageName && <span className="font-medium">{reason.packageName}</span>}
@@ -89,8 +89,8 @@ function DueRow({ item, checked, onToggle }: { item: DueReminder; checked: boole
           {reason.lastError && <span className="text-stop">Lần trước gửi lỗi: {reason.lastError}</span>}
         </div>
       </td>
-      <td className="max-w-md px-3 py-3 text-ink-muted">{item.message}</td>
-      <td className="px-3 py-3 text-right">
+      <td data-label="Tin sẽ gửi" className="max-w-md px-3 py-3 text-ink-muted">{item.message}</td>
+      <td data-actions className="px-3 py-3 text-right">
         <Button variant="ghost" busy={optOut.isPending} title="Khách không muốn nhận tin nhắc nữa"
           onClick={() => optOut.mutate({ customerId: reason.customerId, accepts: false },
             { onSuccess: () => toast.success(`${reason.customerName} sẽ không nhận tin nhắc nữa`) })}>

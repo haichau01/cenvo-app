@@ -112,15 +112,17 @@ html { font-family: var(--font-sans); color: var(--color-ink); background: var(-
 
 /*
  * Phone view of a data table: each row becomes a card, each cell a "label — value" line.
- * Add `stack-table` to the <table> and `data-label="..."` to the <td>s; a cell without data-label
- * (e.g. the code / name) spans the card as its title. Unlayered so it beats row/cell utilities (h-11, px-3).
+ * Add `stack-table` to the <table> and `data-label="..."` to the <td>s. Cells without data-label (code / name)
+ * move to the top of the card as its title; `data-actions` marks the buttons cell (right-aligned at the bottom).
+ * Unlayered so it beats row/cell utilities (h-11, px-3).
  */
 @media (width < 40rem) {
   .stack-table thead { display: none; }
-  .stack-table, .stack-table tbody, .stack-table tr { display: block; width: 100%; }
-  .stack-table tr { height: auto; padding: 0.75rem 1rem; }
-  .stack-table td { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.125rem 0; text-align: right; }
+  .stack-table, .stack-table tbody, .stack-table tfoot { display: block; width: 100%; }
+  .stack-table tr { display: flex; flex-direction: column; height: auto; padding: 0.75rem 1rem; }
+  .stack-table td { display: flow-root; padding: 0.125rem 0; text-align: right; }
   .stack-table td:empty { display: none; }
-  .stack-table td:not([data-label]) { text-align: left; }
-  .stack-table td[data-label]::before { content: attr(data-label); color: var(--color-ink-muted); font-size: var(--text-caption); text-align: left; }
+  .stack-table td:not([data-label]) { order: -1; text-align: left; }
+  .stack-table td[data-label]::before { content: attr(data-label); float: left; margin-right: 1rem; color: var(--color-ink-muted); font-size: var(--text-caption); line-height: 1.6; }
+  .stack-table td[data-actions] { display: flex; flex-wrap: wrap; order: 1; justify-content: flex-end; gap: 0.5rem; padding-top: 0.5rem; }
 }

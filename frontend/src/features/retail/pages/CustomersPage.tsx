@@ -29,8 +29,8 @@ export function CustomersPage() {
     <>
       <PageHeader title="Khách hàng gia dụng" description="Dùng chung cả chuỗi; số nợ là nợ ở chi nhánh này."
         actions={<Button onClick={() => setEditing('new')}>Thêm khách</Button>} />
-      <div className="mb-4 flex items-end gap-4">
-        <TextField label="Tìm" placeholder="Tên hoặc số điện thoại" className="w-80" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="mb-4 flex flex-wrap items-end gap-4">
+        <TextField label="Tìm" placeholder="Tên hoặc số điện thoại" className="w-full sm:w-80" value={q} onChange={(e) => setQ(e.target.value)} />
         <label className="flex h-12 items-center gap-2">
           <input type="checkbox" className="size-5" checked={owingOnly} onChange={(e) => setOwingOnly(e.target.checked)} />
           Chỉ khách còn nợ
@@ -42,7 +42,7 @@ export function CustomersPage() {
           action={<Button onClick={() => setEditing('new')}>Thêm khách</Button>} />
       )}
       {customers.data && customers.data.length > 0 && (
-        <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+        <table className="stack-table w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
           <thead className="border-b border-line text-caption text-ink-muted">
             <tr>
               <th className="px-3 py-2 text-left font-medium">Khách</th>
@@ -57,11 +57,11 @@ export function CustomersPage() {
             {customers.data.map((c) => (
               <tr key={c.id} className="h-12">
                 <td className="px-3 font-medium">{c.name}</td>
-                <td className="px-3 tabular-nums">{c.phone}</td>
-                <td className="px-3">{c.groupName ?? <span className="text-ink-muted">Giá bán lẻ</span>}</td>
-                <td className="px-3 text-right"><Money value={c.creditLimit} /></td>
-                <td className="px-3 text-right">{c.debt > 0 && <Money value={c.debt} className="font-semibold text-stop" />}</td>
-                <td className="px-2 text-right">
+                <td data-label="Điện thoại" className="px-3 tabular-nums">{c.phone}</td>
+                <td data-label="Nhóm giá" className="px-3">{c.groupName ?? <span className="text-ink-muted">Giá bán lẻ</span>}</td>
+                <td data-label="Hạn mức nợ" className="px-3 text-right"><Money value={c.creditLimit} /></td>
+                <td data-label="Đang nợ" className="px-3 text-right">{c.debt > 0 && <Money value={c.debt} className="font-semibold text-stop" />}</td>
+                <td data-actions className="px-2 text-right">
                   {c.debt > 0 && <Button variant="secondary" onClick={() => setCollecting(c)}>Thu nợ</Button>}
                   <Button variant="ghost" onClick={() => setEditing(c)}>Sửa</Button>
                 </td>

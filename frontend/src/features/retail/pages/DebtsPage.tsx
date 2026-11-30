@@ -29,7 +29,7 @@ export function DebtsPage() {
         <FormError message={receivables.error?.message} />
         {receivables.data?.length === 0 && <EmptyState title="Không khách nào còn nợ" />}
         {receivables.data && receivables.data.length > 0 && (
-          <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+          <table className="stack-table w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
             <thead className="border-b border-line text-caption text-ink-muted">
               <tr><th className={th}>Khách</th><th className={th}>Điện thoại</th><th className={th}>Hóa đơn nợ</th>
                 <th className={th}>Nợ từ ngày</th><th className={`${th} text-right`}>Đang nợ</th><th className="w-32" /></tr>
@@ -38,11 +38,11 @@ export function DebtsPage() {
               {receivables.data.map((r) => (
                 <tr key={r.customerId} className="h-12">
                   <td className="px-3 font-medium">{r.customerName}</td>
-                  <td className="px-3 tabular-nums">{r.customerPhone}</td>
-                  <td className="px-3 tabular-nums">{r.invoiceCount}</td>
-                  <td className="px-3 tabular-nums">{formatDate(r.oldestInvoiceAt)}</td>
-                  <td className="px-3 text-right"><Money value={r.debt} className="font-semibold text-stop" /></td>
-                  <td className="px-2 text-right"><Button variant="secondary" onClick={() => setCollecting(r)}>Thu nợ</Button></td>
+                  <td data-label="Điện thoại" className="px-3 tabular-nums">{r.customerPhone}</td>
+                  <td data-label="Hóa đơn nợ" className="px-3 tabular-nums">{r.invoiceCount}</td>
+                  <td data-label="Nợ từ ngày" className="px-3 tabular-nums">{formatDate(r.oldestInvoiceAt)}</td>
+                  <td data-label="Đang nợ" className="px-3 text-right"><Money value={r.debt} className="font-semibold text-stop" /></td>
+                  <td data-actions className="px-2 text-right"><Button variant="secondary" onClick={() => setCollecting(r)}>Thu nợ</Button></td>
                 </tr>
               ))}
             </tbody>
@@ -54,7 +54,7 @@ export function DebtsPage() {
         <FormError message={payables.error?.message} />
         {payables.data?.length === 0 && <EmptyState title="Không nợ nhà cung cấp nào" description="Phiếu nhập mua có chọn nhà cung cấp sẽ ghi nợ ở đây." />}
         {payables.data && payables.data.length > 0 && (
-          <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+          <table className="stack-table w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
             <thead className="border-b border-line text-caption text-ink-muted">
               <tr><th className={th}>Nhà cung cấp</th><th className={`${th} text-right`}>Tiền hàng nhập</th>
                 <th className={`${th} text-right`}>Đã trả</th><th className={`${th} text-right`}>Còn nợ</th><th className="w-32" /></tr>
@@ -63,10 +63,10 @@ export function DebtsPage() {
               {payables.data.map((p) => (
                 <tr key={p.supplierId} className="h-12">
                   <td className="px-3"><span className="text-ink-muted">{p.supplierCode}</span> · <span className="font-medium">{p.supplierName}</span></td>
-                  <td className="px-3 text-right"><Money value={p.purchased} /></td>
-                  <td className="px-3 text-right"><Money value={p.paid} /></td>
-                  <td className="px-3 text-right"><Money value={p.balance} className="font-semibold" /></td>
-                  <td className="px-2 text-right">{p.balance > 0 && <Button variant="secondary" onClick={() => setPaying(p)}>Trả tiền</Button>}</td>
+                  <td data-label="Tiền hàng nhập" className="px-3 text-right"><Money value={p.purchased} /></td>
+                  <td data-label="Đã trả" className="px-3 text-right"><Money value={p.paid} /></td>
+                  <td data-label="Còn nợ" className="px-3 text-right"><Money value={p.balance} className="font-semibold" /></td>
+                  <td data-actions className="px-2 text-right">{p.balance > 0 && <Button variant="secondary" onClick={() => setPaying(p)}>Trả tiền</Button>}</td>
                 </tr>
               ))}
             </tbody>

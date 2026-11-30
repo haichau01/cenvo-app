@@ -22,7 +22,7 @@ export function CafeReport({ period }: { period: Period }) {
           <StatTiles summary={data} />
           <RevenueSection days={cafeChartDays(data.daily, days)} series={[CAFE_SERIES]}
             table={<DailyTable days={fillCafeDays(data.daily, days)} />} />
-          <div className="grid grid-cols-[3fr_2fr] gap-6">
+          <div className="grid grid-cols-[3fr_2fr] gap-6 max-md:grid-cols-1">
             <Panel title="Món bán chạy" description="10 món bán nhiều nhất theo số lượng">
               <TopItemsTable items={data.topItems} revenue={data.revenue} />
             </Panel>

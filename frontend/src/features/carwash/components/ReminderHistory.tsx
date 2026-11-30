@@ -16,7 +16,7 @@ export function ReminderHistory() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-end gap-3">
+      <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1.5 text-sm font-medium">Từ ngày
           <input type="date" value={from} max={to} onChange={(event) => setFrom(event.target.value)} className={controlClass} />
         </label>
@@ -27,7 +27,7 @@ export function ReminderHistory() {
       <FormError message={history.error?.message} />
       {history.data?.length === 0 && <EmptyState title="Chưa gửi tin nhắc nào trong khoảng này" />}
       {history.data && history.data.length > 0 && (
-        <table className="w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
+        <table className="stack-table w-full overflow-hidden rounded-(--radius-panel) bg-surface text-table">
           <thead className="border-b border-line text-caption text-ink-muted">
             <tr>
               <th className="px-3 py-2 text-left font-medium">Lúc gửi</th>
@@ -40,14 +40,14 @@ export function ReminderHistory() {
           <tbody className="divide-y divide-line">
             {history.data.map((log) => (
               <tr key={log.id} className="align-top">
-                <td className="whitespace-nowrap px-3 py-3 tabular-nums">{formatShortDateTime(log.attemptedAt)}</td>
+                <td data-label="Lúc gửi" className="whitespace-nowrap px-3 py-3 tabular-nums">{formatShortDateTime(log.attemptedAt)}</td>
                 <td className="px-3 py-3">
                   <p className="font-medium">{log.customerName}</p>
                   <p className="tabular-nums text-ink-muted">{log.phone}</p>
                 </td>
-                <td className="whitespace-nowrap px-3 py-3">{reminderKindLabel(log.kind)}</td>
-                <td className="max-w-md px-3 py-3 text-ink-muted">{log.message}</td>
-                <td className="px-3 py-3">
+                <td data-label="Loại" className="whitespace-nowrap px-3 py-3">{reminderKindLabel(log.kind)}</td>
+                <td data-label="Nội dung" className="max-w-md px-3 py-3 text-ink-muted">{log.message}</td>
+                <td data-label="Trạng thái" className="px-3 py-3">
                   <div className="flex flex-col items-start gap-1">
                     <StatusPill {...reminderStatusLabel(log.status)} />
                     {log.lastError && <span className="text-caption text-stop">{log.lastError}</span>}
