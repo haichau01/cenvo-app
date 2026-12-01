@@ -3506,6 +3506,21 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(40)")
                         .HasColumnName("app_name");
 
+                    b.Property<string>("BankAccountName")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("bank_account_name");
+
+                    b.Property<string>("BankAccountNumber")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("bank_account_number");
+
+                    b.Property<string>("BankBin")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("bank_bin");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -5463,6 +5478,248 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                     b.ToTable("shift_template", (string)null);
                 });
 
+            modelBuilder.Entity("Cenvo.Modules.Storefront.Domain.OnlineOrder", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("branch_id");
+
+                    b.Property<string>("CafeOrderCode")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("cafe_order_code");
+
+                    b.Property<Guid?>("CafeOrderId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cafe_order_id");
+
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cancelled_at");
+
+                    b.Property<Guid>("ClientRequestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("client_request_id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime?>("ConfirmedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("confirmed_at");
+
+                    b.Property<string>("ConfirmedByName")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("confirmed_by_name");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("customer_name");
+
+                    b.Property<string>("CustomerPhone")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("customer_phone");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("note");
+
+                    b.Property<int>("Payment")
+                        .HasColumnType("integer")
+                        .HasColumnName("payment");
+
+                    b.Property<DateTime>("PlacedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("placed_at");
+
+                    b.Property<bool>("RefundDue")
+                        .HasColumnType("boolean")
+                        .HasColumnName("refund_due");
+
+                    b.Property<DateTime?>("RefundedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("refunded_at");
+
+                    b.Property<string>("RefundedByName")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("refunded_by_name");
+
+                    b.Property<string>("RejectReason")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("reject_reason");
+
+                    b.Property<DateTime?>("RejectedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("rejected_at");
+
+                    b.Property<string>("RejectedByName")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("rejected_by_name");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("Total")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("total");
+
+                    b.Property<string>("TrackingToken")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("tracking_token");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_online_order");
+
+                    b.HasIndex("TrackingToken")
+                        .IsUnique()
+                        .HasDatabaseName("ix_online_order_tracking_token");
+
+                    b.HasIndex("BranchId", "ClientRequestId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_online_order_branch_id_client_request_id");
+
+                    b.HasIndex("BranchId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_online_order_branch_id_code");
+
+                    b.HasIndex("BranchId", "CustomerPhone", "Status")
+                        .HasDatabaseName("ix_online_order_branch_id_customer_phone_status");
+
+                    b.HasIndex("BranchId", "Status", "PlacedAt")
+                        .HasDatabaseName("ix_online_order_branch_id_status_placed_at");
+
+                    b.ToTable("online_order", (string)null);
+                });
+
+            modelBuilder.Entity("Cenvo.Modules.Storefront.Domain.OnlineOrderLine", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("note");
+
+                    b.Property<Guid>("OrderId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("order_id");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_id");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("unit_price");
+
+                    b.HasKey("Id")
+                        .HasName("pk_online_order_line");
+
+                    b.HasIndex("OrderId")
+                        .HasDatabaseName("ix_online_order_line_order_id");
+
+                    b.HasIndex("ProductId")
+                        .HasDatabaseName("ix_online_order_line_product_id");
+
+                    b.ToTable("online_order_line", (string)null);
+                });
+
+            modelBuilder.Entity("Cenvo.Modules.Storefront.Domain.OnlineOrderTopping", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("LineId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("line_id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("name");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_id");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("unit_price");
+
+                    b.HasKey("Id")
+                        .HasName("pk_online_order_topping");
+
+                    b.HasIndex("LineId")
+                        .HasDatabaseName("ix_online_order_topping_line_id");
+
+                    b.HasIndex("ProductId")
+                        .HasDatabaseName("ix_online_order_topping_product_id");
+
+                    b.ToTable("online_order_topping", (string)null);
+                });
+
             modelBuilder.Entity("Cenvo.Modules.Attendance.Domain.AttendanceEdit", b =>
                 {
                     b.HasOne("Cenvo.Modules.Attendance.Domain.AttendanceRecord", null)
@@ -6112,6 +6369,40 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_shift_requirement_shift_template_shift_template_id");
                 });
 
+            modelBuilder.Entity("Cenvo.Modules.Storefront.Domain.OnlineOrderLine", b =>
+                {
+                    b.HasOne("Cenvo.Modules.Storefront.Domain.OnlineOrder", null)
+                        .WithMany("Lines")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_online_order_line_online_order_order_id");
+
+                    b.HasOne("Cenvo.Modules.Catalog.Domain.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_online_order_line_product_product_id");
+                });
+
+            modelBuilder.Entity("Cenvo.Modules.Storefront.Domain.OnlineOrderTopping", b =>
+                {
+                    b.HasOne("Cenvo.Modules.Storefront.Domain.OnlineOrderLine", null)
+                        .WithMany("Toppings")
+                        .HasForeignKey("LineId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_online_order_topping_online_order_line_line_id");
+
+                    b.HasOne("Cenvo.Modules.Catalog.Domain.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_online_order_topping_product_product_id");
+                });
+
             modelBuilder.Entity("Cenvo.Modules.Attendance.Domain.AttendanceRecord", b =>
                 {
                     b.Navigation("Edits");
@@ -6224,6 +6515,16 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Cenvo.Modules.Schedule.Domain.ShiftTemplate", b =>
                 {
                     b.Navigation("Requirements");
+                });
+
+            modelBuilder.Entity("Cenvo.Modules.Storefront.Domain.OnlineOrder", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("Cenvo.Modules.Storefront.Domain.OnlineOrderLine", b =>
+                {
+                    b.Navigation("Toppings");
                 });
 #pragma warning restore 612, 618
         }

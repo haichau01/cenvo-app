@@ -2,12 +2,13 @@ using Cenvo.Modules.Catalog.Application.Products;
 using Cenvo.Modules.Storefront.Application.Branches;
 using Cenvo.Modules.Storefront.Application.Cafe;
 using Cenvo.Modules.Storefront.Application.CarWash;
+using Cenvo.Modules.Storefront.Application.Orders;
 using Cenvo.Modules.Storefront.Application.Products;
 
 namespace Cenvo.Api.Endpoints;
 
 /// <summary>
-/// Public shop API for customers (docs/STOREFRONT_PLAN.md). Everything here is anonymous and read-only so far:
+/// Public shop API for customers (docs/STOREFRONT_PLAN.md). Everything here is anonymous:
 /// return only customer-safe DTOs from the Storefront module, never internal ones (cost, stock levels, staff).
 /// </summary>
 public static class ShopEndpoints
@@ -25,6 +26,7 @@ public static class ShopEndpoints
             .AllowAnonymous().RequireRateLimiting(RateLimits.PublicShop);
         shop.MapGet("/branches", (ShopBranchQueryService svc, CancellationToken ct) => svc.List(ct));
         shop.MapGet("/car-wash", (ShopWashQueryService svc, CancellationToken ct) => svc.PriceList(ct));
+        shop.MapGet("/checkout-options", (CheckoutOptionsQueryService svc, CancellationToken ct) => svc.Get(ct));
         MapProductImage(shop);
 
         // Prices and stock differ per branch: these run as a visitor of the branch in the URL.
@@ -34,6 +36,18 @@ public static class ShopEndpoints
             svc.List(categoryId, q, ct));
         branch.MapGet("/products/{id:guid}", (Guid branchId, Guid id, ShopProductQueryService svc, CancellationToken ct) => svc.Get(id, ct));
         branch.MapGet("/product-categories", (Guid branchId, ShopProductQueryService svc, CancellationToken ct) => svc.Categories(ct));
+        MapOrders(branch);
+    }
+
+    /// <summary>Placing and following an order. The tracking token in the URL is the customer's only key to it.</summary>
+    private static void MapOrders(RouteGroupBuilder branch)
+    {
+        branch.MapPost("/cafe-orders", (Guid branchId, PlaceCafeOrderInput i, ShopOrderService svc, CancellationToken ct) =>
+            svc.PlaceCafeOrder(i, ct)).RequireRateLimiting(RateLimits.ShopOrders);
+        branch.MapGet("/orders/{token}", (Guid branchId, string token, ShopOrderQueryService svc, CancellationToken ct) =>
+            svc.Track(token, ct));
+        branch.MapPost("/orders/{token}/cancel", (Guid branchId, string token, ShopOrderService svc, CancellationToken ct) =>
+            svc.Cancel(token, ct)).RequireRateLimiting(RateLimits.ShopOrders);
     }
 
     /// <summary>Unknown or closed branch → 404; otherwise branch-scoped queries see that branch only.</summary>

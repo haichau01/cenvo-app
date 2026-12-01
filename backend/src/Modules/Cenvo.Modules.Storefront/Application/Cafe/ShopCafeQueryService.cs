@@ -14,6 +14,8 @@ public record ShopMenuItemDto
     public required bool IsTopping { get; init; }
 }
 
+public record OrderableItem(PricedItem Item, bool IsTopping);
+
 /// <summary>The café menu as customers see it. Runs with the branch chosen by the customer (branch price).</summary>
 public class ShopCafeQueryService(AppDbContext db)
 {
@@ -21,15 +23,8 @@ public class ShopCafeQueryService(AppDbContext db)
     private const int UncategorizedSort = 999;
 
     /// <summary>Items on sale at the counter (shown on the POS) and listed online, in menu order.</summary>
-    public Task<List<ShopMenuItemDto>> Menu(CancellationToken ct)
-    {
-        var settings = db.Set<CafeItem>();
-        return db.Set<Product>().AsNoTracking()
-            .FinishedGoods()
-            .ListedOnline()
-            .WithSellingPrice(db)
-            .Select(x => new MenuRow { Product = x.Product, Price = x.Price, Settings = settings.FirstOrDefault(s => s.ProductId == x.Product.Id) })
-            .Where(row => row.Settings == null || row.Settings.ShowOnPos)
+    public Task<List<ShopMenuItemDto>> Menu(CancellationToken ct) =>
+        OnMenu()
             .OrderBy(row => row.Product.Category == null ? UncategorizedSort : row.Product.Category.SortOrder)
             .ThenBy(row => row.Settings == null ? CafeItem.DefaultSortOrder : row.Settings.SortOrder)
             .ThenBy(row => row.Product.Name)
@@ -45,6 +40,25 @@ public class ShopCafeQueryService(AppDbContext db)
                 IsTopping = row.Settings != null && row.Settings.IsTopping,
             })
             .ToListAsync(ct);
+
+    /// <summary>Branch prices of the items a customer ordered, only those still on the online menu.</summary>
+    public Task<Dictionary<Guid, OrderableItem>> Orderable(IReadOnlyCollection<Guid> productIds, CancellationToken ct) =>
+        OnMenu()
+            .Where(row => productIds.Contains(row.Product.Id))
+            .Select(row => new OrderableItem(
+                new PricedItem(row.Product.Id, row.Product.Name, row.Price), row.Settings != null && row.Settings.IsTopping))
+            .ToDictionaryAsync(item => item.Item.ProductId, ct);
+
+    /// <summary>Items on sale at the counter (shown on the POS) and listed online, at the branch price.</summary>
+    private IQueryable<MenuRow> OnMenu()
+    {
+        var settings = db.Set<CafeItem>();
+        return db.Set<Product>().AsNoTracking()
+            .FinishedGoods()
+            .ListedOnline()
+            .WithSellingPrice(db)
+            .Select(x => new MenuRow { Product = x.Product, Price = x.Price, Settings = settings.FirstOrDefault(s => s.ProductId == x.Product.Id) })
+            .Where(row => row.Settings == null || row.Settings.ShowOnPos);
     }
 
     private class MenuRow

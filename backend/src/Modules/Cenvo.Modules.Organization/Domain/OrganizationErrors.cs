@@ -22,5 +22,8 @@ public static class OrganizationErrors
     public const string NoLogo = "Chưa chọn ảnh logo.";
     public const string LogoTooLarge = "Logo tối đa 512 KB — thu nhỏ ảnh rồi tải lại.";
     public const string LogoNotImage = "Logo phải là ảnh PNG, JPG hoặc WebP.";
+    public const string UnknownBank = "Chọn ngân hàng trong danh sách.";
+    public const string InvalidAccountNumber = "Số tài khoản chỉ gồm chữ số, từ 6 đến 19 số. Kiểm tra lại trên app ngân hàng.";
+    public const string InvalidAccountName = "Nhập tên chủ tài khoản (tối đa 50 ký tự) đúng như ngân hàng ghi.";
     public const string NotBranchManager = "Tài khoản này không phải quản lý của chi nhánh — nhờ quản lý chi nhánh nhập tài khoản của họ.";
 }

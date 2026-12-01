@@ -1,4 +1,6 @@
+import type { ComponentType } from 'react'
 import { NavLink } from 'react-router'
+import type { UserIdentity } from '@/lib/api/types'
 import { useSession } from '@/lib/auth/session'
 import { useRealtimeConnected } from '@/lib/realtime'
 
@@ -6,6 +8,10 @@ export interface RailItem {
   to: string
   label: string
   glyph: string
+  /** Hide items the user's role cannot open (UI only). */
+  visible?: (user: UserIdentity) => boolean
+  /** Small count shown on the item (e.g. orders waiting). */
+  badge?: ComponentType
 }
 
 /**
@@ -19,12 +25,15 @@ export function TouchRail({ label, items, activeClass }: { label: string; items:
     <nav aria-label={label} className="flex flex-col items-center gap-2 border-l-4 border-(--module) bg-ink py-4 text-white
       max-sm:order-last max-sm:flex-row max-sm:gap-1 max-sm:border-t-4 max-sm:border-l-0 max-sm:px-2 max-sm:pt-1
       max-sm:pb-[max(0.25rem,env(safe-area-inset-bottom))]">
-      {items.map((item) => (
+      {items.filter((item) => !item.visible || (user && item.visible(user))).map((item) => (
         <NavLink key={item.to} to={item.to} end
           className={({ isActive }) => `flex h-16 w-16 flex-col items-center justify-center gap-0.5 rounded-(--radius-panel)
             text-center text-caption max-sm:h-14 max-sm:w-auto max-sm:flex-1
             ${isActive ? `${activeClass} text-white` : 'text-white/70 active:bg-white/10'}`}>
-          <span aria-hidden className="text-xl leading-none">{item.glyph}</span>
+          <span className="relative text-xl leading-none">
+            <span aria-hidden>{item.glyph}</span>
+            {item.badge && <item.badge />}
+          </span>
           {item.label}
         </NavLink>
       ))}

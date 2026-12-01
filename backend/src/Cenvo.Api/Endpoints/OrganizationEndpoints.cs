@@ -22,6 +22,11 @@ public static class OrganizationEndpoints
         settings.MapPut("/", (AppSettingsInput i, AppSettingsService svc, CancellationToken ct) => svc.Save(i, ct))
             .RequireAuthorization(Policies.Admin);
         MapLogo(settings);
+        // Receiving account for online VietQR payments: one for the whole chain, owner only.
+        settings.MapGet("/bank-account", (BankAccountService svc, CancellationToken ct) => svc.Get(ct)).RequireAuthorization(Policies.Admin);
+        settings.MapPut("/bank-account", (BankAccountInput i, BankAccountService svc, CancellationToken ct) => svc.Save(i, ct))
+            .RequireAuthorization(Policies.Admin);
+        settings.MapDelete("/bank-account", (BankAccountService svc, CancellationToken ct) => svc.Remove(ct)).RequireAuthorization(Policies.Admin);
 
         var users = app.MapGroup("/api/users").WithTags("Người dùng").RequireAuthorization(Policies.Admin);
         users.MapGet("/", (UserService svc, CancellationToken ct) => svc.List(ct));

@@ -1,3 +1,5 @@
+import { Plus } from 'lucide-react'
+import { useState } from 'react'
 import { BranchCard } from '@/features/branches/BranchCard'
 import { useCurrentBranch } from '@/features/branches/api'
 import { Money } from '@/components/Money'
@@ -5,24 +7,31 @@ import { ProductImage } from '@/components/ProductImage'
 import { QueryState } from '@/components/QueryState'
 import type { ShopMenuItem } from '@/lib/api/types'
 import { menuSections, type MenuSection } from '@/lib/menu'
+import { cafeCart } from '@/lib/shopState'
 import { useCafeMenu } from '../api'
+import { CartBar } from '../components/CartBar'
+import { ItemSheet } from '../components/ItemSheet'
 
-/** The café of the chosen branch: where it is, and its menu with branch prices. Viewing only (ordering comes in S2). */
+/** The café of the chosen branch: where it is, its menu at branch prices, and ordering ahead for pickup. */
 export function CafePage() {
   const branch = useCurrentBranch()
   const menu = useCafeMenu(branch?.id)
+  const [picking, setPicking] = useState<ShopMenuItem | null>(null)
   const sections = menuSections(menu.data ?? [])
   const toppings = (menu.data ?? []).filter((item) => item.isTopping)
 
   return (
-    <div className="flex flex-col gap-6 pt-2">
+    <div className="flex flex-col gap-6 pt-2 pb-16">
       <h1 className="font-display text-screen font-semibold">Menu cà phê</h1>
       {branch && <BranchCard branch={branch} />}
       <QueryState query={menu} isEmpty={sections.length === 0} emptyText="Quán chưa đưa món nào lên menu online.">
+        <p className="text-ink-muted">Đặt trước, đến quán lấy không phải chờ. Chạm vào món để chọn.</p>
         <CategoryChips sections={sections} />
-        {sections.map((section) => <MenuSectionList key={section.name} section={section} />)}
-        {toppings.length > 0 && <ToppingList toppings={toppings} />}
+        {sections.map((section) => <MenuSectionList key={section.name} section={section} onPick={setPicking} />)}
       </QueryState>
+      <ItemSheet item={picking} toppings={toppings} onClose={() => setPicking(null)}
+        onAdd={(line) => branch && cafeCart.add(branch.id, line)} />
+      <CartBar branchId={branch?.id} />
     </div>
   )
 }
@@ -44,42 +53,33 @@ function CategoryChips({ sections }: { sections: MenuSection[] }) {
   )
 }
 
-function MenuSectionList({ section }: { section: MenuSection }) {
+function MenuSectionList({ section, onPick }: { section: MenuSection; onPick: (item: ShopMenuItem) => void }) {
   return (
     <section id={sectionId(section.name)} className="scroll-mt-28">
       <h2 className="mb-2 font-display text-block font-semibold">{section.name}</h2>
       <ul className="grid gap-2 sm:grid-cols-2">
-        {section.items.map((item) => <MenuItemRow key={item.id} item={item} />)}
+        {section.items.map((item) => <MenuItemRow key={item.id} item={item} onPick={() => onPick(item)} />)}
       </ul>
     </section>
   )
 }
 
-function MenuItemRow({ item }: { item: ShopMenuItem }) {
+function MenuItemRow({ item, onPick }: { item: ShopMenuItem; onPick: () => void }) {
   return (
-    <li className="flex gap-3 rounded-[10px] bg-surface p-3">
-      <ProductImage name={item.name} imageUrl={item.imageUrl} ratio="square" width={80} className="w-20" />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="font-medium">{item.name}</span>
-        {item.description && <span className="line-clamp-2 text-caption text-ink-muted">{item.description}</span>}
-        <Money value={item.price} className="mt-auto pt-1 font-display text-lg font-semibold" />
-      </div>
+    <li>
+      <button type="button" onClick={onPick} className="flex w-full gap-3 rounded-[10px] bg-surface p-3 text-left active:bg-concrete">
+        <ProductImage name={item.name} imageUrl={item.imageUrl} ratio="square" width={80} className="w-20" />
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="font-medium">{item.name}</span>
+          {item.description && <span className="line-clamp-2 text-caption text-ink-muted">{item.description}</span>}
+          <span className="mt-auto flex items-end justify-between pt-1">
+            <Money value={item.price} className="font-display text-lg font-semibold" />
+            <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-(--module) text-white">
+              <Plus className="size-5" />
+            </span>
+          </span>
+        </span>
+      </button>
     </li>
-  )
-}
-
-function ToppingList({ toppings }: { toppings: ShopMenuItem[] }) {
-  return (
-    <section>
-      <h2 className="mb-2 font-display text-block font-semibold">Thêm topping</h2>
-      <ul className="divide-y divide-line rounded-[10px] bg-surface px-3">
-        {toppings.map((t) => (
-          <li key={t.id} className="flex min-h-12 items-center justify-between gap-3">
-            <span>{t.name}</span>
-            <span className="text-ink-muted">+<Money value={t.price} /></span>
-          </li>
-        ))}
-      </ul>
-    </section>
   )
 }

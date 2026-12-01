@@ -125,6 +125,12 @@ export const router = createBrowserRouter([
               },
             ],
           },
+          {
+            element: <RequireRole allow={canCheckout} who="thu ngân và quản lý" />,
+            children: [
+              { path: '/don-online', lazy: async () => ({ Component: (await import('@/features/online-orders/pages/OnlineOrdersPage')).OnlineOrdersPage }) },
+            ],
+          },
         ],
       },
     ],

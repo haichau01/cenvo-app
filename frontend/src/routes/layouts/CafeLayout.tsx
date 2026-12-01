@@ -1,9 +1,12 @@
 import { Outlet } from 'react-router'
+import { WaitingBadge } from '@/features/online-orders/components/WaitingBadge'
+import { canCheckout } from '@/lib/auth/roles'
 import { OfflineBanner, TouchRail, type RailItem } from './TouchRail'
 
 const NAV: RailItem[] = [
   { to: '/pos', label: 'Bán hàng', glyph: '☕' },
   { to: '/pha-che', label: 'Pha chế', glyph: '⏲' },
+  { to: '/don-online', label: 'Đơn online', glyph: '🛍', visible: canCheckout, badge: WaitingBadge },
   { to: '/', label: 'Trang chủ', glyph: '⌂' },
 ]
 

@@ -38,7 +38,11 @@ const TIERS: NavTier[] = [
   {
     groups: [
       { title: 'Cà phê', icon: Coffee, module: 'cafe', visible: worksCafe,
-        items: [{ to: '/pos', label: 'Bán hàng' }, { to: '/pha-che', label: 'Pha chế' }] },
+        items: [
+          { to: '/pos', label: 'Bán hàng' },
+          { to: '/pha-che', label: 'Pha chế' },
+          { to: '/don-online', label: 'Đơn online', visible: canCheckout },
+        ] },
       { title: 'Rửa xe', icon: Car, module: 'wash', visible: canWash,
         items: [
           { to: '/rua-xe', label: 'Hàng chờ', end: true },
