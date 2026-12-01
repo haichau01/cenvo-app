@@ -44,6 +44,11 @@ public static class ShopEndpoints
     {
         branch.MapPost("/cafe-orders", (Guid branchId, PlaceCafeOrderInput i, ShopOrderService svc, CancellationToken ct) =>
             svc.PlaceCafeOrder(i, ct)).RequireRateLimiting(RateLimits.ShopOrders);
+        // Table QR: the secret in the URL is the table's current one; it changes once the guests have paid.
+        branch.MapGet("/tables/{qrToken}", (Guid branchId, string qrToken, ShopOrderQueryService svc, CancellationToken ct) =>
+            svc.Table(qrToken, ct));
+        branch.MapPost("/tables/{qrToken}/orders", (Guid branchId, string qrToken, PlaceTableOrderInput i, ShopOrderService svc,
+            CancellationToken ct) => svc.PlaceTableOrder(qrToken, i, ct)).RequireRateLimiting(RateLimits.ShopOrders);
         branch.MapGet("/orders/{token}", (Guid branchId, string token, ShopOrderQueryService svc, CancellationToken ct) =>
             svc.Track(token, ct));
         branch.MapPost("/orders/{token}/cancel", (Guid branchId, string token, ShopOrderService svc, CancellationToken ct) =>

@@ -16,6 +16,7 @@ public class ShopOrderQueryService(AppDbContext db, ICafeOrderIntake cafe, IPaym
                 Order = new ShopOrderDto
                 {
                     Code = o.Code, Stage = OrderStage.AwaitingConfirmation, PlacedAt = o.PlacedAt, CustomerName = o.CustomerName,
+                    TableName = o.TableName,
                     Payment = o.Payment, Total = o.Total, Lines = o.Lines.AsQueryable().Select(OrderProjections.Line).ToArray(),
                     RejectReason = o.RejectReason, RefundDue = o.RefundDue, Refunded = o.RefundedAt != null,
                     CanCancel = o.Status == OnlineOrderStatus.Pending,
@@ -27,6 +28,10 @@ public class ShopOrderQueryService(AppDbContext db, ICafeOrderIntake cafe, IPaym
         var transfer = row.Status == OnlineOrderStatus.AwaitingTransfer ? await Transfer(row.Order, ct) : null;
         return row.Order with { Stage = OrderStages.Of(row.Status, progress), Transfer = transfer };
     }
+
+    /// <summary>What the guest sees on scanning: which table they are at, nothing of its bill. A replaced QR is refused.</summary>
+    public async Task<TableInfoDto> Table(string qrToken, CancellationToken ct) =>
+        new((await cafe.TableByQr(qrToken, ct) ?? throw new BusinessException(StorefrontErrors.TableQrExpired)).Name);
 
     private async Task<TransferDto?> Transfer(ShopOrderDto order, CancellationToken ct)
     {

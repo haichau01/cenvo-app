@@ -7,7 +7,7 @@ import type { StaffMember } from '@/lib/api/types'
 import { useSession } from '@/lib/auth/session'
 import { useKioskCode, useKioskStaff } from '../api/attendance'
 import { PinPunchDialog } from '../components/PinPunchDialog'
-import { QrCode } from '../components/QrCode'
+import { QrCode } from '@/components/cenvo/QrCode'
 import { punchUrl } from '../lib/attendance'
 
 /**

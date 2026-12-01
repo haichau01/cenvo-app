@@ -13,20 +13,31 @@ public class OnlineOrderService(
 {
     private const string OnlineLabel = "Online";
 
-    /// <summary>Accepts the order; for a transfer order this is also "Đã nhận tiền" and records the payment in the cashier's shift.</summary>
+    /// <summary>
+    /// Accepts the order; for a transfer order this is also "Đã nhận tiền" and records the payment in the cashier's shift.
+    /// A table request joins the table's open bill instead.
+    /// </summary>
     public async Task Confirm(Guid id, CancellationToken ct)
     {
         var order = await Load(id, ct);
         if (!order.AwaitsCashier) throw new BusinessException(StorefrontErrors.NotAwaitingAction);
+        var created = order.IsTableOrder
+            ? await cafe.AddToTable(order.BranchId, order.TableId!.Value, IntakeLines(order), ct)
+            : await TakeAway(order, ct);
+        order.Confirm(created.OrderId, created.Code, user.FullName, DateTime.UtcNow);
+        await Save(order, ct);
+        await kitchen.OrdersChanged(order.BranchId, ct);
+    }
+
+    private async Task<IntakeResult> TakeAway(OnlineOrder order, CancellationToken ct)
+    {
         var shiftId = order.Payment == OnlineOrderPayment.Transfer
             ? await shifts.CurrentShiftId(ct) ?? throw new BusinessException(StorefrontErrors.ShiftNotOpen)
             : (Guid?)null;
 
         var created = await cafe.TakeAway(order.BranchId, ToIntake(order, shiftId), ct);
         if (shiftId != null && created.Total != order.Total) throw new BusinessException(StorefrontErrors.AmountMismatch);
-        order.Confirm(created.OrderId, created.Code, user.FullName, DateTime.UtcNow);
-        await Save(order, ct);
-        await kitchen.OrdersChanged(order.BranchId, ct);
+        return created;
     }
 
     public async Task Reject(Guid id, RejectOnlineOrderInput input, CancellationToken ct)
@@ -47,10 +58,12 @@ public class OnlineOrderService(
     private static IntakeRequest ToIntake(OnlineOrder order, Guid? paidInShiftId)
     {
         var note = string.Join(" · ", new[] { $"{order.Code}", order.CustomerPhone, order.Note }.Where(s => !string.IsNullOrWhiteSpace(s)));
-        var lines = order.Lines.Select(l => new IntakeLine(l.ProductId, l.Name, l.UnitPrice, l.Quantity, l.Note,
-            l.Toppings.Select(t => new IntakeTopping(t.ProductId, t.Name, t.UnitPrice, t.Quantity)).ToList())).ToList();
-        return new IntakeRequest($"{OnlineLabel} · {order.CustomerName}", note, lines, paidInShiftId, order.Code);
+        return new IntakeRequest($"{OnlineLabel} · {order.CustomerName}", note, IntakeLines(order), paidInShiftId, order.Code);
     }
+
+    private static List<IntakeLine> IntakeLines(OnlineOrder order) =>
+        order.Lines.Select(l => new IntakeLine(l.ProductId, l.Name, l.UnitPrice, l.Quantity, l.Note,
+            l.Toppings.Select(t => new IntakeTopping(t.ProductId, t.Name, t.UnitPrice, t.Quantity)).ToList())).ToList();
 
     private async Task<OnlineOrder> Load(Guid id, CancellationToken ct) =>
         await db.Set<OnlineOrder>().Include(o => o.Lines).ThenInclude(l => l.Toppings).FirstOrDefaultAsync(o => o.Id == id, ct)

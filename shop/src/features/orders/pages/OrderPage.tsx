@@ -1,10 +1,11 @@
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { Money } from '@/components/Money'
 import { QueryState } from '@/components/QueryState'
 import type { ShopOrder } from '@/lib/api/types'
+import { myOrders } from '@/lib/shopState'
 import { useCancelOrder, useOrder } from '../api'
 import { TransferPanel } from '../components/TransferPanel'
-import { STAGE_TEXT, TIMELINE, timelineStep } from '../lib/stage'
+import { TIMELINE, stageText, timelineStep } from '../lib/stage'
 
 /** The customer's order: where it stands (refreshed on its own), how to pay, what they ordered. */
 export function OrderPage() {
@@ -21,24 +22,31 @@ export function OrderPage() {
 }
 
 function OrderDetail({ order, branchId, token }: { order: ShopOrder; branchId: string; token: string }) {
-  const text = STAGE_TEXT[order.stage]
+  const atTable = order.tableName != null
+  const text = stageText(order.stage, atTable)
+  const tableUrl = myOrders.use().find((o) => o.token === token)?.tableUrl
   return (
     <>
       <header>
-        <p className="text-ink-muted tabular-nums">Đơn {order.code}</p>
+        <p className="text-ink-muted tabular-nums">Đơn {order.code}{atTable && ` · ${order.tableName}`}</p>
         <h1 className="font-display text-screen font-semibold" aria-live="polite">{text.title}</h1>
         {text.next && <p className="mt-1">{text.next}</p>}
       </header>
-      <Timeline order={order} />
+      <Timeline order={order} atTable={atTable} />
       {order.transfer && <TransferPanel transfer={order.transfer} />}
       <RejectionNote order={order} />
       <OrderLines order={order} />
       {order.canCancel && <CancelButton branchId={branchId} token={token} />}
+      {tableUrl && (
+        <Link to={tableUrl} className="flex h-12 items-center justify-center rounded-[6px] bg-(--module) font-semibold text-white">
+          Gọi thêm món
+        </Link>
+      )}
     </>
   )
 }
 
-function Timeline({ order }: { order: ShopOrder }) {
+function Timeline({ order, atTable }: { order: ShopOrder; atTable: boolean }) {
   if (order.stage === 'Rejected' || order.stage === 'Cancelled') return null
   const current = timelineStep(order.stage)
   return (
@@ -47,7 +55,7 @@ function Timeline({ order }: { order: ShopOrder }) {
         <li key={stage} className="flex flex-col gap-1">
           <span className={`h-1.5 rounded-full ${i <= current ? 'bg-(--module)' : 'bg-line'}`} />
           <span className={`text-caption ${i === current ? 'font-semibold text-ink' : 'text-ink-muted'}`}>
-            {STAGE_TEXT[stage].title}
+            {stageText(stage, atTable).title}
           </span>
         </li>
       ))}
@@ -85,7 +93,7 @@ function OrderLines({ order }: { order: ShopOrder }) {
         ))}
       </ul>
       <div className="mt-3 flex items-baseline justify-between border-t border-line pt-3">
-        <span>{order.payment === 'Transfer' ? 'Chuyển khoản' : 'Trả tại quầy'}</span>
+        <span>{paymentText(order)}</span>
         <Money value={order.total} className="font-display text-block font-semibold" />
       </div>
     </section>
@@ -103,4 +111,9 @@ function CancelButton({ branchId, token }: { branchId: string; token: string }) 
       {cancel.error && <p role="alert" className="text-stop">{cancel.error.message}</p>}
     </div>
   )
+}
+
+function paymentText(order: ShopOrder) {
+  if (order.tableName) return 'Thanh toán tại quầy khi ra về'
+  return order.payment === 'Transfer' ? 'Chuyển khoản' : 'Trả tại quầy'
 }

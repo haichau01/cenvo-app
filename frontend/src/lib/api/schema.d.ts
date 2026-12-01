@@ -2614,6 +2614,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cafe/tables/qr-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Cafe.Application.Setup.TableQrDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cafe/tables/{id}/rotate-qr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Cafe.Application.Setup.TableQrDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cafe/menu": {
         parameters: {
             query?: never;
@@ -3837,6 +3909,86 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlaceCafeOrderInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlacedOrderDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/branches/{branchId}/tables/{qrToken}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    branchId: string;
+                    qrToken: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.TableInfoDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/branches/{branchId}/tables/{qrToken}/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    branchId: string;
+                    qrToken: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlaceTableOrderInput"];
                 };
             };
             responses: {
@@ -9940,6 +10092,15 @@ export interface components {
             /** Format: int32 */
             sortOrder: number;
         };
+        "Cenvo.Modules.Cafe.Application.Setup.TableQrDto": {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            branchId: string;
+            areaName: string;
+            name: string;
+            qrToken: string;
+        };
         "Cenvo.Modules.Cafe.Application.Shifts.CloseShiftInput": {
             /** Format: double */
             countedCash: number;
@@ -12428,7 +12589,9 @@ export interface components {
             stage: components["schemas"]["Cenvo.Modules.Storefront.Domain.OrderStage"];
             payment: components["schemas"]["Cenvo.Modules.Storefront.Domain.OnlineOrderPayment"];
             customerName: string;
-            customerPhone: string;
+            customerPhone?: string | null;
+            channel: components["schemas"]["Cenvo.Modules.Storefront.Domain.OnlineOrderChannel"];
+            tableName?: string | null;
             note?: string | null;
             /** Format: double */
             total: number;
@@ -12474,6 +12637,12 @@ export interface components {
             note?: string | null;
             toppings?: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlaceToppingInput"][] | null;
         };
+        "Cenvo.Modules.Storefront.Application.Orders.PlaceTableOrderInput": {
+            /** Format: uuid */
+            clientRequestId: string;
+            customerName?: string | null;
+            lines: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlaceLineInput"][];
+        };
         "Cenvo.Modules.Storefront.Application.Orders.PlaceToppingInput": {
             /** Format: uuid */
             productId: string;
@@ -12494,6 +12663,7 @@ export interface components {
             /** Format: date-time */
             placedAt: string;
             customerName: string;
+            tableName?: string | null;
             payment: components["schemas"]["Cenvo.Modules.Storefront.Domain.OnlineOrderPayment"];
             /** Format: double */
             total: number;
@@ -12503,6 +12673,9 @@ export interface components {
             refunded: boolean;
             transfer?: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.TransferDto"];
             canCancel: boolean;
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.TableInfoDto": {
+            tableName: string;
         };
         "Cenvo.Modules.Storefront.Application.Orders.TransferDto": {
             bankName: string;
@@ -12547,6 +12720,8 @@ export interface components {
             warrantyMonths: number;
             stock: components["schemas"]["Cenvo.Modules.Storefront.Domain.ShopStock"];
         };
+        /** @enum {string} */
+        "Cenvo.Modules.Storefront.Domain.OnlineOrderChannel": "Pickup" | "Table";
         /** @enum {string} */
         "Cenvo.Modules.Storefront.Domain.OnlineOrderPayment": "Transfer" | "AtCounter";
         /** @enum {string} */

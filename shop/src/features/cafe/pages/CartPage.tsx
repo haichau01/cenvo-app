@@ -4,11 +4,11 @@ import { Link, useNavigate } from 'react-router'
 import { useCurrentBranch } from '@/features/branches/api'
 import { Field } from '@/components/Field'
 import { Money } from '@/components/Money'
-import { Stepper } from '@/components/Stepper'
 import type { OnlinePayment, ShopBranch } from '@/lib/api/types'
-import { MAX_LINE_QUANTITY, cartEstimate, lineAmount, toOrderLines, type CartLine } from '@/lib/cart'
+import { cartEstimate, toOrderLines, type CartLine } from '@/lib/cart'
 import { cafeCart, customerInfo, rememberOrder, useCafeCart } from '@/lib/shopState'
 import { useCheckoutOptions, usePlaceCafeOrder } from '../api'
+import { CartLines } from '../components/CartLines'
 import { PaymentChoice } from '../components/PaymentChoice'
 
 /** Review the cart, say who you are and how you pay, then place the order. */
@@ -27,7 +27,7 @@ export function CartPage() {
         ? <EmptyCart />
         : (
           <>
-            <CartLines branchId={branch.id} lines={lines} />
+            <CartLines cartKey={branch.id} lines={lines} />
             <CheckoutForm branch={branch} lines={lines} />
           </>
         )}
@@ -44,30 +44,6 @@ function EmptyCart() {
   )
 }
 
-function CartLines({ branchId, lines }: { branchId: string; lines: CartLine[] }) {
-  return (
-    <ul className="divide-y divide-line rounded-[10px] bg-surface px-4">
-      {lines.map((line, index) => {
-        const extras = [...line.toppings.map((t) => t.name), line.note.trim()].filter(Boolean).join(' · ')
-        return (
-          <li key={index} className="flex flex-col gap-2 py-3">
-            <div className="flex justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-medium">{line.name}</p>
-                {extras && <p className="text-caption text-ink-muted">{extras}</p>}
-              </div>
-              <Money value={lineAmount(line)} className="font-medium" />
-            </div>
-            <div className="self-start">
-              <Stepper value={line.quantity} min={0} max={MAX_LINE_QUANTITY} label={`Số ly ${line.name}`}
-                onChange={(quantity) => cafeCart.setQuantity(branchId, index, quantity)} />
-            </div>
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
 
 function CheckoutForm({ branch, lines }: { branch: ShopBranch; lines: CartLine[] }) {
   const saved = customerInfo.read()

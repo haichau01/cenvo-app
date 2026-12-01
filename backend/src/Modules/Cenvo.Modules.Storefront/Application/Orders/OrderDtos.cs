@@ -10,6 +10,12 @@ public record PlaceLineInput(Guid ProductId, int Quantity, string? Note, PlaceTo
 public record PlaceCafeOrderInput(
     Guid ClientRequestId, string CustomerName, string Phone, string? Note, OnlineOrderPayment Payment, PlaceLineInput[] Lines);
 
+/// <param name="CustomerName">Optional: blank shows as "Khách" + the table name to the cashier.</param>
+public record PlaceTableOrderInput(Guid ClientRequestId, string? CustomerName, PlaceLineInput[] Lines);
+
+/// <summary>The table a guest scanned; nothing about its bill.</summary>
+public record TableInfoDto(string TableName);
+
 public record PlacedOrderDto(string Code, string TrackingToken);
 
 public record OrderToppingDto(string Name, int Quantity);
@@ -24,6 +30,8 @@ public record ShopOrderDto
     public required OrderStage Stage { get; init; }
     public required DateTime PlacedAt { get; init; }
     public required string CustomerName { get; init; }
+    /// <summary>Set for an order sent from a table QR (served at the table, paid at the counter with the bill).</summary>
+    public string? TableName { get; init; }
     public required OnlineOrderPayment Payment { get; init; }
     public required decimal Total { get; init; }
     public required OrderLineDto[] Lines { get; init; }
@@ -46,7 +54,9 @@ public record OnlineOrderDto
     public required OrderStage Stage { get; init; }
     public required OnlineOrderPayment Payment { get; init; }
     public required string CustomerName { get; init; }
-    public required string CustomerPhone { get; init; }
+    public string? CustomerPhone { get; init; }
+    public required OnlineOrderChannel Channel { get; init; }
+    public string? TableName { get; init; }
     public string? Note { get; init; }
     public required decimal Total { get; init; }
     public required DateTime PlacedAt { get; init; }

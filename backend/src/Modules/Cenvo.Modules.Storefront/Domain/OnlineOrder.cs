@@ -18,6 +18,8 @@ public class OnlineOrder : BaseEntity, IBranchScoped
     public const int MaxToppingQuantity = 3;
     public const int MaxNoteLength = 200;
     public const int MaxNameLength = 60;
+    /// <summary>Shown as who turned an order down when nobody did by hand.</summary>
+    private const string SystemName = "Hệ thống";
 
     public Guid BranchId { get; set; }
     public string Code { get; private set; } = "";
@@ -25,8 +27,13 @@ public class OnlineOrder : BaseEntity, IBranchScoped
     public string TrackingToken { get; private set; } = "";
     /// <summary>Sent by the customer's browser once per checkout: a double tap returns the first order instead of a second.</summary>
     public Guid ClientRequestId { get; private set; }
+    public OnlineOrderChannel Channel { get; private set; } = OnlineOrderChannel.Pickup;
+    /// <summary>Table orders: the table whose QR was scanned, and its name at that time.</summary>
+    public Guid? TableId { get; private set; }
+    public string? TableName { get; private set; }
     public string CustomerName { get; private set; } = "";
-    public string CustomerPhone { get; private set; } = "";
+    /// <summary>Required for pickup (the shop calls when needed); guests at a table need not give one.</summary>
+    public string? CustomerPhone { get; private set; }
     public string? Note { get; private set; }
     public OnlineOrderPayment Payment { get; private set; }
     public OnlineOrderStatus Status { get; private set; }
@@ -49,11 +56,45 @@ public class OnlineOrder : BaseEntity, IBranchScoped
 
     public bool AwaitsCashier => Status is OnlineOrderStatus.AwaitingTransfer or OnlineOrderStatus.Pending;
 
+    public bool IsTableOrder => Channel == OnlineOrderChannel.Table;
+
+    /// <summary>Ordered ahead for pickup; paid at the counter or by transfer right away.</summary>
     public static OnlineOrder Place(string code, string trackingToken, Guid clientRequestId, string customerName, string phone,
         string? note, OnlineOrderPayment payment, IReadOnlyList<PricedLine> lines, DateTime now)
     {
         var name = customerName.Trim();
         if (name.Length is 0 or > MaxNameLength) throw new BusinessException(StorefrontErrors.NameRequired);
+        var order = New(code, trackingToken, clientRequestId, name, note, lines, now);
+        order.CustomerPhone = phone;
+        order.Payment = payment;
+        order.Status = payment == OnlineOrderPayment.Transfer ? OnlineOrderStatus.AwaitingTransfer : OnlineOrderStatus.Pending;
+        return order;
+    }
+
+    /// <summary>Sent from a table's QR: waits for the cashier, then joins the table's bill, paid at the counter as usual.</summary>
+    public static OnlineOrder PlaceAtTable(string code, string trackingToken, Guid clientRequestId, Guid tableId, string tableName,
+        string? customerName, IReadOnlyList<PricedLine> lines, DateTime now)
+    {
+        var name = string.IsNullOrWhiteSpace(customerName) ? GuestAt(tableName) : customerName.Trim();
+        if (name.Length > MaxNameLength) throw new BusinessException(StorefrontErrors.NameTooLong);
+        var order = New(code, trackingToken, clientRequestId, name, note: null, lines, now);
+        order.Channel = OnlineOrderChannel.Table;
+        order.TableId = tableId;
+        order.TableName = tableName;
+        order.Payment = OnlineOrderPayment.AtCounter;
+        order.Status = OnlineOrderStatus.Pending;
+        return order;
+    }
+
+    private static string GuestAt(string tableName)
+    {
+        var guest = $"Khách {tableName}";
+        return guest.Length > MaxNameLength ? guest[..MaxNameLength] : guest;
+    }
+
+    private static OnlineOrder New(string code, string trackingToken, Guid clientRequestId, string name, string? note,
+        IReadOnlyList<PricedLine> lines, DateTime now)
+    {
         var text = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
         if (text?.Length > MaxNoteLength) throw new BusinessException(StorefrontErrors.NoteTooLong);
         if (lines.Count == 0) throw new BusinessException(StorefrontErrors.EmptyCart);
@@ -61,9 +102,7 @@ public class OnlineOrder : BaseEntity, IBranchScoped
 
         var order = new OnlineOrder
         {
-            Code = code, TrackingToken = trackingToken, ClientRequestId = clientRequestId, CustomerName = name, CustomerPhone = phone,
-            Note = text, Payment = payment, PlacedAt = now,
-            Status = payment == OnlineOrderPayment.Transfer ? OnlineOrderStatus.AwaitingTransfer : OnlineOrderStatus.Pending,
+            Code = code, TrackingToken = trackingToken, ClientRequestId = clientRequestId, CustomerName = name, Note = text, PlacedAt = now,
         };
         foreach (var line in lines) order.Lines.Add(NewLine(order.Id, line));
         order.Total = order.Lines.Sum(l => l.Amount);
@@ -92,6 +131,10 @@ public class OnlineOrder : BaseEntity, IBranchScoped
         RejectedByName = byName;
         RefundDue = Payment == OnlineOrderPayment.Transfer && moneyReceived;
     }
+
+    /// <summary>The table's guests paid (its QR changed) before this request was approved: it must not land on the next bill.</summary>
+    public void TurnDownAfterTablePaid(DateTime now) =>
+        Reject(StorefrontErrors.TablePaidBeforeApproval, moneyReceived: false, SystemName, now);
 
     public void MarkRefunded(string byName, DateTime now)
     {

@@ -11,6 +11,9 @@ export const router = createBrowserRouter([
       { index: true, Component: HomePage },
       { path: '/ca-phe', lazy: async () => ({ Component: (await import('@/features/cafe/pages/CafePage')).CafePage }) },
       { path: '/ca-phe/gio-hang', lazy: async () => ({ Component: (await import('@/features/cafe/pages/CartPage')).CartPage }) },
+      // Opened from the QR on a table (the token changes once the table's guests have paid).
+      { path: '/ca-phe/ban/:branchId/:token', lazy: async () => ({ Component: (await import('@/features/cafe/pages/TablePage')).TablePage }) },
+      { path: '/ca-phe/ban/:branchId/:token/gio-hang', lazy: async () => ({ Component: (await import('@/features/cafe/pages/TableCartPage')).TableCartPage }) },
       { path: '/rua-xe', lazy: async () => ({ Component: (await import('@/features/wash/pages/WashPage')).WashPage }) },
       { path: '/gia-dung', lazy: async () => ({ Component: (await import('@/features/appliances/pages/AppliancesPage')).AppliancesPage }) },
       { path: '/gia-dung/:id', lazy: async () => ({ Component: (await import('@/features/appliances/pages/ProductPage')).ProductPage }) },

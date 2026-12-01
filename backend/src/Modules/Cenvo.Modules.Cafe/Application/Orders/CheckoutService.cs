@@ -22,6 +22,7 @@ public class CheckoutService(
     {
         var order = await db.LoadOrder(orderId, ct);
         order.Cancel(input.Reason, byManager: user.IsManager(), DateTime.UtcNow);
+        await db.RotateQrIfVacated(order.TableId, order.Id, ct);
         return await Save(order, ct);
     }
 

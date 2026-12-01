@@ -29,6 +29,9 @@ public static class CafeEndpoints
         g.MapPost("/tables", (TableInput i, AreaTableService svc, CancellationToken ct) => svc.SaveTable(null, i, ct)).RequireAuthorization(Policies.Managers);
         g.MapPut("/tables/{id:guid}", (Guid id, TableInput i, AreaTableService svc, CancellationToken ct) => svc.SaveTable(id, i, ct)).RequireAuthorization(Policies.Managers);
         g.MapDelete("/tables/{id:guid}", (Guid id, AreaTableService svc, CancellationToken ct) => svc.DeleteTable(id, ct)).RequireAuthorization(Policies.Managers);
+        g.MapGet("/tables/qr-codes", (AreaTableService svc, CancellationToken ct) => svc.QrCodes(ct)).RequireAuthorization(Policies.Managers);
+        g.MapPost("/tables/{id:guid}/rotate-qr", (Guid id, AreaTableService svc, CancellationToken ct) => svc.RotateQr(id, ct))
+            .RequireAuthorization(Policies.Managers);
 
         g.MapGet("/menu", (bool? all, MenuQueryService svc, CancellationToken ct) => all == true ? svc.FullMenu(ct) : svc.PosMenu(ct));
         g.MapPut("/menu/{productId:guid}", (Guid productId, MenuSettingsInput i, MenuService svc, CancellationToken ct) =>

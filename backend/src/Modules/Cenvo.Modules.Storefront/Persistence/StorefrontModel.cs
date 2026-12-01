@@ -14,6 +14,9 @@ public class StorefrontModel : IModuleModel
             // Cashier inbox: open orders and today's, newest first; open orders per phone.
             e.HasIndex(x => new { x.BranchId, x.Status, x.PlacedAt });
             e.HasIndex(x => new { x.BranchId, x.CustomerPhone, x.Status });
+            // Requests waiting per table (limit, and turning them down when the table's QR changes).
+            e.HasIndex(x => new { x.BranchId, x.TableId, x.Status });
+            e.Property(x => x.TableName).HasMaxLength(100);
             e.Property(x => x.Code).HasMaxLength(30);
             e.Property(x => x.TrackingToken).HasMaxLength(32);
             e.Property(x => x.CustomerName).HasMaxLength(OnlineOrder.MaxNameLength);

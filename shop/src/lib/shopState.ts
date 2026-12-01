@@ -7,27 +7,30 @@ interface CafeCart {
   requestId: string
 }
 
-/** Carts per branch: prices and menu differ between branches. */
+/** Carts per branch (prices and menu differ between branches), and one per table QR. */
 const carts = localStore<Record<string, CafeCart>>('cenvo-shop:cafe-cart', {})
 
 const emptyCart = (): CafeCart => ({ lines: [], requestId: crypto.randomUUID() })
 
-export function useCafeCart(branchId: string | undefined): CafeCart {
+export function useCafeCart(cartKey: string | undefined): CafeCart {
   const all = carts.use()
-  return (branchId && all[branchId]) || EMPTY
+  return (cartKey && all[cartKey]) || EMPTY
 }
 const EMPTY: CafeCart = { lines: [], requestId: '' }
 
-function change(branchId: string, edit: (cart: CafeCart) => CafeCart) {
-  carts.update((all) => ({ ...all, [branchId]: edit(all[branchId] ?? emptyCart()) }))
+function change(cartKey: string, edit: (cart: CafeCart) => CafeCart) {
+  carts.update((all) => ({ ...all, [cartKey]: edit(all[cartKey] ?? emptyCart()) }))
 }
 
+/** Cart of the guests at one table (keyed by its QR, so a new QR starts empty). */
+export const tableCartKey = (qrToken: string) => `ban:${qrToken}`
+
 export const cafeCart = {
-  add: (branchId: string, line: CartLine) => change(branchId, (c) => ({ ...c, lines: addLine(c.lines, line) })),
-  setQuantity: (branchId: string, index: number, quantity: number) =>
-    change(branchId, (c) => ({ ...c, lines: setQuantity(c.lines, index, quantity) })),
+  add: (cartKey: string, line: CartLine) => change(cartKey, (c) => ({ ...c, lines: addLine(c.lines, line) })),
+  setQuantity: (cartKey: string, index: number, quantity: number) =>
+    change(cartKey, (c) => ({ ...c, lines: setQuantity(c.lines, index, quantity) })),
   /** After a successful order: a fresh cart with a new request id. */
-  clear: (branchId: string) => change(branchId, emptyCart),
+  clear: (cartKey: string) => change(cartKey, emptyCart),
 }
 
 /** Name and phone from the last order, so returning customers don't type them again. */
@@ -39,6 +42,8 @@ export interface SavedOrder {
   token: string
   code: string
   placedAt: string
+  /** Ordered from a table QR: where to go back to order more. */
+  tableUrl?: string
 }
 
 const MAX_SAVED_ORDERS = 20

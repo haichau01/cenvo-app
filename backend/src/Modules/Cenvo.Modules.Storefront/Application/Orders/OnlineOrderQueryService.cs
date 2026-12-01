@@ -23,7 +23,8 @@ public class OnlineOrderQueryService(AppDbContext db, ICafeOrderIntake cafe)
                 Order = new OnlineOrderDto
                 {
                     Id = o.Id, Code = o.Code, Status = o.Status, Stage = OrderStage.AwaitingConfirmation, Payment = o.Payment,
-                    CustomerName = o.CustomerName, CustomerPhone = o.CustomerPhone, Note = o.Note, Total = o.Total, PlacedAt = o.PlacedAt,
+                    CustomerName = o.CustomerName, CustomerPhone = o.CustomerPhone, Channel = o.Channel, TableName = o.TableName,
+                    Note = o.Note, Total = o.Total, PlacedAt = o.PlacedAt,
                     Lines = o.Lines.AsQueryable().Select(OrderProjections.Line).ToArray(),
                     CafeOrderCode = o.CafeOrderCode, ConfirmedByName = o.ConfirmedByName, RejectReason = o.RejectReason,
                     RefundDue = o.RefundDue, RefundedAt = o.RefundedAt, RefundedByName = o.RefundedByName,

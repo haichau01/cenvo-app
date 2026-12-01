@@ -11,6 +11,9 @@ public record IntakeRequest(string CustomerLabel, string? Note, IReadOnlyList<In
 
 public record IntakeResult(Guid OrderId, string Code, decimal Total);
 
+/// <summary>The table a QR belongs to (current branch only).</summary>
+public record TableRef(Guid TableId, string Name);
+
 /// <summary>Where a café order stands, as a customer would ask: still being made, ready to collect, collected.</summary>
 public enum CafeOrderProgress { Preparing = 1, Ready = 2, Collected = 3, Cancelled = 4 }
 
@@ -22,6 +25,12 @@ public enum CafeOrderProgress { Preparing = 1, Ready = 2, Collected = 3, Cancell
 public interface ICafeOrderIntake
 {
     Task<IntakeResult> TakeAway(Guid branchId, IntakeRequest request, CancellationToken ct);
+
+    /// <summary>Adds approved table-QR items to the table's open bill (opening one if needed) and sends just those to the kitchen.</summary>
+    Task<IntakeResult> AddToTable(Guid branchId, Guid tableId, IReadOnlyList<IntakeLine> lines, CancellationToken ct);
+
+    /// <summary>The table whose current QR secret this is; null for an unknown or replaced QR.</summary>
+    Task<TableRef?> TableByQr(string qrToken, CancellationToken ct);
 
     Task<Dictionary<Guid, CafeOrderProgress>> Progress(IReadOnlyCollection<Guid> orderIds, CancellationToken ct);
 }
