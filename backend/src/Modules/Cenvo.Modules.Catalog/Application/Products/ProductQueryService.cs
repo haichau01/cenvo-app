@@ -29,6 +29,8 @@ public class ProductQueryService(AppDbContext db)
                 WarrantyMonths = x.Product.WarrantyMonths,
                 IsActive = x.Product.IsActive,
                 ImageUrl = x.Product.ImageUrl,
+                ShowOnline = x.Product.ShowOnline,
+                Description = x.Product.Description,
                 Units = x.Product.Units.Select(u => new ProductUnitDto(u.UnitId, u.Unit!.Name, u.Factor)).ToArray(),
             })
             .ToListAsync(ct);

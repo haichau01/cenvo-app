@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using Cenvo.Modules.CarWash.Contracts;
 
 namespace Cenvo.Api.Storage;
 

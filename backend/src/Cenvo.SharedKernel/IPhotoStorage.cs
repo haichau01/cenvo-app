@@ -1,6 +1,6 @@
-namespace Cenvo.Modules.CarWash.Contracts;
+namespace Cenvo.SharedKernel;
 
-/// <summary>Where vehicle condition photos are kept (the Api implements it — local disk today, object storage later).</summary>
+/// <summary>Where uploaded images are kept: vehicle condition photos, product images (the Api implements it — local disk today, object storage later).</summary>
 public interface IPhotoStorage
 {
     /// <returns>An opaque storage key to keep on the photo record.</returns>

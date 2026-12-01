@@ -43,6 +43,7 @@ foreach (var module in new[] { typeof(OrganizationModel), typeof(CatalogModel), 
              typeof(Cenvo.Modules.Storefront.Application.Branches.ShopBranchQueryService) })
     builder.Services.AddModule(module.Assembly);
 builder.Services.AddScoped<IKitchenNotifier, KitchenNotifier>();
+builder.Services.AddScoped<Cenvo.Modules.Storefront.Contracts.IOnlineOrderNotifier, OnlineOrderNotifier>();
 builder.Services.AddScoped<IWashNotifier, WashNotifier>();
 builder.Services.Configure<PhotoStorageOptions>(builder.Configuration.GetSection("Storage:Photos"));
 builder.Services.AddSingleton<IPhotoStorage, LocalPhotoStorage>();
@@ -80,7 +81,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
     };
 });
 builder.Services.AddAuthorization(o => o.AddCenvoPolicies());
-builder.Services.AddCenvoRateLimits(builder.Configuration.GetValue<int?>("RateLimits:CredentialAttemptsPerMinute"));
+builder.Services.AddCenvoRateLimits(builder.Configuration.GetValue<int?>("RateLimits:CredentialAttemptsPerMinute"),
+    builder.Configuration.GetValue<int?>("RateLimits:ShopOrdersPerMinute"));
 
 // ---------- Web ----------
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -137,6 +139,7 @@ app.MapEquipmentEndpoints();
 app.MapRetailEndpoints();
 app.MapReportsEndpoints();
 app.MapShopEndpoints();
+app.MapOnlineOrderEndpoints();
 app.MapHub<KitchenHub>("/hubs/kitchen");
 app.MapHub<WashHub>("/hubs/carwash");
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));

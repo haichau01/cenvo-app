@@ -12,16 +12,26 @@ const NETWORK_ERROR = 'Không kết nối được. Kiểm tra mạng rồi th�
 const TOO_MANY = 'Bạn thao tác hơi nhanh. Đợi một phút rồi thử lại.'
 const SERVER_ERROR = 'Hệ thống đang bận. Thử lại sau ít phút.'
 
+interface RequestOptions {
+  method?: 'GET' | 'POST'
+  body?: unknown
+}
+
 /** Calls the public shop API (`/api/shop/...`). Customers are anonymous: no token is sent. */
-export async function shopFetch<T>(path: `/${string}`): Promise<T> {
+export async function shopFetch<T>(path: `/${string}`, { method = 'GET', body }: RequestOptions = {}): Promise<T> {
   let response: Response
   try {
-    response = await fetch(`/api/shop${path}`, { headers: { Accept: 'application/json' } })
+    response = await fetch(`/api/shop${path}`, {
+      method,
+      headers: { Accept: 'application/json', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
   } catch {
     throw new ApiError(0, NETWORK_ERROR)
   }
-  if (response.ok) return (await response.json()) as T
-  throw new ApiError(response.status, await errorMessage(response))
+  if (!response.ok) throw new ApiError(response.status, await errorMessage(response))
+  const text = await response.text()
+  return (text ? JSON.parse(text) : undefined) as T
 }
 
 async function errorMessage(response: Response): Promise<string> {

@@ -19,6 +19,33 @@ public class AppSettings : BaseEntity
     /// <summary>Bumped on every logo change; part of the logo URL so browsers can cache it forever.</summary>
     public int LogoVersion { get; private set; }
 
+    /// <summary>The chain's one receiving account for VietQR transfers (null = online transfer not offered).</summary>
+    public string? BankBin { get; private set; }
+    public string? BankAccountNumber { get; private set; }
+    /// <summary>Account holder as the bank prints it (upper case, no accents), shown to customers before they pay.</summary>
+    public string? BankAccountName { get; private set; }
+
+    public const int MaxBankAccountNameLength = 50;
+
+    public void SetBankAccount(string bin, string accountNumber, string accountName)
+    {
+        if (VietnamBanks.Find(bin) == null) throw new BusinessException(OrganizationErrors.UnknownBank);
+        var number = accountNumber.Replace(" ", "");
+        if (number.Length is < 6 or > 19 || !number.All(char.IsAsciiDigit)) throw new BusinessException(OrganizationErrors.InvalidAccountNumber);
+        var name = accountName.Trim().ToUpperInvariant();
+        if (name.Length is 0 or > MaxBankAccountNameLength) throw new BusinessException(OrganizationErrors.InvalidAccountName);
+        BankBin = bin;
+        BankAccountNumber = number;
+        BankAccountName = name;
+    }
+
+    public void RemoveBankAccount()
+    {
+        BankBin = null;
+        BankAccountNumber = null;
+        BankAccountName = null;
+    }
+
     public void Rename(string appName)
     {
         var name = appName.Trim();

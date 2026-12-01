@@ -37,6 +37,8 @@ export type StockCardDto = Schemas['Cenvo.Modules.Inventory.Application.Stock.St
 export type WarehouseDto = Schemas['Cenvo.Modules.Inventory.Application.Warehouses.WarehouseDto']
 export type SupplierDto = Schemas['Cenvo.Modules.Inventory.Application.Suppliers.SupplierDto']
 export type ProductDto = Schemas['Cenvo.Modules.Catalog.Application.Products.ProductDto']
+export type OnlineListingInput = Schemas['Cenvo.Modules.Catalog.Application.Products.OnlineListingInput']
+export type ProductImage = Schemas['Cenvo.Modules.Catalog.Application.Products.ProductImageDto']
 
 // Reports
 export type SalesSummary = Schemas['Cenvo.Modules.Cafe.Application.Reports.SalesSummary']
@@ -211,3 +213,12 @@ export type InventoryReport = Schemas[`${Reports}.Insights.InventoryReport`]
 export type RetailReport = Schemas[`${Reports}.Insights.RetailReport`]
 export type StaffReport = Schemas[`${Reports}.Insights.StaffReport`]
 export type EquipmentReport = Schemas[`${Reports}.Insights.EquipmentReport`]
+
+// Online orders (customer shop) and the receiving bank account
+type Storefront = 'Cenvo.Modules.Storefront'
+export type OnlineOrder = Schemas[`${Storefront}.Application.Orders.OnlineOrderDto`]
+export type OnlineOrderLine = Schemas[`${Storefront}.Application.Orders.OrderLineDto`]
+export type OrderStage = Schemas[`${Storefront}.Domain.OrderStage`]
+export type RejectOnlineOrderInput = Schemas[`${Storefront}.Application.Orders.RejectOnlineOrderInput`]
+export type BankAccountSettings = Schemas['Cenvo.Modules.Organization.Application.Settings.BankAccountDto']
+export type BankAccountInput = Schemas['Cenvo.Modules.Organization.Application.Settings.BankAccountInput']

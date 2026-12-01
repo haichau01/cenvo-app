@@ -6,6 +6,7 @@ import { TextField } from '@/components/ui/TextField'
 import { toast } from '@/components/ui/toastStore'
 import type { AppSettings } from '@/lib/api/types'
 import { useAppSettings, useRemoveLogo, useSaveAppSettings, useUploadLogo } from '@/lib/appSettings'
+import { BankAccountForm } from '../components/BankAccountForm'
 
 /** Owner: chain-wide brand (name + logo shown in the header, browser tab and login screen). */
 export function SettingsPage() {
@@ -17,6 +18,7 @@ export function SettingsPage() {
       {settings.isError && <FormError message={settings.error.message} />}
       {settings.data && <AppNameForm key={settings.data.appName} settings={settings.data} />}
       {settings.data && <LogoForm settings={settings.data} />}
+      <BankAccountForm />
     </div>
   )
 }

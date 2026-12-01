@@ -21,6 +21,10 @@ public static class ProductQueries
     public static IQueryable<Product> ActiveOnly(this IQueryable<Product> products) =>
         products.Where(p => p.IsActive);
 
+    /// <summary>On sale and shown on the customer shop.</summary>
+    public static IQueryable<Product> ListedOnline(this IQueryable<Product> products) =>
+        products.Where(p => p.IsActive && p.ShowOnline);
+
     /// <summary>Name or code contains <paramref name="text"/> (case-insensitive). Empty text = no filter.</summary>
     public static IQueryable<Product> Matching(this IQueryable<Product> products, string? text) =>
         string.IsNullOrWhiteSpace(text)

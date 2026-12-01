@@ -8,4 +8,8 @@ public class ShopBranchQueryService(IBranchDirectory branches)
 {
     public async Task<List<ShopBranchDto>> List(CancellationToken ct) =>
         (await branches.Listing(ct)).Select(b => new ShopBranchDto(b.Id, b.Name, b.Address, b.Phone)).ToList();
+
+    /// <summary>The branch exists and still operates (closed branches are soft-deleted).</summary>
+    public async Task<bool> IsOpen(Guid branchId, CancellationToken ct) =>
+        (await branches.Listing(ct)).Any(b => b.Id == branchId);
 }

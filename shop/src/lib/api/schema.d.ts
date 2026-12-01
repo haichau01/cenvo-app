@@ -39,10 +39,384 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/shop/car-wash": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.CarWash.ShopWashPriceListDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/checkout-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.CheckoutOptionsDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/products/{id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/branches/{branchId}/cafe-menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    branchId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Cafe.ShopMenuItemDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/branches/{branchId}/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    categoryId?: string;
+                    q?: string;
+                };
+                header?: never;
+                path: {
+                    branchId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Products.ShopProductDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/branches/{branchId}/products/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    branchId: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Products.ShopProductDetailDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/branches/{branchId}/product-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    branchId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Products.ShopCategoryDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/branches/{branchId}/cafe-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    branchId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlaceCafeOrderInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlacedOrderDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/branches/{branchId}/orders/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    branchId: string;
+                    token: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.ShopOrderDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/branches/{branchId}/orders/{token}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    branchId: string;
+                    token: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @enum {string} */
+        "Cenvo.Modules.CarWash.Domain.VehicleType": "Sedan" | "SevenSeater" | "Pickup" | "Suv";
         "Cenvo.Modules.Storefront.Application.Branches.ShopBranchDto": {
             /** Format: uuid */
             id: string;
@@ -50,6 +424,156 @@ export interface components {
             address?: string | null;
             phone?: string | null;
         };
+        "Cenvo.Modules.Storefront.Application.Cafe.ShopMenuItemDto": {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            description?: string | null;
+            /** Format: double */
+            price: number;
+            imageUrl?: string | null;
+            categoryName?: string | null;
+            isTopping: boolean;
+        };
+        "Cenvo.Modules.Storefront.Application.CarWash.ShopWashPackageDto": {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            serviceName: string;
+            vehicleType?: components["schemas"]["Cenvo.Modules.CarWash.Domain.VehicleType"];
+            /** Format: double */
+            price: number;
+            /** Format: int32 */
+            uses: number;
+            /** Format: int32 */
+            validDays: number;
+        };
+        "Cenvo.Modules.Storefront.Application.CarWash.ShopWashPriceDto": {
+            vehicleType: components["schemas"]["Cenvo.Modules.CarWash.Domain.VehicleType"];
+            /** Format: double */
+            price: number;
+        };
+        "Cenvo.Modules.Storefront.Application.CarWash.ShopWashPriceListDto": {
+            services: components["schemas"]["Cenvo.Modules.Storefront.Application.CarWash.ShopWashServiceDto"][];
+            packages: components["schemas"]["Cenvo.Modules.Storefront.Application.CarWash.ShopWashPackageDto"][];
+        };
+        "Cenvo.Modules.Storefront.Application.CarWash.ShopWashServiceDto": {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: int32 */
+            durationMinutes: number;
+            prices: components["schemas"]["Cenvo.Modules.Storefront.Application.CarWash.ShopWashPriceDto"][];
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.CheckoutOptionsDto": {
+            acceptsTransfer: boolean;
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.OrderLineDto": {
+            name: string;
+            /** Format: int32 */
+            quantity: number;
+            note?: string | null;
+            toppings: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.OrderToppingDto"][];
+            /** Format: double */
+            amount: number;
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.OrderToppingDto": {
+            name: string;
+            /** Format: int32 */
+            quantity: number;
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.PlaceCafeOrderInput": {
+            /** Format: uuid */
+            clientRequestId: string;
+            customerName: string;
+            phone: string;
+            note?: string | null;
+            payment: components["schemas"]["Cenvo.Modules.Storefront.Domain.OnlineOrderPayment"];
+            lines: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlaceLineInput"][];
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.PlaceLineInput": {
+            /** Format: uuid */
+            productId: string;
+            /** Format: int32 */
+            quantity: number;
+            note?: string | null;
+            toppings?: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlaceToppingInput"][] | null;
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.PlaceToppingInput": {
+            /** Format: uuid */
+            productId: string;
+            /** Format: int32 */
+            quantity: number;
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.PlacedOrderDto": {
+            code: string;
+            trackingToken: string;
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.ShopOrderDto": {
+            code: string;
+            stage: components["schemas"]["Cenvo.Modules.Storefront.Domain.OrderStage"];
+            /** Format: date-time */
+            placedAt: string;
+            customerName: string;
+            payment: components["schemas"]["Cenvo.Modules.Storefront.Domain.OnlineOrderPayment"];
+            /** Format: double */
+            total: number;
+            lines: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.OrderLineDto"][];
+            rejectReason?: string | null;
+            refundDue: boolean;
+            refunded: boolean;
+            transfer?: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.TransferDto"];
+            canCancel: boolean;
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.TransferDto": {
+            bankName: string;
+            accountNumber: string;
+            holderName: string;
+            /** Format: double */
+            amount: number;
+            content: string;
+            qrPayload: string;
+        };
+        "Cenvo.Modules.Storefront.Application.Products.ShopCategoryDto": {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        "Cenvo.Modules.Storefront.Application.Products.ShopProductDetailDto": {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: double */
+            price: number;
+            imageUrl?: string | null;
+            /** Format: uuid */
+            categoryId?: string | null;
+            categoryName?: string | null;
+            /** Format: int32 */
+            warrantyMonths: number;
+            stock: components["schemas"]["Cenvo.Modules.Storefront.Domain.ShopStock"];
+            description?: string | null;
+        };
+        "Cenvo.Modules.Storefront.Application.Products.ShopProductDto": {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: double */
+            price: number;
+            imageUrl?: string | null;
+            /** Format: uuid */
+            categoryId?: string | null;
+            categoryName?: string | null;
+            /** Format: int32 */
+            warrantyMonths: number;
+            stock: components["schemas"]["Cenvo.Modules.Storefront.Domain.ShopStock"];
+        };
+        /** @enum {string} */
+        "Cenvo.Modules.Storefront.Domain.OnlineOrderPayment": "Transfer" | "AtCounter";
+        /** @enum {string} */
+        "Cenvo.Modules.Storefront.Domain.OrderStage": "AwaitingTransfer" | "AwaitingConfirmation" | "Preparing" | "Ready" | "Collected" | "Rejected" | "Cancelled";
+        /** @enum {string} */
+        "Cenvo.Modules.Storefront.Domain.ShopStock": "InStock" | "Low" | "OutOfStock";
     };
     responses: never;
     parameters: never;

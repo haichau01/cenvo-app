@@ -14,6 +14,11 @@ public static class ImageFormat
     private static readonly Format Png = new("image/png", ".png");
     private static readonly Format Webp = new("image/webp", ".webp");
 
+    /// <summary>Format of a file this app stored itself (its extension came from <see cref="Detect"/>).</summary>
+    public static Format FromExtension(string extension) =>
+        new[] { Jpeg, Png, Webp }.FirstOrDefault(f => f.Extension.Equals(extension, StringComparison.OrdinalIgnoreCase))
+        ?? throw new ArgumentException($"Unknown image extension '{extension}'.", nameof(extension));
+
     /// <returns>The format, or null when the bytes are not a JPEG, PNG or WebP image.</returns>
     public static Format? Detect(ReadOnlySpan<byte> header)
     {

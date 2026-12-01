@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import {
-  BarChart3, Car, ChevronDown, Coffee, House, Package, Settings, ShoppingBag, Users, Wrench, type LucideIcon,
+  BarChart3, Car, ChevronDown, Coffee, Globe, House, Package, Settings, ShoppingBag, Users, Wrench, type LucideIcon,
 } from 'lucide-react'
 import type { UserIdentity } from '@/lib/api/types'
 import { canCheckout, canManageStock, canWash, isManager, isOwner, worksCafe } from '@/lib/auth/roles'
@@ -38,7 +38,11 @@ const TIERS: NavTier[] = [
   {
     groups: [
       { title: 'Cà phê', icon: Coffee, module: 'cafe', visible: worksCafe,
-        items: [{ to: '/pos', label: 'Bán hàng' }, { to: '/pha-che', label: 'Pha chế' }] },
+        items: [
+          { to: '/pos', label: 'Bán hàng' },
+          { to: '/pha-che', label: 'Pha chế' },
+          { to: '/don-online', label: 'Đơn online', visible: canCheckout },
+        ] },
       { title: 'Rửa xe', icon: Car, module: 'wash', visible: canWash,
         items: [
           { to: '/rua-xe', label: 'Hàng chờ', end: true },
@@ -75,6 +79,7 @@ const TIERS: NavTier[] = [
         ] },
       { title: 'Thiết bị', icon: Wrench, visible: isManager,
         items: [{ to: '/thiet-bi', label: 'Danh sách thiết bị', end: true }, { to: '/thiet-bi/phieu', label: 'Sửa chữa, bảo trì' }] },
+      { title: 'Bán online', icon: Globe, visible: isManager, items: [{ to: '/ban-online', label: 'Món & hàng online' }] },
       { title: 'Báo cáo', icon: BarChart3, visible: isManager, items: [{ to: '/bao-cao', label: 'Báo cáo' }] },
       { title: 'Thiết lập', icon: Settings, visible: isOwner, items: [{ to: '/thiet-lap', label: 'Thiết lập' }] },
     ],

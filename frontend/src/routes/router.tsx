@@ -70,6 +70,7 @@ export const router = createBrowserRouter([
               { path: '/thiet-bi', lazy: async () => ({ Component: (await import('@/features/equipment/pages/AssetsPage')).AssetsPage }) },
               { path: '/thiet-bi/phieu', lazy: async () => ({ Component: (await import('@/features/equipment/pages/WorksPage')).WorksPage }) },
               { path: '/thiet-bi/:id', lazy: async () => ({ Component: (await import('@/features/equipment/pages/AssetPage')).AssetPage }) },
+              { path: '/ban-online', lazy: async () => ({ Component: (await import('@/features/catalog/pages/OnlineListingPage')).OnlineListingPage }) },
             ],
           },
           {
@@ -122,6 +123,12 @@ export const router = createBrowserRouter([
                 loader: prefetchKitchen,
                 lazy: async () => ({ Component: (await import('@/features/cafe/pages/KitchenPage')).KitchenPage }),
               },
+            ],
+          },
+          {
+            element: <RequireRole allow={canCheckout} who="thu ngân và quản lý" />,
+            children: [
+              { path: '/don-online', lazy: async () => ({ Component: (await import('@/features/online-orders/pages/OnlineOrdersPage')).OnlineOrdersPage }) },
             ],
           },
         ],

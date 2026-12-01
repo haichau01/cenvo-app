@@ -29,5 +29,24 @@ public static class CatalogEndpoints
         catalog.MapDelete("/products/{id:guid}", (Guid id, ProductService svc, CancellationToken ct) => svc.Delete(id, ct)).RequireAuthorization(Policies.Storekeepers);
         catalog.MapPut("/products/{id:guid}/branch-price", (Guid id, PriceInput i, ProductService svc, CancellationToken ct) =>
             svc.SetBranchPrice(id, i.Price, ct)).RequireAuthorization(Policies.Managers);
+        MapOnlineListing(catalog);
+    }
+
+    /// <summary>Upload limit for a product image request (image ≤ 1 MB, plus multipart overhead).</summary>
+    private const long ImageRequestLimit = Product.MaxImageBytes + 64 * 1024;
+
+    /// <summary>What the customer shop shows: listing, description, image. The image itself is served by ShopEndpoints.</summary>
+    private static void MapOnlineListing(RouteGroupBuilder catalog)
+    {
+        catalog.MapPut("/products/{id:guid}/online", (Guid id, OnlineListingInput i, ProductOnlineService svc, CancellationToken ct) =>
+            svc.SetListing(id, i, ct)).RequireAuthorization(Policies.Managers);
+        // JWT in the Authorization header (no cookies) → no CSRF risk, so the form needs no antiforgery token.
+        catalog.MapPut("/products/{id:guid}/image", (Guid id, IFormFile file, ProductImageService svc, CancellationToken ct) =>
+                svc.Upload(id, file.OpenReadStream(), file.Length, ct))
+            .RequireAuthorization(Policies.Managers)
+            .DisableAntiforgery()
+            .WithMetadata(new Microsoft.AspNetCore.Mvc.RequestSizeLimitAttribute(ImageRequestLimit));
+        catalog.MapDelete("/products/{id:guid}/image", (Guid id, ProductImageService svc, CancellationToken ct) => svc.Remove(id, ct))
+            .RequireAuthorization(Policies.Managers);
     }
 }
