@@ -63,6 +63,21 @@ public class CafeOrder : BaseEntity, IBranchScoped
         Recalculate();
     }
 
+    /// <summary>
+    /// An item a guest ordered by the table QR and the cashier approved: always its own line, sent to the kitchen at
+    /// once. Never merged, so items the cashier has not sent yet stay untouched.
+    /// </summary>
+    public void AddApprovedGuestLine(MenuPrice item, decimal quantity, IReadOnlyList<CafeOrderLineTopping> toppings, string? note,
+        DateTime now)
+    {
+        EnsureOpen();
+        EnsurePositive(quantity);
+        var line = CafeOrderLine.Create(Id, item, quantity, toppings, note, NextSortOrder());
+        line.SendToKitchen(now);
+        Lines.Add(line);
+        Recalculate();
+    }
+
     public void UpdateLine(Guid lineId, decimal quantity, string? note)
     {
         EnsureOpen();

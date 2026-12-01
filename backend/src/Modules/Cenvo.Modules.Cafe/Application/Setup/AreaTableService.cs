@@ -63,6 +63,27 @@ public class AreaTableService(AppDbContext db)
         return table.Id;
     }
 
+    /// <summary>Every table with the secret for its QR, for printing (managers only).</summary>
+    public async Task<List<TableQrDto>> QrCodes(CancellationToken ct)
+    {
+        var areaNames = await db.Set<Area>().AsNoTracking().ToDictionaryAsync(a => a.Id, a => a.Name, ct);
+        var tables = await db.Set<DiningTable>().AsNoTracking()
+            .OrderBy(t => t.SortOrder).ThenBy(t => t.Name)
+            .Select(t => new { t.Id, t.BranchId, t.AreaId, t.Name, t.QrToken })
+            .ToListAsync(ct);
+        return tables.Select(t => new TableQrDto(t.Id, t.BranchId, areaNames.GetValueOrDefault(t.AreaId, ""), t.Name, t.QrToken)).ToList();
+    }
+
+    /// <summary>Replaces a table's QR (e.g. a photo of it went round): the printed one must be swapped.</summary>
+    public async Task<TableQrDto> RotateQr(Guid id, CancellationToken ct)
+    {
+        var table = await db.Set<DiningTable>().FindAsync([id], ct) ?? throw new NotFoundException("bàn", id);
+        table.RotateQr();
+        await db.SaveChangesAsync(ct);
+        var areaName = await db.Set<Area>().Where(a => a.Id == table.AreaId).Select(a => a.Name).FirstOrDefaultAsync(ct) ?? "";
+        return new TableQrDto(table.Id, table.BranchId, areaName, table.Name, table.QrToken);
+    }
+
     public async Task DeleteTable(Guid id, CancellationToken ct)
     {
         if (await db.Set<CafeOrder>().AnyAsync(o => o.TableId == id && o.Status == OrderStatus.Open, ct))

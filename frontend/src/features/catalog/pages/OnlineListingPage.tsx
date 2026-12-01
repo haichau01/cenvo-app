@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router'
 import { EmptyState } from '@/components/cenvo/EmptyState'
 import { Money } from '@/components/cenvo/Money'
 import { PageHeader } from '@/components/cenvo/PageHeader'
@@ -22,6 +23,7 @@ export function OnlineListingPage() {
   const [kind, setKind] = useState<OnlineKind>('FinishedGood')
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState<ProductDto | null>(null)
+  const navigate = useNavigate()
   const products = useOnlineProducts(kind)
   const active = (products.data ?? []).filter((p) => p.isActive)
   const rows = query.trim() ? searchBy(active, query, (p) => [p.name, p.code], MAX_ROWS) : active
@@ -29,7 +31,8 @@ export function OnlineListingPage() {
   return (
     <>
       <PageHeader title="Bán online"
-        description="Món và hàng hiện trên trang khách. Giá lấy theo giá bán của chi nhánh khách chọn." />
+        description="Món và hàng hiện trên trang khách. Giá lấy theo giá bán của chi nhánh khách chọn."
+        actions={<Button variant="secondary" onClick={() => navigate('/in/ma-qr-ban')}>In mã QR gọi món tại bàn</Button>} />
       <div role="tablist" aria-label="Loại hàng" className="mb-4 flex gap-1 border-b border-line">
         {TABS.map((tab) => (
           <button key={tab.kind} type="button" role="tab" aria-selected={tab.kind === kind} onClick={() => setKind(tab.kind)}

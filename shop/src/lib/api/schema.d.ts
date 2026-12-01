@@ -337,6 +337,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/shop/branches/{branchId}/tables/{qrToken}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    branchId: string;
+                    qrToken: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.TableInfoDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shop/branches/{branchId}/tables/{qrToken}/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    branchId: string;
+                    qrToken: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlaceTableOrderInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlacedOrderDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/shop/branches/{branchId}/orders/{token}": {
         parameters: {
             query?: never;
@@ -499,6 +579,12 @@ export interface components {
             note?: string | null;
             toppings?: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlaceToppingInput"][] | null;
         };
+        "Cenvo.Modules.Storefront.Application.Orders.PlaceTableOrderInput": {
+            /** Format: uuid */
+            clientRequestId: string;
+            customerName?: string | null;
+            lines: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.PlaceLineInput"][];
+        };
         "Cenvo.Modules.Storefront.Application.Orders.PlaceToppingInput": {
             /** Format: uuid */
             productId: string;
@@ -515,6 +601,7 @@ export interface components {
             /** Format: date-time */
             placedAt: string;
             customerName: string;
+            tableName?: string | null;
             payment: components["schemas"]["Cenvo.Modules.Storefront.Domain.OnlineOrderPayment"];
             /** Format: double */
             total: number;
@@ -524,6 +611,9 @@ export interface components {
             refunded: boolean;
             transfer?: components["schemas"]["Cenvo.Modules.Storefront.Application.Orders.TransferDto"];
             canCancel: boolean;
+        };
+        "Cenvo.Modules.Storefront.Application.Orders.TableInfoDto": {
+            tableName: string;
         };
         "Cenvo.Modules.Storefront.Application.Orders.TransferDto": {
             bankName: string;

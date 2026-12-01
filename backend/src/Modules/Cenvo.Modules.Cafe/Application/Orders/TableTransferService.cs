@@ -10,10 +10,13 @@ public class TableTransferService(
     public async Task<OrderDto> Move(Guid orderId, MoveLinesInput input, CancellationToken ct)
     {
         var source = await db.LoadOrder(orderId, ct);
+        var fromTableId = source.TableId;
         var target = await ResolveTarget(source, input, ct);
 
         if (target == null) source.MoveToTable(input.ToTableId!.Value); // whole order to an empty table
         else source.MoveLinesTo(target, input.LineIds, DateTime.UtcNow);
+        if (source.TableId != fromTableId || source.Status != OrderStatus.Open)
+            await db.RotateQrIfVacated(fromTableId, source.Id, ct); // the guests left that table
 
         await db.SaveChangesAsync(ct);
         await notifier.OrdersChanged(source.BranchId, ct);

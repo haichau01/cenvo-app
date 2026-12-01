@@ -19,5 +19,10 @@ public static class StorefrontErrors
     public const string CannotCancel = "Quán đã nhận hoặc đang chờ xác nhận tiền cho đơn này. Gọi quán nếu muốn hủy.";
     public const string NoRefundDue = "Đơn này không có khoản cần hoàn tiền.";
     public const string ShiftNotOpen = "Mở ca thu ngân trước khi nhận tiền chuyển khoản.";
+    public const string NameTooLong = "Tên tối đa 60 ký tự.";
+    public const string TooManyTableRequests = "Bàn này đang có 5 lượt gọi món chờ quán duyệt. Đợi nhân viên duyệt rồi gọi thêm.";
+    public const string TableQrExpired = "Mã QR của bàn đã đổi. Quét mã đang đặt trên bàn hoặc gọi nhân viên.";
+    /// <summary>Reject reason shown to the guest (not an error).</summary>
+    public const string TablePaidBeforeApproval = "Bàn đã thanh toán trước khi quán duyệt món này. Quét lại mã QR trên bàn nếu muốn gọi thêm.";
     public const string AmountMismatch = "Tổng tiền đơn quán tạo không khớp số khách đã trả. Báo quản lý kiểm tra giá món.";
 }

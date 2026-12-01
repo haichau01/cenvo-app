@@ -1,6 +1,9 @@
 namespace Cenvo.Modules.Cafe.Application.Orders;
 
-/// <summary>Café side of online ordering: turns an accepted online order into a take-away order. Does not save.</summary>
+/// <summary>
+/// Café side of online ordering: turns an accepted online order into a take-away order, or adds approved table-QR
+/// items to the table's bill. Does not save.
+/// </summary>
 public class CafeOrderIntakeService(AppDbContext db, IDocumentNumberGenerator numbers, ICurrentUser user) : ICafeOrderIntake
 {
     public async Task<IntakeResult> TakeAway(Guid branchId, IntakeRequest request, CancellationToken ct)
@@ -11,11 +14,8 @@ public class CafeOrderIntakeService(AppDbContext db, IDocumentNumberGenerator nu
         order.UpdateInfo(request.CustomerLabel, request.Note);
         foreach (var line in request.Lines)
         {
-            // Prices come from the online order: the customer pays what they were shown, even if the menu changed since.
-            var toppings = line.Toppings
-                .Select(t => CafeOrderLineTopping.From(new MenuPrice(t.ProductId, t.Name, t.UnitPrice), t.Quantity))
-                .ToList();
-            order.AddLine(new MenuPrice(line.ProductId, line.Name, line.UnitPrice), line.Quantity, toppings, line.Note);
+            var (item, toppings) = AtAgreedPrices(line);
+            order.AddLine(item, line.Quantity, toppings, line.Note);
         }
         order.SendToKitchen(now);
         if (request.PaidInShiftId is { } shiftId)
@@ -24,6 +24,36 @@ public class CafeOrderIntakeService(AppDbContext db, IDocumentNumberGenerator nu
         db.Add(order);
         return new IntakeResult(order.Id, order.Code, order.Total);
     }
+
+    public async Task<IntakeResult> AddToTable(Guid branchId, Guid tableId, IReadOnlyList<IntakeLine> lines, CancellationToken ct)
+    {
+        var now = DateTime.UtcNow;
+        var order = await db.FindOpenOrderAtTable(tableId, ct);
+        if (order == null)
+        {
+            await db.EnsureTableExists(tableId, ct);
+            var code = await numbers.Next(branchId, CafeOrder.CodePrefix, now, ct);
+            order = CafeOrder.Open(branchId, code, OrderType.DineIn, tableId, customerName: null);
+            db.Add(order);
+        }
+        foreach (var line in lines)
+        {
+            var (item, toppings) = AtAgreedPrices(line);
+            order.AddApprovedGuestLine(item, line.Quantity, toppings, line.Note, now);
+        }
+        return new IntakeResult(order.Id, order.Code, order.Total);
+    }
+
+    public Task<TableRef?> TableByQr(string qrToken, CancellationToken ct) =>
+        db.Set<DiningTable>().AsNoTracking()
+            .Where(t => t.QrToken == qrToken)
+            .Select(t => new TableRef(t.Id, t.Name))
+            .FirstOrDefaultAsync(ct);
+
+    /// <summary>Prices come from the online order: the customer pays what they were shown, even if the menu changed since.</summary>
+    private static (MenuPrice Item, List<CafeOrderLineTopping> Toppings) AtAgreedPrices(IntakeLine line) =>
+        (new MenuPrice(line.ProductId, line.Name, line.UnitPrice),
+         line.Toppings.Select(t => CafeOrderLineTopping.From(new MenuPrice(t.ProductId, t.Name, t.UnitPrice), t.Quantity)).ToList());
 
     public async Task<Dictionary<Guid, CafeOrderProgress>> Progress(IReadOnlyCollection<Guid> orderIds, CancellationToken ct)
     {

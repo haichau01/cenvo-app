@@ -692,6 +692,12 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("name");
 
+                    b.Property<string>("QrToken")
+                        .IsRequired()
+                        .HasMaxLength(22)
+                        .HasColumnType("character varying(22)")
+                        .HasColumnName("qr_token");
+
                     b.Property<int>("Seats")
                         .HasColumnType("integer")
                         .HasColumnName("seats");
@@ -716,6 +722,10 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("BranchId")
                         .HasDatabaseName("ix_dining_table_branch_id");
+
+                    b.HasIndex("QrToken")
+                        .IsUnique()
+                        .HasDatabaseName("ix_dining_table_qr_token");
 
                     b.ToTable("dining_table", (string)null);
                 });
@@ -5501,6 +5511,10 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("cancelled_at");
 
+                    b.Property<int>("Channel")
+                        .HasColumnType("integer")
+                        .HasColumnName("channel");
+
                     b.Property<Guid>("ClientRequestId")
                         .HasColumnType("uuid")
                         .HasColumnName("client_request_id");
@@ -5535,7 +5549,6 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                         .HasColumnName("customer_name");
 
                     b.Property<string>("CustomerPhone")
-                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("customer_phone");
@@ -5584,6 +5597,15 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("status");
 
+                    b.Property<Guid?>("TableId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("table_id");
+
+                    b.Property<string>("TableName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("table_name");
+
                     b.Property<decimal>("Total")
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)")
@@ -5629,6 +5651,9 @@ namespace Cenvo.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("BranchId", "Status", "PlacedAt")
                         .HasDatabaseName("ix_online_order_branch_id_status_placed_at");
+
+                    b.HasIndex("BranchId", "TableId", "Status")
+                        .HasDatabaseName("ix_online_order_branch_id_table_id_status");
 
                     b.ToTable("online_order", (string)null);
                 });

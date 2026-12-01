@@ -8,6 +8,8 @@ public class CafeModel : IModuleModel
         mb.Entity<DiningTable>(e =>
         {
             e.HasIndex(x => x.BranchId);
+            e.HasIndex(x => x.QrToken).IsUnique();
+            e.Property(x => x.QrToken).HasMaxLength(SecureToken.Length);
             e.HasOne<Area>().WithMany().HasForeignKey(x => x.AreaId);
         });
         mb.Entity<CafeItem>(e =>

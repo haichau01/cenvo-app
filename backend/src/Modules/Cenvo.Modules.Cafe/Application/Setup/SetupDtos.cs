@@ -8,6 +8,8 @@ public record RecipeInput(Guid IngredientProductId, Guid? UnitId, decimal Quanti
 public record TableDto(Guid Id, Guid AreaId, string Name, int Seats, int SortOrder, Guid? OpenOrderId,
     string? OpenOrderCode, decimal? OpenOrderTotal, DateTime? OpenedAt);
 public record AreaDto(Guid Id, string Name, int SortOrder, List<TableDto> Tables);
+/// <param name="QrToken">Goes into the table's QR link on the shop; replaced after the guests pay.</param>
+public record TableQrDto(Guid Id, Guid BranchId, string AreaName, string Name, string QrToken);
 
 /// <remarks>Init properties (not a positional record): it is built inside EF projections, where C# forbids named arguments.</remarks>
 public record MenuItemDto

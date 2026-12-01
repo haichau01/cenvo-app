@@ -16,16 +16,18 @@ interface OnlineOrderCardProps {
 
 /** One online order: who, what, how they pay, and the one action the cashier takes next. */
 export function OnlineOrderCard({ order, onReject }: OnlineOrderCardProps) {
-  const isTransfer = order.payment === 'Transfer'
   return (
     <article className={`flex flex-col gap-3 rounded-(--radius-panel) border-l-4 bg-surface p-4
       ${order.status === 'AwaitingTransfer' || order.status === 'Pending' ? 'border-lane' : 'border-line'}`}>
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <p className="font-display text-block font-semibold">{order.customerName}</p>
-          <a href={`tel:${order.customerPhone}`} className="tabular-nums text-ink-muted underline-offset-2 hover:underline">
-            {order.customerPhone}
-          </a>
+          {order.tableName && <p className="font-display text-block font-semibold">Gọi tại {order.tableName}</p>}
+          <p className={order.tableName ? 'text-ink-muted' : 'font-display text-block font-semibold'}>{order.customerName}</p>
+          {order.customerPhone && (
+            <a href={`tel:${order.customerPhone}`} className="tabular-nums text-ink-muted underline-offset-2 hover:underline">
+              {order.customerPhone}
+            </a>
+          )}
         </div>
         <div className="text-right text-caption text-ink-muted">
           <p className="tabular-nums">{order.code} · {formatTime(order.placedAt)}</p>
@@ -37,13 +39,19 @@ export function OnlineOrderCard({ order, onReject }: OnlineOrderCardProps) {
       </ul>
       {order.note && <p className="rounded-(--radius-control) bg-concrete px-3 py-2">Ghi chú: {order.note}</p>}
       <div className="flex items-baseline justify-between border-t border-line pt-2">
-        <span className="text-ink-muted">{isTransfer ? 'Chuyển khoản' : 'Trả tại quầy'}</span>
+        <span className="text-ink-muted">{paymentLabel(order)}</span>
         <Money value={order.total} className="font-display text-block font-semibold" />
       </div>
       <OrderFacts order={order} />
       <Actions order={order} onReject={onReject} />
     </article>
   )
+}
+
+/** How the money comes in: by transfer, at the counter, or with the table's bill. */
+function paymentLabel(order: OnlineOrder) {
+  if (order.tableName) return 'Tính vào hóa đơn bàn'
+  return order.payment === 'Transfer' ? 'Chuyển khoản' : 'Trả tại quầy'
 }
 
 function LineRow({ line }: { line: OnlineOrderLine }) {
@@ -69,6 +77,18 @@ function OrderFacts({ order }: { order: OnlineOrder }) {
   return <ul className="text-caption text-ink-muted">{facts.map((f) => <li key={f as string}>{f}</li>)}</ul>
 }
 
+/** The one button: the transfer arrived, the order is taken, or the table's items are approved. */
+function confirmLabel(order: OnlineOrder) {
+  if (order.tableName) return 'Duyệt món'
+  return order.status === 'AwaitingTransfer' ? 'Đã nhận tiền' : 'Nhận đơn'
+}
+
+/** Toast after the one action, naming where the items went. */
+function confirmedText(order: OnlineOrder) {
+  if (order.tableName) return `Đã thêm món vào hóa đơn ${order.tableName}, gửi pha chế`
+  return order.status === 'AwaitingTransfer' ? `Đã nhận tiền ${order.code}, gửi pha chế` : `Đã nhận ${order.code}, gửi pha chế`
+}
+
 function Actions({ order, onReject }: OnlineOrderCardProps) {
   const confirm = useConfirmOnlineOrder()
   const refunded = useMarkRefunded()
@@ -91,7 +111,7 @@ function Actions({ order, onReject }: OnlineOrderCardProps) {
 
   const isTransfer = order.status === 'AwaitingTransfer'
   const handleConfirm = () => confirm.mutate(order.id, {
-    onSuccess: () => toast.success(isTransfer ? `Đã nhận tiền ${order.code}, gửi pha chế` : `Đã nhận ${order.code}, gửi pha chế`),
+    onSuccess: () => toast.success(confirmedText(order)),
   })
   return (
     <div className="flex flex-col gap-2">
@@ -103,7 +123,7 @@ function Actions({ order, onReject }: OnlineOrderCardProps) {
       <div className="flex gap-2">
         <Button variant="secondary" onClick={() => onReject(order)}>Từ chối</Button>
         <Button className="flex-1" busy={confirm.isPending} onClick={handleConfirm}>
-          {isTransfer ? 'Đã nhận tiền' : 'Nhận đơn'}
+          {confirmLabel(order)}
         </Button>
       </div>
       <FormError message={confirm.error?.message} />

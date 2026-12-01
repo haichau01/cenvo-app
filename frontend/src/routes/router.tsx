@@ -30,6 +30,12 @@ export const router = createBrowserRouter([
       },
       { path: '/in/hoa-don/:id', lazy: async () => ({ Component: (await import('@/features/cafe/pages/ReceiptPreviewPage')).ReceiptPreviewPage }) },
       {
+        element: <RequireRole allow={isManager} who="quản lý" />,
+        children: [
+          { path: '/in/ma-qr-ban', lazy: async () => ({ Component: (await import('@/features/cafe/pages/TableQrPage')).TableQrPage }) },
+        ],
+      },
+      {
         lazy: async () => ({ Component: (await import('./layouts/CoreLayout')).CoreLayout }),
         children: [
           {
